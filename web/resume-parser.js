@@ -115,7 +115,52 @@ function inferGpaBand(text) {
   return null;
 }
 
-export function extractResumeProfile(rawText) {
+const SCHOOL_LABELS_EN = {
+  hk_top3: 'HK Top 3 / Top 5',
+  overseas_top50: 'Global Top 50',
+  c9_985: 'China C9 / 985',
+  '211_fin': 'China 211 / Finance Target',
+};
+
+const DEGREE_LABELS_EN = {
+  phd: 'PhD',
+  master: "Master's / MBA",
+  undergrad: 'Undergraduate',
+};
+
+const GPA_LABELS_EN = {
+  high: 'GPA ≥ 3.5',
+  mid: 'GPA 3.2–3.5',
+  low: 'GPA < 3.2',
+};
+
+export function formatAutoFilledLabels(parsed, lang = 'zh') {
+  if (!parsed) return [];
+  const isEn = lang === 'en';
+  const labels = [];
+  if (parsed.inferredSchoolTier) {
+    const zhMap = Object.fromEntries(SCHOOL_TIER_RULES.map(([k, lbl]) => [k, lbl]));
+    labels.push(isEn ? SCHOOL_LABELS_EN[parsed.inferredSchoolTier] : zhMap[parsed.inferredSchoolTier]);
+  }
+  if (parsed.inferredDegree) {
+    labels.push(isEn ? DEGREE_LABELS_EN[parsed.inferredDegree] : DEGREE_LABELS[parsed.inferredDegree]);
+  }
+  if (parsed.inferredGradYear) {
+    labels.push(isEn ? `Class of ${parsed.inferredGradYear}` : `${parsed.inferredGradYear}届`);
+  }
+  if (parsed.inferredGpaBand) {
+    labels.push(isEn ? GPA_LABELS_EN[parsed.inferredGpaBand] : GPA_LABELS[parsed.inferredGpaBand]);
+  }
+  if (parsed.inferredCantonese === 'fluent') {
+    labels.push(isEn ? 'Fluent Cantonese' : '粤语流利');
+  }
+  if (parsed.inferredTracks?.length) {
+    labels.push(isEn ? `${parsed.inferredTracks.length} Target Tracks` : `${parsed.inferredTracks.length} 个意向行业`);
+  }
+  return labels.filter(Boolean);
+}
+
+export function extractResumeProfile(rawText, lang = 'zh') {
   const text = String(rawText || '').trim();
   if (!text) {
     return {
@@ -178,15 +223,7 @@ export function extractResumeProfile(rawText) {
     inferredTracks.push('跨国企业管培/商分/财务');
   }
 
-  const autoFilledLabels = [];
-  if (schoolLabel) autoFilledLabels.push(schoolLabel);
-  if (inferredDegree) autoFilledLabels.push(DEGREE_LABELS[inferredDegree]);
-  if (inferredGradYear) autoFilledLabels.push(`${inferredGradYear}届`);
-  if (inferredGpaBand) autoFilledLabels.push(GPA_LABELS[inferredGpaBand]);
-  if (inferredCantonese === 'fluent') autoFilledLabels.push('粤语流利');
-  if (inferredTracks.length) autoFilledLabels.push(`${inferredTracks.length} 个意向行业`);
-
-  return {
+  const result = {
     charCount: text.length,
     skills,
     inferredSchoolTier,
@@ -195,9 +232,10 @@ export function extractResumeProfile(rawText) {
     inferredGpaBand,
     inferredCantonese,
     inferredTracks,
-    autoFilledLabels,
     rawSnippet: text.slice(0, 4000),
   };
+  result.autoFilledLabels = formatAutoFilledLabels(result, lang);
+  return result;
 }
 
 let pdfjsPromise = null;

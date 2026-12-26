@@ -9,7 +9,8 @@ import {
   getProfileScopedJobs,
   scoreJob,
 } from '../web/matcher.js';
-import { extractResumeProfile } from '../web/resume-parser.js';
+import { extractResumeProfile, formatAutoFilledLabels } from '../web/resume-parser.js';
+import { formatCompany, formatJobDetails, formatRoleTitle, formatTrack } from '../web/i18n.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const jobsPath = path.join(__dirname, '..', 'web', 'data', 'jobs.json');
@@ -96,6 +97,22 @@ const userState = { [jobs[0].id]: { status: 'dropped', notes: 'skip' } };
 const pending = filterAndSortJobs(jobs, { activeTab: 'pending' }, personaNol, parsed, userState, '2026-12-26');
 assert.ok(!pending.some((j) => j.id === jobs[0].id), 'Dropped job must not appear in pending tab');
 
+// 5. Test pure English ('en') mode has zero leaked CJK characters on cards & matchers
+const enScored = scoreJob(cantoneseJob, personaNol, parsed, '2026-12-26', 'en');
+assert.ok(enScored.matchedItems.length > 0 && enScored.matchedItems.every((x) => !/[\u4e00-\u9fff]/.test(x)), 'EN matchedItems must have zero CJK');
+assert.ok(enScored.mismatchItems.length > 0 && enScored.mismatchItems.every((x) => !/[\u4e00-\u9fff]/.test(x)), 'EN mismatchItems must have zero CJK');
+const enLabels = formatAutoFilledLabels(parsed, 'en');
+assert.ok(enLabels.length >= 4 && enLabels.every((x) => !/[\u4e00-\u9fff]/.test(x)), 'EN autoFilledLabels must have zero CJK');
+for (const j of jobs) {
+  const details = formatJobDetails(j, 'en');
+  const c = formatCompany(j.company, 'en');
+  const r = formatRoleTitle(j.role_title, 'en');
+  const tr = formatTrack(j.track, 'en');
+  for (const field of [c, r, tr, details.summary, details.overview, details.requirements, details.referral, details.howToApply]) {
+    assert.ok(!/[\u4e00-\u9fff]/.test(field), `CJK leak in EN mode for job ${j.id}: ${field.slice(0, 80)}`);
+  }
+}
+
 console.log(
-  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${scopedConsulting.length} consulting-only scoped, ${parsed.skills.length} resume skills).`
+  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${scopedConsulting.length} consulting-only scoped, ${parsed.skills.length} resume skills, 0 CJK leaks in EN mode).`
 );

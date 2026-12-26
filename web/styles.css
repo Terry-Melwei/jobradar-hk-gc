@@ -893,6 +893,78 @@ body {
   flex-wrap: wrap;
 }
 
+/* Language Preference Selector (Masthead & Welcome Card) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--slate-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.13s ease;
+}
+
+.lang-switch-btn:hover { color: var(--navy); }
+.lang-switch-btn.active {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+
+.welcome-lang-box {
+  margin-bottom: 16px;
+  padding: 11px 13px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-sm);
+}
+
+.welcome-lang-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.welcome-lang-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lang-choice-btn {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lang-choice-btn:hover { border-color: var(--blue); }
+.lang-choice-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
 /* Empty & Footer */
 .empty-state {
   text-align: center;

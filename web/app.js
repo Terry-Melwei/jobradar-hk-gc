@@ -7,9 +7,23 @@ import {
   filterAndSortJobs,
   getProfileScopedJobs,
 } from './matcher.js';
-import { extractResumeProfile, parseResumeFile } from './resume-parser.js';
+import { extractResumeProfile, formatAutoFilledLabels, parseResumeFile } from './resume-parser.js';
 import { getPresets, loadByokConfig, runByokDiagnosis, saveByokConfig } from './byok.js';
-import { maybeStartTourOnFirstVisit, startTour } from './tour.js';
+import { configureTour, maybeStartTourOnFirstVisit, startTour } from './tour.js';
+import {
+  formatCompany,
+  formatJobDetails,
+  formatJobType,
+  formatLevelChip,
+  formatLocation,
+  formatMechanism,
+  formatRoleTitle,
+  formatTrack,
+  formatWorkMode,
+  getText,
+  loadSavedLang,
+  saveLang,
+} from './i18n.js';
 
 const REPO_SLUG = 'Terry-Melwei/jobradar-hk-gc';
 
@@ -19,24 +33,10 @@ const STORAGE_KEYS = {
   resume: 'jobradar_resume_v2',
 };
 
-const ACTIVE_STATUS_LABELS = {
-  starred: '⭐ 重点待投',
-  applied: '✅ 已申请',
-  in_progress: '🎯 笔面试中',
-  dropped: '❌ 已放弃',
-};
-
-const TABS = [
-  { key: 'pending', label: '待处理' },
-  { key: 'urgent', label: '14天内截止' },
-  { key: 'starred', label: '重点待投' },
-  { key: 'applied', label: '已申请' },
-  { key: 'in_progress', label: '笔面试中' },
-  { key: 'dropped', label: '已放弃' },
-  { key: 'all', label: '全部' },
-];
+const TAB_KEYS = ['pending', 'urgent', 'starred', 'applied', 'in_progress', 'dropped', 'all'];
 
 const state = {
+  lang: loadSavedLang(),
   feed: null,
   profile: loadJson(STORAGE_KEYS.profile, DEFAULT_PROFILE),
   userState: loadJson(STORAGE_KEYS.userState, {}),
@@ -116,20 +116,12 @@ function githubIssueUrl(template, params) {
   return `${base}?${qs.toString()}`;
 }
 
-function trackEvent(name, props) {
-  try {
-    if (window.umami && typeof window.umami.track === 'function') {
-      if (props) window.umami.track(name, props);
-      else window.umami.track(name);
-    }
-  } catch (_) {}
-}
-
 function showToast(text, undoFn = null) {
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
   const undoBtn = document.getElementById('toastUndo');
   toastText.textContent = text;
+  undoBtn.textContent = getText(state.lang).undo;
   state.undoAction = undoFn;
   undoBtn.style.display = undoFn ? 'inline-block' : 'none';
   toast.classList.add('show');
@@ -146,6 +138,137 @@ function pulseLiveScope() {
   setTimeout(() => pill.classList.remove('pulse'), 280);
 }
 
+function setSelectOptions(selectId, mapObj) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = Object.entries(mapObj)
+    .map(([val, label]) => `<option value="${escapeHtml(val)}">${escapeHtml(label)}</option>`)
+    .join('');
+  if (cur && Object.prototype.hasOwnProperty.call(mapObj, cur)) {
+    sel.value = cur;
+  }
+}
+
+function applyStaticTranslations() {
+  const lang = state.lang;
+  const t = getText(lang);
+
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.title = t.pageTitle;
+
+  document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.langBtn === lang);
+  });
+
+  document.getElementById('mastheadSub').textContent = t.mastheadSub;
+  document.getElementById('startTourBtn').textContent = t.quickTour;
+  document.getElementById('openContributeBtn').textContent = t.contributeBtn;
+
+  document.querySelector('.panel-title').textContent = t.profileTitle;
+  document.querySelector('[data-mode="wizard"]').textContent = t.modeWizard;
+  document.querySelector('[data-mode="resume"]').textContent = t.modeResume;
+  document.getElementById('resetProfileBtn').textContent = t.resetBtn;
+  const bodyHidden = document.getElementById('profileBody').classList.contains('hidden');
+  document.getElementById('toggleProfileBtn').textContent = bodyHidden ? t.expand : t.collapse;
+
+  // Profile field labels & select options
+  document.querySelector('label[for="schoolTier"]').textContent = t.lblSchool;
+  document.querySelector('label[for="degreeLevel"]').textContent = t.lblDegree;
+  document.querySelector('label[for="gradYear"]').textContent = t.lblGradYear;
+  document.querySelector('label[for="cantoneseLevel"]').textContent = t.lblCantonese;
+  document.querySelector('label[for="gpaBand"]').textContent = t.lblGpa;
+  document.querySelector('label[for="visaStatus"]').textContent = t.lblVisa;
+
+  const chipLabels = document.querySelectorAll('#wizardPane .field.full > label');
+  if (chipLabels[0]) chipLabels[0].textContent = t.lblLevels;
+  if (chipLabels[1]) chipLabels[1].textContent = t.lblTracks;
+  if (chipLabels[2]) chipLabels[2].textContent = t.lblLocations;
+
+  setSelectOptions('schoolTier', t.schoolOpts);
+  setSelectOptions('degreeLevel', t.degreeOpts);
+  setSelectOptions('gradYear', t.gradOpts);
+  setSelectOptions('cantoneseLevel', t.cantoneseOpts);
+  setSelectOptions('gpaBand', t.gpaOpts);
+  setSelectOptions('visaStatus', t.visaOpts);
+
+  // Resume pane
+  document.querySelector('.privacy-banner').textContent = t.privacyBanner;
+  document.querySelector('#resumeDropzone strong').textContent = t.dropTitle;
+  document.querySelector('#resumeDropzone p').textContent = t.dropSub;
+  document.querySelector('label[for="resumePaste"]').textContent = t.pasteLabel;
+  document.getElementById('resumePaste').placeholder = t.pastePlaceholder;
+  document.getElementById('parsePasteBtn').textContent = t.parsePasteBtn;
+
+  // Secondary filters
+  const trackSel = document.getElementById('trackFilter');
+  const curTrack = trackSel.value;
+  trackSel.innerHTML =
+    `<option value="">${escapeHtml(t.allTracksOpt)}</option>` +
+    ALL_TRACKS.map((tr) => `<option value="${escapeHtml(tr)}">${escapeHtml(formatTrack(tr, lang))}</option>`).join('');
+  trackSel.value = curTrack;
+
+  const locSel = document.getElementById('locationFilter');
+  const curLoc = locSel.value;
+  locSel.innerHTML =
+    `<option value="">${escapeHtml(t.allLocsOpt)}</option>` +
+    ALL_LOCATIONS.map((loc) => `<option value="${escapeHtml(loc)}">${escapeHtml(formatLocation(loc, lang))}</option>`).join('');
+  locSel.value = curLoc;
+
+  const lvSel = document.getElementById('levelFilter');
+  const curLv = lvSel.value;
+  lvSel.innerHTML =
+    `<option value="">${escapeHtml(t.allLevelsOpt)}</option>` +
+    ALL_LEVELS.map((lv) => `<option value="${lv.key}">${escapeHtml(formatLevelChip(lv.key, lang))}</option>`).join('');
+  lvSel.value = curLv;
+
+  document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+  const highMatchLabel = document.getElementById('onlyMatchToggle').parentElement;
+  highMatchLabel.childNodes[highMatchLabel.childNodes.length - 1].textContent = ' ' + t.onlyHighMatch;
+
+  document.getElementById('exportCsvBtn').textContent = t.exportCsv;
+  document.getElementById('exportJsonBtn').textContent = t.exportJson;
+  document.getElementById('importJsonBtn').textContent = t.importJson;
+
+  // Footer
+  const footerDivs = document.querySelectorAll('footer > div');
+  if (footerDivs[0]) footerDivs[0].innerHTML = t.footer1;
+  if (footerDivs[1]) footerDivs[1].textContent = t.footer2;
+
+  // Modals
+  document.getElementById('byokModalTitle').textContent = t.byokTitle;
+  document.getElementById('closeByokBtn').textContent = t.byokClose;
+  document.getElementById('runByokBtn').textContent = t.byokRun;
+  const remLbl = document.getElementById('byokRemember').parentElement;
+  remLbl.childNodes[remLbl.childNodes.length - 1].textContent = ' ' + t.byokRemember;
+
+  document.getElementById('contributeTitle').textContent = t.contribTitle;
+  document.getElementById('closeContributeBtn').textContent = t.byokClose;
+  const contribP = document.querySelector('#contributeModal .modal > p');
+  if (contribP) contribP.innerHTML = t.contribIntro;
+  const cCards = document.querySelectorAll('.contribute-card');
+  if (cCards[0]) {
+    cCards[0].querySelector('h4').textContent = t.contribOpt1Title;
+    cCards[0].querySelector('p').textContent = t.contribOpt1Desc;
+    document.getElementById('copyTemplateBtn').textContent = t.contribOpt1Btn;
+  }
+  if (cCards[1]) {
+    cCards[1].querySelector('h4').textContent = t.contribOpt2Title;
+    cCards[1].querySelector('p').textContent = t.contribOpt2Desc;
+    document.getElementById('submitJobBtn').textContent = t.contribOpt2Btn;
+  }
+}
+
+function setAppLanguage(newLang, showNotice = false) {
+  state.lang = saveLang(newLang);
+  applyStaticTranslations();
+  renderProfilePanel();
+  renderDashboard();
+  if (showNotice) {
+    showToast(getText(state.lang).toastLangSwitched);
+  }
+}
+
 function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
   const prev = state.userState[jobId] || { status: 'new', notes: '' };
   state.userState[jobId] = {
@@ -156,13 +279,14 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
   saveJson(STORAGE_KEYS.userState, state.userState);
   renderDashboard();
 
+  const t = getText(state.lang);
   const undoFn =
     prevStatus && patch.status && prevStatus !== patch.status
       ? () =>
           updateJobUserState(
             jobId,
             { status: prevStatus },
-            `已撤销，恢复为 ${ACTIVE_STATUS_LABELS[prevStatus] || '待处理'}`
+            t.toastSavedStatus(t.activeStatusLabels[prevStatus] || t.tabLabels.pending)
           )
       : null;
   showToast(toastLabel, undoFn);
@@ -170,19 +294,20 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
 
 function renderScheduleStrip() {
   const strip = document.getElementById('scheduleStrip');
+  const t = getText(state.lang);
   const total = state.feed?.jobs?.length ?? 0;
   const genAt = state.feed?.generated_at ? state.feed.generated_at.replace('T', ' ').slice(0, 16) + ' HKT' : '-';
   const nextAt = computeNextUpdateHktStr();
 
   strip.innerHTML = `
-    <span><span class="schedule-dot"></span>当前在招岗位：<strong>${total}</strong> 个</span>
-    <span>更新周期：<strong>每日 08:00 (HKT)</strong> 自动巡检官网</span>
-    <span>上次更新：<strong>${escapeHtml(genAt)}</strong></span>
-    <span>下次预计更新：<strong>${escapeHtml(nextAt)}</strong></span>
+    <span><span class="schedule-dot"></span>${t.scheduleActive(total)}</span>
+    <span>${t.scheduleCadence}</span>
+    <span>${t.scheduleLast(escapeHtml(genAt))}</span>
+    <span>${t.scheduleNext(escapeHtml(nextAt))}</span>
   `;
 
   document.getElementById('submitJobBtn').href = githubIssueUrl('new-job.yml', {
-    title: '[新岗位推荐] 公司名 - 岗位名称',
+    title: '[New Opening] Company - Role Title',
   });
   document.getElementById('githubRepoBtn').href = `https://github.com/${REPO_SLUG}`;
   document.getElementById('skillBtn').href = `https://github.com/${REPO_SLUG}/tree/main/skill/job-radar-hk-gc`;
@@ -190,6 +315,9 @@ function renderScheduleStrip() {
 
 function renderProfilePanel() {
   const p = state.profile;
+  const lang = state.lang;
+  const t = getText(lang);
+
   document.getElementById('schoolTier').value = p.schoolTier;
   document.getElementById('degreeLevel').value = p.degree;
   document.getElementById('gradYear').value = String(p.gradYear);
@@ -200,20 +328,20 @@ function renderProfilePanel() {
   const levelWrap = document.getElementById('levelChips');
   levelWrap.innerHTML = ALL_LEVELS.map((lv) => {
     const sel = p.levels.includes(lv.key) ? 'selected' : '';
-    const note = lv.note ? `<span class="chip-note">(${lv.note})</span>` : '';
-    return `<button type="button" class="chip ${sel}" data-chip-group="levels" data-val="${lv.key}">${lv.label} ${note}</button>`;
+    const note = lv.note ? `<span class="chip-note">(${escapeHtml(t.expandingNote)})</span>` : '';
+    return `<button type="button" class="chip ${sel}" data-chip-group="levels" data-val="${lv.key}">${escapeHtml(formatLevelChip(lv.key, lang))} ${note}</button>`;
   }).join('');
 
   const trackWrap = document.getElementById('trackChips');
   trackWrap.innerHTML = ALL_TRACKS.map((tr) => {
     const sel = p.tracks.includes(tr) ? 'selected' : '';
-    return `<button type="button" class="chip ${sel}" data-chip-group="tracks" data-val="${escapeHtml(tr)}">${escapeHtml(tr)}</button>`;
+    return `<button type="button" class="chip ${sel}" data-chip-group="tracks" data-val="${escapeHtml(tr)}">${escapeHtml(formatTrack(tr, lang))}</button>`;
   }).join('');
 
   const locWrap = document.getElementById('locationChips');
   locWrap.innerHTML = ALL_LOCATIONS.map((loc) => {
     const sel = p.locations.includes(loc) ? 'selected' : '';
-    return `<button type="button" class="chip ${sel}" data-chip-group="locations" data-val="${escapeHtml(loc)}">${escapeHtml(loc)}</button>`;
+    return `<button type="button" class="chip ${sel}" data-chip-group="locations" data-val="${escapeHtml(loc)}">${escapeHtml(formatLocation(loc, lang))}</button>`;
   }).join('');
 
   document.querySelectorAll('[data-chip-group]').forEach((btn) => {
@@ -255,6 +383,7 @@ function switchProfileMode(mode) {
 function renderResumeSummary() {
   const box = document.getElementById('resumeSummaryBox');
   const r = state.resumeData;
+  const t = getText(state.lang);
   if (!r || !r.charCount) {
     box.classList.add('hidden');
     return;
@@ -262,17 +391,17 @@ function renderResumeSummary() {
   box.classList.remove('hidden');
   const skillsHtml = r.skills.length
     ? r.skills.map((s) => `<span class="pill-match">✓ ${escapeHtml(s)}</span>`).join('')
-    : '<span class="pill-mismatch">暂未命中预设关键词（可继续结合 6 维选项使用）</span>';
-  const filledLine =
-    r.autoFilledLabels && r.autoFilledLabels.length
-      ? `<div style="margin-top:6px;font-size:12.5px;color:var(--navy);">已自动为你勾选并同步至「免简历 · 6 维勾选」：<strong>${escapeHtml(r.autoFilledLabels.join(' · '))}</strong></div>`
-      : '';
+    : `<span class="pill-mismatch">${escapeHtml(t.noPresetSkills)}</span>`;
+  const labels = formatAutoFilledLabels(r, state.lang);
+  const filledLine = labels.length
+    ? `<div style="margin-top:6px;font-size:12.5px;color:var(--navy);">${escapeHtml(t.resumeSyncedPrefix)}<strong>${escapeHtml(labels.join(' · '))}</strong></div>`
+    : '';
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong>已在本地解析简历（${r.charCount} 字，命中 ${r.skills.length} 项核心技能）</strong>
+      <strong>${escapeHtml(t.resumeParsedHead(r.charCount, r.skills.length))}</strong>
       <div style="display:flex;gap:6px;">
-        <button type="button" class="btn btn-sm btn-primary" id="viewSyncedProfileBtn">查看 / 微调已勾选画像 →</button>
-        <button type="button" class="btn btn-sm" id="clearResumeBtn">清除本地简历</button>
+        <button type="button" class="btn btn-sm btn-primary" id="viewSyncedProfileBtn">${escapeHtml(t.viewSyncedProfile)}</button>
+        <button type="button" class="btn btn-sm" id="clearResumeBtn">${escapeHtml(t.clearResume)}</button>
       </div>
     </div>
     ${filledLine}
@@ -281,7 +410,7 @@ function renderResumeSummary() {
 
   document.getElementById('viewSyncedProfileBtn').addEventListener('click', () => {
     switchProfileMode('wizard');
-    showToast('已切换至 6 维画像，简历识别项已为你自动勾好，可随时微调');
+    showToast(t.toastSwitchedWizard);
   });
 
   document.getElementById('clearResumeBtn').addEventListener('click', () => {
@@ -290,11 +419,12 @@ function renderResumeSummary() {
     document.getElementById('resumePaste').value = '';
     renderResumeSummary();
     renderDashboard(true);
-    showToast('已清除本地浏览器中的简历数据');
+    showToast(t.toastClearedResume);
   });
 }
 
 function renderKpis(scopedJobs, today) {
+  const t = getText(state.lang);
   let pending = 0,
     urgent = 0,
     starred = 0,
@@ -316,12 +446,12 @@ function renderKpis(scopedJobs, today) {
   }
 
   const items = [
-    { key: 'pending', label: '待处理', value: pending, cls: '' },
-    { key: 'urgent', label: '14天内截止', value: urgent, cls: 'kpi-urgent' },
-    { key: 'starred', label: '重点待投', value: starred, cls: '' },
-    { key: 'applied', label: '已申请', value: applied, cls: 'kpi-applied' },
-    { key: 'in_progress', label: '笔面试中', value: inProgress, cls: 'kpi-progress' },
-    { key: 'dropped', label: '已放弃', value: dropped, cls: '' },
+    { key: 'pending', label: t.kpiLabels.pending, value: pending, cls: '' },
+    { key: 'urgent', label: t.kpiLabels.urgent, value: urgent, cls: 'kpi-urgent' },
+    { key: 'starred', label: t.kpiLabels.starred, value: starred, cls: '' },
+    { key: 'applied', label: t.kpiLabels.applied, value: applied, cls: 'kpi-applied' },
+    { key: 'in_progress', label: t.kpiLabels.in_progress, value: inProgress, cls: 'kpi-progress' },
+    { key: 'dropped', label: t.kpiLabels.dropped, value: dropped, cls: '' },
   ];
 
   const grid = document.getElementById('kpiGrid');
@@ -329,7 +459,7 @@ function renderKpis(scopedJobs, today) {
     .map(
       (it) => `
     <div class="kpi-card ${it.cls} ${state.activeTab === it.key ? 'active' : ''}" data-tab="${it.key}">
-      <div class="kpi-label">${it.label}</div>
+      <div class="kpi-label">${escapeHtml(it.label)}</div>
       <div class="kpi-value">${it.value}</div>
     </div>
   `
@@ -345,10 +475,11 @@ function renderKpis(scopedJobs, today) {
 }
 
 function renderTabs() {
+  const t = getText(state.lang);
   const wrap = document.getElementById('statusTabs');
-  wrap.innerHTML = TABS.map(
-    (t) =>
-      `<button type="button" class="tab ${state.activeTab === t.key ? 'active' : ''}" data-tab="${t.key}">${t.label}</button>`
+  wrap.innerHTML = TAB_KEYS.map(
+    (k) =>
+      `<button type="button" class="tab ${state.activeTab === k ? 'active' : ''}" data-tab="${k}">${escapeHtml(t.tabLabels[k])}</button>`
   ).join('');
   wrap.querySelectorAll('.tab').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -358,25 +489,12 @@ function renderTabs() {
   });
 }
 
-function formatMechanism(job, today) {
-  const days = daysUntil(job.deadline_date, today);
-  if (days !== null) {
-    if (days < 0) {
-      return { text: `固定截止 · 已过期 (${job.deadline_date})`, urgent: true };
-    }
-    if (days <= 14) {
-      const rem = days === 0 ? '今日截止' : `剩 ${days} 天`;
-      return { text: `固定截止 · ${job.deadline_date}（${rem}）`, urgent: true };
-    }
-    return { text: `固定截止 · ${job.deadline_date}`, urgent: false };
-  }
-  return { text: '滚动招聘 (Rolling)', urgent: false };
-}
-
 function renderJobs(scopedJobs, today) {
   const list = document.getElementById('jobList');
   const countEl = document.getElementById('resultCount');
   const allJobs = state.feed?.jobs || [];
+  const lang = state.lang;
+  const t = getText(lang);
 
   const filters = {
     activeTab: state.activeTab,
@@ -387,14 +505,14 @@ function renderJobs(scopedJobs, today) {
     query: document.getElementById('searchInput').value,
   };
 
-  const jobs = filterAndSortJobs(allJobs, filters, state.profile, state.resumeData, state.userState, today);
-  countEl.textContent = `当前显示 ${jobs.length} 个岗位（画像范围内共 ${scopedJobs.length} 个）`;
+  const jobs = filterAndSortJobs(allJobs, filters, state.profile, state.resumeData, state.userState, today, lang);
+  countEl.textContent = t.resultCount(jobs.length, scopedJobs.length);
 
   if (jobs.length === 0) {
     list.innerHTML = `
       <div class="empty-state">
-        <h3>当前条件下暂无岗位</h3>
-        <p>你可以在上方增加行业/地点勾选、切换状态标签，或点击「重置条件」恢复全部范围。</p>
+        <h3>${escapeHtml(t.emptyTitle)}</h3>
+        <p>${escapeHtml(t.emptySub)}</p>
       </div>
     `;
     return;
@@ -409,15 +527,24 @@ function renderJobs(scopedJobs, today) {
       const scoreCls = score >= 82 ? 'score-high' : score >= 65 ? 'score-mid' : 'score-low';
       const matchedItems = job._match.matchedItems || [];
       const mismatchItems = job._match.mismatchItems || [];
-      const mech = formatMechanism(job, today);
+      const days = daysUntil(job.deadline_date, today);
+      const mech = formatMechanism(job, days, lang);
+      const copy = formatJobDetails(job, lang);
+
+      const companyDisp = formatCompany(job.company, lang);
+      const roleDisp = formatRoleTitle(job.role_title, lang);
+      const trackDisp = formatTrack(job.track, lang);
+      const typeDisp = formatJobType(job, lang);
+      const locDisp = formatLocation(job.location, lang);
+      const modeDisp = formatWorkMode(job.work_mode, lang);
 
       const statusBadgeHtml =
-        st && st !== 'new' && ACTIVE_STATUS_LABELS[st]
-          ? `<span class="active-status-tag st-${escapeHtml(st)}">${ACTIVE_STATUS_LABELS[st]}</span>`
+        st && st !== 'new' && t.activeStatusLabels[st]
+          ? `<span class="active-status-tag st-${escapeHtml(st)}">${escapeHtml(t.activeStatusLabels[st])}</span>`
           : '';
 
       const expiredIssueUrl = githubIssueUrl('report-expired.yml', {
-        title: `[报错已截止] ${job.company} - ${job.role_title}`,
+        title: `[Closed Link] ${companyDisp} - ${roleDisp}`,
         job_id: job.id,
         apply_url: job.apply_url,
       });
@@ -425,9 +552,9 @@ function renderJobs(scopedJobs, today) {
       const isWorkday = /myworkdayjobs\.com/i.test(url);
       const fallbackUrl = safeUrl(job.fallback_url);
       const workdayHintHtml = isWorkday
-        ? `<p style="margin-top:8px;font-size:12px;color:var(--muted);">提示：该岗位使用 Workday 系统，每周六下午（香港时间约 13:00–18:00）常有例行维护导致短暂打不开，非链接失效，稍后刷新即可。${
+        ? `<p style="margin-top:8px;font-size:12px;color:var(--muted);">${escapeHtml(t.workdayHint)}${
             fallbackUrl
-              ? ` <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">企业官网主入口备用 ↗</a>`
+              ? ` <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">${escapeHtml(t.fallbackLink)}</a>`
               : ''
           }</p>`
         : '';
@@ -436,78 +563,76 @@ function renderJobs(scopedJobs, today) {
         <article class="job-card status-${escapeHtml(st)}" data-id="${escapeHtml(job.id)}" ${idx === 0 ? 'data-tour="first-card"' : ''}>
           <div class="job-header">
             <div class="job-title-row">
-              <span class="company-name">${escapeHtml(job.company)}</span>
-              <span class="role-title">${escapeHtml(job.role_title)}</span>
+              <span class="company-name">${escapeHtml(companyDisp)}</span>
+              <span class="role-title">${escapeHtml(roleDisp)}</span>
             </div>
             ${statusBadgeHtml}
           </div>
 
-          <!-- Row 1: Objective Facts (Industry, Summer/Daily/Grad, Location, Rolling/Deadline Mechanism) -->
           <div class="facts-row">
-            <span class="fact-item"><span class="fact-label">行业</span><span class="fact-val">${escapeHtml(job.track)}</span></span>
-            <span class="fact-item"><span class="fact-label">类型</span><span class="fact-val">${escapeHtml(job.internship_type)}</span></span>
-            <span class="fact-item"><span class="fact-label">地点</span><span class="fact-val">${escapeHtml(job.location)}${job.work_mode ? ' · ' + escapeHtml(job.work_mode) : ''}</span></span>
-            <span class="fact-item"><span class="fact-label">机制</span><span class="${mech.urgent ? 'fact-urgent' : 'fact-val'}">${escapeHtml(mech.text)}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factIndustry)}</span><span class="fact-val">${escapeHtml(trackDisp)}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factType)}</span><span class="fact-val">${escapeHtml(typeDisp)}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factLocation)}</span><span class="fact-val">${escapeHtml(locDisp)}${modeDisp ? ' · ' + escapeHtml(modeDisp) : ''}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factMechanism)}</span><span class="${mech.urgent ? 'fact-urgent' : 'fact-val'}">${escapeHtml(mech.text)}</span></span>
           </div>
 
-          <!-- Row 2: Leading Match Score + Matched Items + Mismatch/Gap Items -->
           <div class="match-row">
-            <span class="score-badge ${scoreCls}">匹配 ${score}分</span>
+            <span class="score-badge ${scoreCls}">${escapeHtml(t.scoreLabel(score))}</span>
             ${matchedItems.map((m) => `<span class="pill-match">✓ ${escapeHtml(m)}</span>`).join('')}
             ${mismatchItems.map((g) => `<span class="pill-mismatch">! ${escapeHtml(g)}</span>`).join('')}
           </div>
 
-          <p class="summary-preview">${escapeHtml(job.summary_what_you_do || '')}</p>
+          <p class="summary-preview">${escapeHtml(copy.summary)}</p>
 
           <div class="action-bar">
             <div class="status-buttons">
-              <button type="button" class="status-btn ${st === 'applied' ? 'active-applied' : ''}" data-action="status" data-status="applied">✅ 已申请</button>
-              <button type="button" class="status-btn ${st === 'dropped' ? 'active-dropped' : ''}" data-action="status" data-status="dropped">❌ 放弃</button>
-              <button type="button" class="status-btn ${st === 'starred' ? 'active-starred' : ''}" data-action="status" data-status="starred">⭐ 重点</button>
-              <button type="button" class="status-btn ${st === 'in_progress' ? 'active-in_progress' : ''}" data-action="status" data-status="in_progress">🎯 笔面试中</button>
+              <button type="button" class="status-btn ${st === 'applied' ? 'active-applied' : ''}" data-action="status" data-status="applied">${escapeHtml(t.btnApplied)}</button>
+              <button type="button" class="status-btn ${st === 'dropped' ? 'active-dropped' : ''}" data-action="status" data-status="dropped">${escapeHtml(t.btnDropped)}</button>
+              <button type="button" class="status-btn ${st === 'starred' ? 'active-starred' : ''}" data-action="status" data-status="starred">${escapeHtml(t.btnStarred)}</button>
+              <button type="button" class="status-btn ${st === 'in_progress' ? 'active-in_progress' : ''}" data-action="status" data-status="in_progress">${escapeHtml(t.btnProgress)}</button>
             </div>
             <div class="utility-buttons">
               ${
                 url
-                  ? `<a class="btn btn-primary btn-sm" data-action="apply-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">直达官网申请 ↗</a>`
+                  ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.btnApply)}</a>`
                   : ''
               }
-              <button type="button" class="btn btn-sm" data-action="share">分享</button>
-              <button type="button" class="btn btn-sm" data-action="byok">AI诊断</button>
-              <button type="button" class="btn btn-sm" data-action="toggle">${isOpen ? '收起详情 ▴' : '展开详情 ▾'}</button>
+              <button type="button" class="btn btn-sm" data-action="share">${escapeHtml(t.btnShare)}</button>
+              <button type="button" class="btn btn-sm" data-action="byok">${escapeHtml(t.btnByok)}</button>
+              <button type="button" class="btn btn-sm" data-action="toggle">${escapeHtml(isOpen ? t.btnCollapse : t.btnExpand)}</button>
             </div>
           </div>
 
           <div class="details-panel ${isOpen ? 'open' : ''}">
             <div class="detail-box">
-              <h4>1. 岗位核心内容</h4>
-              <p>${escapeHtml(job.summary_what_you_do || '暂无说明')}</p>
+              <h4>${escapeHtml(t.detailHeaders[0])}</h4>
+              <p>${escapeHtml(copy.summary)}</p>
             </div>
             <div class="detail-box">
-              <h4>2. 公司与团队速览</h4>
-              <p>${escapeHtml(job.company_overview || '暂无说明')}</p>
+              <h4>${escapeHtml(t.detailHeaders[1])}</h4>
+              <p>${escapeHtml(copy.overview)}</p>
             </div>
             <div class="detail-box full-span">
-              <h4>3. 具体要求与门槛</h4>
-              <p>${escapeHtml(job.requirements_detail || '请以官网 JD 为准')}</p>
+              <h4>${escapeHtml(t.detailHeaders[2])}</h4>
+              <p>${escapeHtml(copy.requirements)}</p>
             </div>
             <div class="detail-box">
-              <h4>4. 内推 / Coffee Chat 建议</h4>
-              <p>${escapeHtml(job.referral_process || '建议通过 LinkedIn 联系校友了解团队风格。')}</p>
+              <h4>${escapeHtml(t.detailHeaders[3])}</h4>
+              <p>${escapeHtml(copy.referral)}</p>
             </div>
             <div class="detail-box">
-              <h4>5. 申请步骤与流程</h4>
-              <p>${escapeHtml(job.how_to_apply || '点击上方直达官网入口申请。')}</p>
+              <h4>${escapeHtml(t.detailHeaders[4])}</h4>
+              <p>${escapeHtml(copy.howToApply)}</p>
               ${workdayHintHtml}
             </div>
             <div class="detail-box full-span">
-              <h4>6. 个人备注（仅保存在本机浏览器）</h4>
-              <textarea class="notes-area" data-role="notes" placeholder="记录内推人、OA 截止日、面试进度...">${escapeHtml(job._notes || '')}</textarea>
+              <h4>${escapeHtml(t.detailHeaders[5])}</h4>
+              <textarea class="notes-area" data-role="notes" placeholder="${escapeHtml(t.notesPlaceholder)}">${escapeHtml(job._notes || '')}</textarea>
               <div class="notes-footer">
-                <span>首次收录：${escapeHtml(job.first_seen)} ｜ 最近核验：${escapeHtml(job.last_verified)}</span>
+                <span>${escapeHtml(t.metaDates(job.first_seen, job.last_verified))}</span>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <a class="btn btn-sm btn-ghost" href="${escapeHtml(expiredIssueUrl)}" target="_blank" rel="noopener noreferrer">报错已截止 ↗</a>
-                  <button type="button" class="btn btn-sm" data-action="save-notes">保存备注</button>
+                  <a class="btn btn-sm btn-ghost" href="${escapeHtml(expiredIssueUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.reportExpired)}</a>
+                  <button type="button" class="btn btn-sm" data-action="save-notes">${escapeHtml(t.saveNotes)}</button>
                 </div>
               </div>
             </div>
@@ -522,6 +647,8 @@ function renderJobs(scopedJobs, today) {
 
 function attachCardListeners(list, renderedJobs) {
   const byId = new Map(renderedJobs.map((j) => [j.id, j]));
+  const lang = state.lang;
+  const t = getText(lang);
 
   list.querySelectorAll('.job-card').forEach((card) => {
     const jobId = card.dataset.id;
@@ -532,11 +659,10 @@ function attachCardListeners(list, renderedJobs) {
         const target = btn.dataset.status;
         const prev = job._status || 'new';
         const next = prev === target ? 'new' : target;
-        trackEvent('job_status_change', { status: next });
         updateJobUserState(
           jobId,
           { status: next },
-          `已保存到本机浏览器：${ACTIVE_STATUS_LABELS[next] || '待处理'}`,
+          t.toastSavedStatus(t.activeStatusLabels[next] || t.tabLabels.pending),
           prev
         );
       });
@@ -548,31 +674,29 @@ function attachCardListeners(list, renderedJobs) {
       renderDashboard();
     });
 
-    const applyLink = card.querySelector('[data-action="apply-link"]');
-    if (applyLink) {
-      applyLink.addEventListener('click', () => {
-        trackEvent('apply_click', {
-          company: job.company,
-          track: job.track,
-          level: job.level,
-        });
-      });
-    }
-
     card.querySelector('[data-action="share"]').addEventListener('click', async () => {
-      trackEvent('share_copy', { company: job.company });
-      const shareText = [
-        `【真在招】${job.company} — ${job.role_title}`,
-        `行业：${job.track}｜类型：${job.internship_type}｜地点：${job.location} (${job.work_mode})`,
-        `截止：${job.deadline_date || job.deadline}`,
-        `官方直达：${job.apply_url}`,
-        `— 来自开源公益「JobRadar HK/GC 求职雷达」`,
-      ].join('\n');
+      const c = formatCompany(job.company, lang);
+      const r = formatRoleTitle(job.role_title, lang);
+      const shareText =
+        lang === 'en'
+          ? [
+              `[Open Role] ${c} — ${r}`,
+              `${formatTrack(job.track, 'en')} | ${formatJobType(job, 'en')} | ${formatLocation(job.location, 'en')}`,
+              `Apply Official: ${job.apply_url}`,
+              `— via JobRadar HK/GC (Free & Open-Source)`,
+            ].join('\n')
+          : [
+              `【真在招】${job.company} — ${job.role_title}`,
+              `行业：${job.track}｜类型：${job.internship_type}｜地点：${job.location} (${job.work_mode})`,
+              `截止：${job.deadline_date || job.deadline}`,
+              `官方直达：${job.apply_url}`,
+              `— 来自开源公益「JobRadar HK/GC 求职雷达」`,
+            ].join('\n');
       try {
         await navigator.clipboard.writeText(shareText);
-        showToast('已复制岗位分享文案，可直接转发给求职搭子');
+        showToast(t.toastShareCopied);
       } catch (_) {
-        window.prompt('请复制下方分享文案：', shareText);
+        window.prompt('Copy:', shareText);
       }
     });
 
@@ -581,7 +705,7 @@ function attachCardListeners(list, renderedJobs) {
     const notesArea = card.querySelector('[data-role="notes"]');
     const saveNotes = () => {
       if (notesArea.value !== (job._notes || '')) {
-        updateJobUserState(jobId, { notes: notesArea.value }, '已保存个人备注');
+        updateJobUserState(jobId, { notes: notesArea.value }, t.toastNotesSaved);
       }
     };
     notesArea.addEventListener('blur', saveNotes);
@@ -591,22 +715,23 @@ function attachCardListeners(list, renderedJobs) {
 
 function openByokModal(job) {
   state.byokJobId = job.id;
+  const t = getText(state.lang);
   const modal = document.getElementById('byokModal');
-  document.getElementById('byokJobTitle').textContent = `${job.company} — ${job.role_title}`;
+  document.getElementById('byokJobTitle').textContent = `${formatCompany(job.company, state.lang)} — ${formatRoleTitle(job.role_title, state.lang)}`;
   const cfg = loadByokConfig();
   document.getElementById('byokPreset').value = cfg.preset || 'deepseek';
   document.getElementById('byokBaseUrl').value = cfg.baseUrl;
   document.getElementById('byokModel').value = cfg.model;
   document.getElementById('byokApiKey').value = cfg.apiKey;
   document.getElementById('byokRemember').checked = Boolean(cfg.rememberLocal);
-  document.getElementById('byokOutput').textContent =
-    '点击下方「运行 1v1 诊断」后，浏览器将直接向你选择的模型接口请求针对性诊断（本站不经手你的 API Key 或简历）。';
+  document.getElementById('byokOutput').textContent = t.byokDefaultOut;
   modal.classList.add('open');
 }
 
 function exportBackupJson() {
   const payload = {
     exportedAt: new Date().toISOString(),
+    lang: state.lang,
     profile: state.profile,
     userState: state.userState,
   };
@@ -616,23 +741,28 @@ function exportBackupJson() {
   a.download = `jobradar-backup-${todayHktStr()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast('已导出本地进度备份 JSON');
+  showToast(state.lang === 'en' ? 'Exported local progress JSON backup' : '已导出本地进度备份 JSON');
 }
 
 function exportCsv() {
+  const lang = state.lang;
+  const t = getText(lang);
   const jobs = getProfileScopedJobs(state.feed?.jobs || [], state.profile);
-  const header = ['状态', '公司', '岗位', '行业', '类型', '地点', '截止/机制', '直达链接', '个人备注'];
+  const header =
+    lang === 'en'
+      ? ['Status', 'Company', 'Role', 'Industry', 'Type', 'Location', 'Deadline', 'Apply URL', 'Notes']
+      : ['状态', '公司', '岗位', '行业', '类型', '地点', '截止/机制', '直达链接', '个人备注'];
   const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = jobs.map((j) => {
     const u = state.userState[j.id] || {};
     return [
-      ACTIVE_STATUS_LABELS[u.status] || '待处理',
-      j.company,
-      j.role_title,
-      j.track,
-      j.internship_type,
-      j.location,
-      j.deadline_date || j.deadline,
+      t.activeStatusLabels[u.status] || t.tabLabels.pending,
+      formatCompany(j.company, lang),
+      formatRoleTitle(j.role_title, lang),
+      formatTrack(j.track, lang),
+      formatJobType(j, lang),
+      formatLocation(j.location, lang),
+      j.deadline_date || (lang === 'en' ? 'Rolling' : j.deadline),
       j.apply_url,
       u.notes || '',
     ]
@@ -647,18 +777,18 @@ function exportCsv() {
   a.download = `jobradar-tracker-${todayHktStr()}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
-  trackEvent('export_csv');
-  showToast('已导出 Excel 兼容 CSV 跟踪表');
+  showToast(lang === 'en' ? 'Exported CSV tracker' : '已导出 Excel 兼容 CSV 跟踪表');
 }
 
 function renderDashboard(animatePulse = false) {
   if (!state.feed) return;
   const today = todayHktStr();
+  const t = getText(state.lang);
   const allJobs = state.feed.jobs || [];
   const scopedJobs = getProfileScopedJobs(allJobs, state.profile);
 
   const pill = document.getElementById('liveScopePill');
-  pill.textContent = `已实时匹配 ${scopedJobs.length} / ${allJobs.length} 个岗位`;
+  pill.textContent = t.liveScope(scopedJobs.length, allJobs.length);
   if (animatePulse) pulseLiveScope();
 
   renderScheduleStrip();
@@ -668,7 +798,16 @@ function renderDashboard(animatePulse = false) {
 }
 
 function bindGlobalEvents() {
-  // Onboarding Tour trigger
+  // Masthead language switcher
+  document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => setAppLanguage(btn.dataset.langBtn, true));
+  });
+
+  // Onboarding Tour
+  configureTour({
+    getLang: () => state.lang,
+    onLanguageChange: (lang) => setAppLanguage(lang, false),
+  });
   document.getElementById('startTourBtn').addEventListener('click', startTour);
 
   // In-page Contribute Modal
@@ -679,22 +818,34 @@ function bindGlobalEvents() {
     if (e.target === contribModal) contribModal.classList.remove('open');
   });
   document.getElementById('copyTemplateBtn').addEventListener('click', async () => {
-    const tpl = [
-      '【JobRadar 岗位补充】',
-      '公司名称：',
-      '岗位名称：',
-      '所属行业：咨询 / 投行 / 买方 / 科技AI商分 / 跨国管培',
-      '岗位类型：2027暑期 / 日常实习 / 应届全职',
-      '工作地点：香港 / 深圳 / 上海 / 北京 / 新加坡',
-      '官网直达链接：https://',
-      '截止日期或滚动：',
-    ].join('\n');
+    const tpl =
+      state.lang === 'en'
+        ? [
+            '[JobRadar Opening Submission]',
+            'Company:',
+            'Role Title:',
+            'Industry: Consulting / IB / Buy-Side / Tech-AI Strategy / MNC MT',
+            'Type: 2027 Summer / Off-Cycle / Graduate',
+            'Location: Hong Kong / Shenzhen / Shanghai / Beijing / Singapore',
+            'Official Apply URL: https://',
+            'Deadline or Rolling:',
+          ].join('\n')
+        : [
+            '【JobRadar 岗位补充】',
+            '公司名称：',
+            '岗位名称：',
+            '所属行业：咨询 / 投行 / 买方 / 科技AI商分 / 跨国管培',
+            '岗位类型：2027暑期 / 日常实习 / 应届全职',
+            '工作地点：香港 / 深圳 / 上海 / 北京 / 新加坡',
+            '官网直达链接：https://',
+            '截止日期或滚动：',
+          ].join('\n');
     try {
       await navigator.clipboard.writeText(tpl);
-      showToast('已复制岗位补充模板，可直接发送给维护者或评论区');
+      showToast(state.lang === 'en' ? 'Template copied!' : '已复制岗位补充模板，可直接发送给维护者或评论区');
       contribModal.classList.remove('open');
     } catch (_) {
-      window.prompt('请复制模板：', tpl);
+      window.prompt('Copy:', tpl);
     }
   });
 
@@ -708,7 +859,7 @@ function bindGlobalEvents() {
     document.getElementById('searchInput').value = '';
     renderProfilePanel();
     renderDashboard(true);
-    showToast('已重置全部画像筛选条件');
+    showToast(getText(state.lang).toastReset);
   });
 
   // Toast undo
@@ -731,7 +882,8 @@ function bindGlobalEvents() {
   const bodyEl = document.getElementById('profileBody');
   collapseBtn.addEventListener('click', () => {
     const hidden = bodyEl.classList.toggle('hidden');
-    collapseBtn.textContent = hidden ? '展开 ▾' : '收起 ▴';
+    const t = getText(state.lang);
+    collapseBtn.textContent = hidden ? t.expand : t.collapse;
   });
 
   // Profile dropdowns
@@ -754,7 +906,7 @@ function bindGlobalEvents() {
   const fileInput = document.getElementById('resumeFileInput');
   const handleFile = async (file) => {
     if (!file) return;
-    showToast(`正在本地解析 ${file.name}...`);
+    showToast(state.lang === 'en' ? `Parsing ${file.name} locally...` : `正在本地解析 ${file.name}...`);
     try {
       const parsed = await parseResumeFile(file);
       state.resumeData = parsed;
@@ -762,10 +914,9 @@ function bindGlobalEvents() {
       applyResumeToProfile(parsed);
       renderProfilePanel();
       renderDashboard(true);
-      trackEvent('resume_parsed', { source: 'file', skills_count: parsed.skills.length });
-      showToast(`解析完成并已自动勾选 6 维画像（命中 ${parsed.skills.length} 项技能）`);
+      showToast(getText(state.lang).toastResumeSynced(parsed.skills.length));
     } catch (err) {
-      showToast('解析提示：' + err.message);
+      showToast(err.message);
     }
   };
   dropzone.addEventListener('click', () => fileInput.click());
@@ -784,17 +935,16 @@ function bindGlobalEvents() {
   document.getElementById('parsePasteBtn').addEventListener('click', () => {
     const text = document.getElementById('resumePaste').value;
     if (!text.trim()) {
-      showToast('请先粘贴一段简历文本');
+      showToast(state.lang === 'en' ? 'Please paste resume text first' : '请先粘贴一段简历文本');
       return;
     }
-    const parsed = extractResumeProfile(text);
+    const parsed = extractResumeProfile(text, state.lang);
     state.resumeData = parsed;
     saveJson(STORAGE_KEYS.resume, parsed);
     applyResumeToProfile(parsed);
     renderProfilePanel();
     renderDashboard(true);
-    trackEvent('resume_parsed', { source: 'paste', skills_count: parsed.skills.length });
-    showToast(`文本解析完成并已自动勾选 6 维画像（命中 ${parsed.skills.length} 项技能）`);
+    showToast(getText(state.lang).toastResumeSynced(parsed.skills.length));
   });
 
   // Secondary filters
@@ -827,9 +977,9 @@ function bindGlobalEvents() {
       }
       renderProfilePanel();
       renderDashboard(true);
-      showToast('已成功恢复本地进度备份');
+      showToast(state.lang === 'en' ? 'Restored local backup' : '已成功恢复本地进度备份');
     } catch (_) {
-      showToast('备份文件格式无效');
+      showToast(state.lang === 'en' ? 'Invalid backup file' : '备份文件格式无效');
     }
   });
 
@@ -861,23 +1011,25 @@ function bindGlobalEvents() {
     const job = (state.feed?.jobs || []).find((j) => j.id === state.byokJobId);
     if (!job) return;
     const outEl = document.getElementById('byokOutput');
-    outEl.textContent = '正在直连模型生成 1v1 诊断与英文校友内推草稿，请稍候...';
+    outEl.textContent = getText(state.lang).byokLoading;
     try {
       const reply = await runByokDiagnosis({
         config: cfg,
         job,
         profile: state.profile,
         resumeSnippet: state.resumeData?.rawSnippet || '',
+        lang: state.lang,
       });
       outEl.textContent = reply;
     } catch (err) {
-      outEl.textContent = `调用失败：${err.message}`;
+      outEl.textContent = err.message;
     }
   });
 }
 
 async function init() {
   bindGlobalEvents();
+  applyStaticTranslations();
   renderProfilePanel();
   try {
     const resp = await fetch('./data/jobs.json', { cache: 'no-store' });
@@ -888,8 +1040,8 @@ async function init() {
   } catch (err) {
     document.getElementById('jobList').innerHTML = `
       <div class="empty-state">
-        <h3>无法加载岗位数据文件 (./data/jobs.json)</h3>
-        <p>${escapeHtml(err.message)}。请使用 <code>python3 -m http.server 8080 --directory web</code> 本地预览或通过 Cloudflare Pages 访问。</p>
+        <h3>Unable to load ./data/jobs.json</h3>
+        <p>${escapeHtml(err.message)}</p>
       </div>
     `;
   }
