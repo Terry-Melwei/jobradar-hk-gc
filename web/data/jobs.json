@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T15:21:11+08:00",
+  "generated_at": "2026-12-26T15:49:38+08:00",
   "timezone": "Asia/Hong_Kong",
   "coverage_scope": "HK + Greater China (SZ/SH/BJ) | Business, Finance, Consulting, Tech/AI Strategy & MNC MT",
   "stats": {
@@ -231,6 +231,7 @@
       "referral_process": "因截止日期临近，建议直接官网投递，重点准备壳牌经典的 CAR（Capacity, Achievement, Relationship）能力评估与全英文案例面试。",
       "how_to_apply": "在 2026 年 12 月 31 日前登录 Shell Workday 官网（Req ID: R205121）注册账号并完成网申与线上测评。",
       "apply_url": "https://shell.wd3.myworkdayjobs.com/en-US/ShellCareers/job/Shell-Graduate-Programme-2027---China_R205121",
+      "fallback_url": "https://www.shell.com.cn/careers/students-and-graduates.html",
       "id": "shell__shell-graduate-programme-2027-ch__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
@@ -1382,7 +1383,8 @@
       "requirements_detail": "硬性要求：2027 年 12 月或 2028 年 6 月毕业的倒数第二学年学生；扎实会计、公司金融与估值建模基础；中英文流利。具备投行/券商/估值竞赛或 Bloomberg 经验者更具优势。",
       "referral_process": "外资投行在香港非常重视 Coffee Chat 与团队内部推荐，Workday 申请表单可填写推荐人。建议在 LinkedIn 联系 Mizuho HK ECM / IB 的 Analyst 或 Associate 约简短交流，同时核对本校就业中心宣讲信息。",
       "how_to_apply": "1) 直达瑞穗官方 Workday 入口（Job ID: JR100510）；2) 提交英文金融向简历（必要时附成绩单与语言证明）；3) 滚动初筛后进入电话/视频面、会计与估值技术面及香港团队终面。",
-      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/external/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510",
+      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510",
+      "fallback_url": "https://www.mizuhogroup.com/asia-pacific/careers",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/external/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510"
       ],
@@ -1432,6 +1434,7 @@
       "referral_process": "建议在简历中突出固定收益/宏观研究经历、买方客户服务意识以及使用 AI 提升分析效率的实例，并联系 PIMCO 亚太区在职校友交流。",
       "how_to_apply": "通过 PIMCO Workday 官网（Req ID: R106818-1）选择意向城市并提交英文简历，系统分批次滚动审核，建议尽早申请。",
       "apply_url": "https://pimco.wd1.myworkdayjobs.com/en-US/pimco-careers/job/Singapore/XMLNAME-2027-Summer-Internship---Account-Analyst--APAC_R106818-1",
+      "fallback_url": "https://www.pimco.com/gbl/en/about-us/careers",
       "id": "pimco__2027-summer-internship-account-a__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
@@ -1485,6 +1488,7 @@
       "referral_process": "建议在 LinkedIn 联系 PwC Singapore Consulting 顾问或校友了解团队项目方向与网申内推机会，突出财务建模与数字化项目经验。",
       "how_to_apply": "通过 PwC Global Campus Careers Workday 官网注册账号，上传英文简历并填写新加坡合法实习资格与可实习时段（2027 年 5–7 月），提交后完成在线测评。",
       "apply_url": "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Singapore/Consulting---Finance-Transformation-Mid-Year-Internship--May-to-July-2027-_778968WD",
+      "fallback_url": "https://www.pwc.com/sg/en/careers/students.html",
       "id": "pwc-singapore__consulting-finance-transformatio__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
@@ -1537,6 +1541,7 @@
       "referral_process": "可通过校友网络对接 PwC 数字化与客户转型团队了解面试案例风格，并争取官网内推链接。",
       "how_to_apply": "在 PwC Global Campus Careers Workday 页面直接投递英文简历，确认 2027 年 7–12 月全职到岗时间，随后按邮件指引完成在线测评与面试。",
       "apply_url": "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Consulting---Commercial-and-Service-Excellence-Off-Cycle-Internship--July-to-December-2027-_779254WD",
+      "fallback_url": "https://www.pwc.com/sg/en/careers/students.html",
       "id": "pwc-singapore__consulting-commercial-and-servic__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",

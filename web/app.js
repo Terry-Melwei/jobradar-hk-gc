@@ -413,6 +413,16 @@ function renderJobs(scopedJobs, today) {
         apply_url: job.apply_url,
       });
 
+      const isWorkday = /myworkdayjobs\.com/i.test(url);
+      const fallbackUrl = safeUrl(job.fallback_url);
+      const workdayHintHtml = isWorkday
+        ? `<p style="margin-top:8px;font-size:12px;color:var(--muted);">提示：该岗位使用 Workday 系统，每周六下午（香港时间约 13:00–18:00）常有例行维护导致短暂打不开，非链接失效，稍后刷新即可。${
+            fallbackUrl
+              ? ` <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">企业官网主入口备用 ↗</a>`
+              : ''
+          }</p>`
+        : '';
+
       return `
         <article class="job-card status-${escapeHtml(st)}" data-id="${escapeHtml(job.id)}" ${idx === 0 ? 'data-tour="first-card"' : ''}>
           <div class="job-header">
@@ -479,6 +489,7 @@ function renderJobs(scopedJobs, today) {
             <div class="detail-box">
               <h4>5. 申请步骤与流程</h4>
               <p>${escapeHtml(job.how_to_apply || '点击上方直达官网入口申请。')}</p>
+              ${workdayHintHtml}
             </div>
             <div class="detail-box full-span">
               <h4>6. 个人备注（仅保存在本机浏览器）</h4>

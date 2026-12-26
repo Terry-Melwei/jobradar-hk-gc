@@ -153,7 +153,7 @@
 ### 25. Mizuho Securities Asia（瑞穗证券亚洲） — 2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong
 - **Track / Type**: 投行与资本市场 | 2027暑期 | 香港 (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
-- **Apply URL**: https://mizuhogroup.wd102.myworkdayjobs.com/external/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510
+- **Apply URL**: https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510
 - **Summary**: 在香港 ECM 与企业融资团队支持 IPO、增发、大宗交易及股权挂钩产品的承揽与执行，包括跟踪资本市场与可比交易、制作 Pitch 材料与估值模型、协助尽调及投资者路演支持。
 
 ### 26. PIMCO（品浩） — 2027 Summer Internship – Account Analyst, APAC

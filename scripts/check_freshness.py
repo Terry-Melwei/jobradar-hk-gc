@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Live URL freshness & deadline verifier for JobRadar HK/GC.
 
-Checks each job's deadline_date against today (Asia/Hong_Kong) and optionally
-probes HTTP status & closed-posting markers. Handles Cloudflare/bot-protected
-HTTP 403/429 responses gracefully as `protected_skip` rather than false-expiring
-valid bank/corporate portals.
+Includes Workday CXS JSON verification so Workday SPAs (which return HTTP 200
+even for closed postings, and go into weekly Saturday afternoon HKT maintenance
+on wd1/wd3 clusters) are verified accurately without false expirations.
 """
 
 from __future__ import annotations
@@ -14,6 +13,7 @@ import json
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -40,7 +40,20 @@ CLOSED_PATTERNS = re.compile(
     r"this\s+job\s+(?:is\s+)?(?:no\s+longer\s+available|has\s+expired|is\s+closed)|"
     r"position\s+has\s+been\s+filled|"
     r"applications?\s+(?:are\s+)?now\s+closed|"
+    r"job\s+posting\s+not\s+found|"
     r"该职位已下线|该岗位已停止招聘|网申已截止",
+    re.I,
+)
+
+MAINTENANCE_PATTERNS = re.compile(
+    r"under\s+maintenance|weekly\s+refresh\s+process|temporarily\s+unavailable|"
+    r"scheduled\s+maintenance|system\s+maintenance",
+    re.I,
+)
+
+WORKDAY_URL_RE = re.compile(
+    r"^https?://(?P<tenant>[a-z0-9-]+)\.(?P<wd>wd\d+)\.myworkdayjobs\.com/"
+    r"(?:(?P<locale>[a-z]{2}-[A-Z]{2})/)?(?P<site>[^/]+)/job/(?P<rest>.+)$",
     re.I,
 )
 
@@ -55,8 +68,65 @@ def is_deadline_passed(deadline_date: str | None, today_str: str) -> bool:
     return deadline_date < today_str
 
 
+def to_workday_cxs_url(apply_url: str) -> str | None:
+    """Convert a public Workday job URL to its true CXS JSON detail endpoint."""
+    clean = (apply_url or "").split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    m = WORKDAY_URL_RE.match(clean)
+    if not m:
+        return None
+    tenant = m.group("tenant")
+    wd = m.group("wd")
+    site = m.group("site")
+    rest = m.group("rest")
+    return f"https://{tenant}.{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/job/{rest}"
+
+
+def probe_workday(url: str, timeout: int = 10) -> tuple[str, int | None, str]:
+    cxs_url = to_workday_cxs_url(url)
+    if not cxs_url:
+        return probe_url(url, timeout=timeout)
+
+    req = urllib.request.Request(
+        cxs_url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json, text/plain, */*",
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            code = getattr(resp, "status", 200)
+            body = resp.read(65536).decode("utf-8", errors="replace")
+            if MAINTENANCE_PATTERNS.search(body):
+                return "maintenance_skip", code, "Workday maintenance window (kept active)"
+            try:
+                data = json.loads(body)
+            except ValueError:
+                return "maintenance_skip", code, "Workday non-JSON/maintenance response (kept active)"
+            info = data.get("jobPostingInfo")
+            if isinstance(info, dict) and info.get("title"):
+                if info.get("canApply") is False:
+                    return "closed_detected", code, "Workday canApply=false"
+                return "verified_live", code, "Workday CXS active"
+            if CLOSED_PATTERNS.search(body):
+                return "dead_link", code, "Workday job not found"
+            return "maintenance_skip", code, "Workday partial response (kept active)"
+    except urllib.error.HTTPError as err:
+        if err.code in (404, 410):
+            return "dead_link", err.code, f"Workday CXS HTTP {err.code}"
+        if err.code in (429, 500, 502, 503, 504):
+            return "maintenance_skip", err.code, f"Workday maintenance/rate-limit HTTP {err.code} (kept active)"
+        return "protected_skip", err.code, f"Workday HTTP {err.code} (kept active)"
+    except Exception as exc:
+        return "maintenance_skip", None, f"Workday unreachable ({type(exc).__name__}, kept active)"
+
+
 def probe_url(url: str, timeout: int = 10) -> tuple[str, int | None, str]:
     """Return (verify_status, http_code, note)."""
+    if "myworkdayjobs.com" in (url or "").lower():
+        return probe_workday(url, timeout=timeout)
+
     req = urllib.request.Request(
         url,
         headers={
@@ -70,6 +140,8 @@ def probe_url(url: str, timeout: int = 10) -> tuple[str, int | None, str]:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             code = getattr(resp, "status", 200)
             body = resp.read(65536).decode("utf-8", errors="replace")
+            if MAINTENANCE_PATTERNS.search(body):
+                return "maintenance_skip", code, "Site under maintenance (kept active)"
             if CLOSED_PATTERNS.search(body):
                 return "closed_detected", code, "Closed marker found in response body"
             return "verified_live", code, "OK"
@@ -128,7 +200,6 @@ def main() -> int:
         for fut in as_completed(futs):
             checked.append(fut.result())
 
-    # Preserve deterministic order by id
     order = {j.get("id"): idx for idx, j in enumerate(jobs)}
     checked.sort(key=lambda j: order.get(j.get("id"), 99999))
 

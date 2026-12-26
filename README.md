@@ -24,7 +24,7 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-26T15:21:11+08:00` ｜ 当前已核验在招岗位：**59** 个
+> 最后自动更新（HKT）：`2026-12-26T15:49:38+08:00` ｜ 当前已核验在招岗位：**59** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@
 | **Man Group（英仕曼集团）** | Quant Research Analyst Intern | 买方投研与一级市场 | 日常实习 | 上海 | 滚动招满即止 | [Apply](https://job-boards.eu.greenhouse.io/mangroup/jobs/4982410101) |
 | **Marshall Wace** | Quant Developer Intern - Hong Kong 2027 | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002) |
 | **Millennium（千禧年基金）** | 2027 Marketing and Communications Intern, Hong Kong | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://campusjobs.mlp.com/careers/job/755959495059) |
-| **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/external/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510) |
+| **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510) |
 | **PIMCO（品浩）** | 2027 Summer Internship – Account Analyst, APAC | 买方投研与一级市场 | 2027暑期 | 香港/新加坡/上海 | 分批滚动审核，招满即止 | [Apply](https://pimco.wd1.myworkdayjobs.com/en-US/pimco-careers/job/Singapore/XMLNAME-2027-Summer-Internship---Account-Analyst--APAC_R106818-1) |
 | **PwC Singapore** | Consulting - Finance Transformation Mid Year Internship (May to July 2027) | 管理与战略咨询 | 2027暑期 | 新加坡/APAC | 滚动招满即止 | [Apply](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Singapore/Consulting---Finance-Transformation-Mid-Year-Internship--May-to-July-2027-_778968WD) |
 | **PwC Singapore** | Consulting - Commercial and Service Excellence Off Cycle Internship (July to December 2027) | 管理与战略咨询 | 日常实习 | 新加坡/APAC | 滚动招满即止 | [Apply](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Consulting---Commercial-and-Service-Excellence-Off-Cycle-Internship--July-to-December-2027-_779254WD) |

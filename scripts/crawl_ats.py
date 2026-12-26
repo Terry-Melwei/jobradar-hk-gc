@@ -556,13 +556,31 @@ def main() -> int:
     workday_cfgs = [c for c in ats_companies if c.get("ats") == "workday"]
     other_cfgs = [c for c in ats_companies if c.get("ats") != "workday"]
 
+    out_path = Path(args.out)
+    prev_by_company: dict[str, list[dict[str, Any]]] = {}
+    if out_path.exists():
+        try:
+            prev_data = json.loads(out_path.read_text(encoding="utf-8"))
+            for pj in prev_data.get("jobs", []):
+                prev_by_company.setdefault(pj.get("company", ""), []).append(pj)
+        except Exception:
+            pass
+
     all_jobs: list[dict[str, Any]] = []
     errors: list[dict[str, str]] = []
 
     def record_result(company: str, jobs: list[dict[str, Any]], err: str | None) -> None:
         if err:
             errors.append({"company": company, "error": err})
-            print(f"[WARN] {company}: {err}", file=sys.stderr)
+            carried = prev_by_company.get(company, [])
+            if carried:
+                for cj in carried:
+                    cj_copy = dict(cj)
+                    cj_copy["stale_carryover"] = True
+                    all_jobs.append(cj_copy)
+                print(f"[WARN] {company}: {err} (carried over {len(carried)} prior active jobs)", file=sys.stderr)
+            else:
+                print(f"[WARN] {company}: {err}", file=sys.stderr)
         else:
             kept = sort_company_jobs(jobs)[: args.max_per_company]
             all_jobs.extend(kept)
