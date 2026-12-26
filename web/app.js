@@ -116,6 +116,15 @@ function githubIssueUrl(template, params) {
   return `${base}?${qs.toString()}`;
 }
 
+function trackEvent(name, props) {
+  try {
+    if (window.umami && typeof window.umami.track === 'function') {
+      if (props) window.umami.track(name, props);
+      else window.umami.track(name);
+    }
+  } catch (_) {}
+}
+
 function showToast(text, undoFn = null) {
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
@@ -460,7 +469,7 @@ function renderJobs(scopedJobs, today) {
             <div class="utility-buttons">
               ${
                 url
-                  ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">直达官网申请 ↗</a>`
+                  ? `<a class="btn btn-primary btn-sm" data-action="apply-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">直达官网申请 ↗</a>`
                   : ''
               }
               <button type="button" class="btn btn-sm" data-action="share">分享</button>
@@ -523,6 +532,7 @@ function attachCardListeners(list, renderedJobs) {
         const target = btn.dataset.status;
         const prev = job._status || 'new';
         const next = prev === target ? 'new' : target;
+        trackEvent('job_status_change', { status: next });
         updateJobUserState(
           jobId,
           { status: next },
@@ -538,7 +548,19 @@ function attachCardListeners(list, renderedJobs) {
       renderDashboard();
     });
 
+    const applyLink = card.querySelector('[data-action="apply-link"]');
+    if (applyLink) {
+      applyLink.addEventListener('click', () => {
+        trackEvent('apply_click', {
+          company: job.company,
+          track: job.track,
+          level: job.level,
+        });
+      });
+    }
+
     card.querySelector('[data-action="share"]').addEventListener('click', async () => {
+      trackEvent('share_copy', { company: job.company });
       const shareText = [
         `【真在招】${job.company} — ${job.role_title}`,
         `行业：${job.track}｜类型：${job.internship_type}｜地点：${job.location} (${job.work_mode})`,
@@ -625,6 +647,7 @@ function exportCsv() {
   a.download = `jobradar-tracker-${todayHktStr()}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
+  trackEvent('export_csv');
   showToast('已导出 Excel 兼容 CSV 跟踪表');
 }
 
@@ -739,6 +762,7 @@ function bindGlobalEvents() {
       applyResumeToProfile(parsed);
       renderProfilePanel();
       renderDashboard(true);
+      trackEvent('resume_parsed', { source: 'file', skills_count: parsed.skills.length });
       showToast(`解析完成并已自动勾选 6 维画像（命中 ${parsed.skills.length} 项技能）`);
     } catch (err) {
       showToast('解析提示：' + err.message);
@@ -769,6 +793,7 @@ function bindGlobalEvents() {
     applyResumeToProfile(parsed);
     renderProfilePanel();
     renderDashboard(true);
+    trackEvent('resume_parsed', { source: 'paste', skills_count: parsed.skills.length });
     showToast(`文本解析完成并已自动勾选 6 维画像（命中 ${parsed.skills.length} 项技能）`);
   });
 
