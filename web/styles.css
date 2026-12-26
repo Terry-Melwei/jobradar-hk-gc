@@ -802,6 +802,97 @@ body {
   gap: 8px;
 }
 
+/* MBB Editorial Welcome & Positioning Card */
+.tour-welcome-card {
+  width: min(560px, calc(100vw - 24px)) !important;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 24px 26px 22px;
+  border-top: 3px solid var(--navy);
+}
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.welcome-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.welcome-title {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.welcome-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.welcome-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.welcome-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.welcome-num {
+  flex: 0 0 auto;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-top: 1px;
+}
+
+.welcome-point strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.welcome-point p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.welcome-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 /* Empty & Footer */
 .empty-state {
   text-align: center;

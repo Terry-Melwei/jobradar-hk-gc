@@ -225,6 +225,24 @@ function renderProfilePanel() {
   renderResumeSummary();
 }
 
+function applyResumeToProfile(parsed) {
+  if (!parsed) return;
+  if (parsed.inferredSchoolTier) state.profile.schoolTier = parsed.inferredSchoolTier;
+  if (parsed.inferredDegree) state.profile.degree = parsed.inferredDegree;
+  if (parsed.inferredGradYear) state.profile.gradYear = parsed.inferredGradYear;
+  if (parsed.inferredGpaBand) state.profile.gpaBand = parsed.inferredGpaBand;
+  if (parsed.inferredCantonese) state.profile.cantonese = parsed.inferredCantonese;
+  if (parsed.inferredTracks?.length) state.profile.tracks = [...parsed.inferredTracks];
+  saveJson(STORAGE_KEYS.profile, state.profile);
+}
+
+function switchProfileMode(mode) {
+  state.activeMode = mode;
+  document.querySelectorAll('.mode-tab').forEach((t) => t.classList.toggle('active', t.dataset.mode === mode));
+  document.getElementById('wizardPane').classList.toggle('hidden', mode !== 'wizard');
+  document.getElementById('resumePane').classList.toggle('hidden', mode !== 'resume');
+}
+
 function renderResumeSummary() {
   const box = document.getElementById('resumeSummaryBox');
   const r = state.resumeData;
@@ -235,27 +253,26 @@ function renderResumeSummary() {
   box.classList.remove('hidden');
   const skillsHtml = r.skills.length
     ? r.skills.map((s) => `<span class="pill-match">✓ ${escapeHtml(s)}</span>`).join('')
-    : '<span class="pill-mismatch">暂未命中预设关键词（可继续结合上方 6 维选项使用）</span>';
+    : '<span class="pill-mismatch">暂未命中预设关键词（可继续结合 6 维选项使用）</span>';
+  const filledLine =
+    r.autoFilledLabels && r.autoFilledLabels.length
+      ? `<div style="margin-top:6px;font-size:12.5px;color:var(--navy);">已自动为你勾选并同步至「免简历 · 6 维勾选」：<strong>${escapeHtml(r.autoFilledLabels.join(' · '))}</strong></div>`
+      : '';
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
       <strong>已在本地解析简历（${r.charCount} 字，命中 ${r.skills.length} 项核心技能）</strong>
       <div style="display:flex;gap:6px;">
-        <button type="button" class="btn btn-sm btn-primary" id="syncResumeProfileBtn">一键同步推断画像</button>
+        <button type="button" class="btn btn-sm btn-primary" id="viewSyncedProfileBtn">查看 / 微调已勾选画像 →</button>
         <button type="button" class="btn btn-sm" id="clearResumeBtn">清除本地简历</button>
       </div>
     </div>
+    ${filledLine}
     <div class="resume-skills">${skillsHtml}</div>
   `;
 
-  document.getElementById('syncResumeProfileBtn').addEventListener('click', () => {
-    if (r.inferredGradYear) state.profile.gradYear = r.inferredGradYear;
-    if (r.inferredDegree) state.profile.degree = r.inferredDegree;
-    if (r.inferredCantonese) state.profile.cantonese = r.inferredCantonese;
-    if (r.inferredTracks?.length) state.profile.tracks = r.inferredTracks;
-    saveJson(STORAGE_KEYS.profile, state.profile);
-    renderProfilePanel();
-    renderDashboard(true);
-    showToast('已将简历推断维度同步至 6 维画像并刷新列表');
+  document.getElementById('viewSyncedProfileBtn').addEventListener('click', () => {
+    switchProfileMode('wizard');
+    showToast('已切换至 6 维画像，简历识别项已为你自动勾好，可随时微调');
   });
 
   document.getElementById('clearResumeBtn').addEventListener('click', () => {
@@ -672,12 +689,7 @@ function bindGlobalEvents() {
 
   // Personalization mode switcher
   document.querySelectorAll('.mode-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      state.activeMode = tab.dataset.mode;
-      document.querySelectorAll('.mode-tab').forEach((t) => t.classList.toggle('active', t === tab));
-      document.getElementById('wizardPane').classList.toggle('hidden', state.activeMode !== 'wizard');
-      document.getElementById('resumePane').classList.toggle('hidden', state.activeMode !== 'resume');
-    });
+    tab.addEventListener('click', () => switchProfileMode(tab.dataset.mode));
   });
 
   // Collapse personalization panel
@@ -713,9 +725,10 @@ function bindGlobalEvents() {
       const parsed = await parseResumeFile(file);
       state.resumeData = parsed;
       saveJson(STORAGE_KEYS.resume, parsed);
-      renderResumeSummary();
+      applyResumeToProfile(parsed);
+      renderProfilePanel();
       renderDashboard(true);
-      showToast(`解析完成：命中 ${parsed.skills.length} 项技能，已刷新匹配分`);
+      showToast(`解析完成并已自动勾选 6 维画像（命中 ${parsed.skills.length} 项技能）`);
     } catch (err) {
       showToast('解析提示：' + err.message);
     }
@@ -742,9 +755,10 @@ function bindGlobalEvents() {
     const parsed = extractResumeProfile(text);
     state.resumeData = parsed;
     saveJson(STORAGE_KEYS.resume, parsed);
-    renderResumeSummary();
+    applyResumeToProfile(parsed);
+    renderProfilePanel();
     renderDashboard(true);
-    showToast(`文本解析完成：命中 ${parsed.skills.length} 项技能，已刷新匹配分`);
+    showToast(`文本解析完成并已自动勾选 6 维画像（命中 ${parsed.skills.length} 项技能）`);
   });
 
   // Secondary filters

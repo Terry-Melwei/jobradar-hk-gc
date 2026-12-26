@@ -1,22 +1,41 @@
 /**
- * Interactive Spotlight Onboarding Tour for JobRadar HK/GC.
- * Dims the page while highlighting each functional module with a crisp
- * editorial callout explaining what it does and what action to take.
+ * Unified Welcome Positioning Card + Interactive Spotlight Onboarding Tour.
+ * Step 0 introduces the product's positioning (no promoted noise, direct official
+ * ATS "hidden" openings, fast matching), then steps 1–5 spotlight each module.
  */
 
-const TOUR_STORAGE_KEY = 'jobradar_tour_done_v1';
+const TOUR_STORAGE_KEY = 'jobradar_tour_done_v2';
 
 const TOUR_STEPS = [
+  {
+    type: 'welcome',
+    title: '欢迎来到 JobRadar HK/GC',
+    subtitle: '把找岗位的时间，留给真正重要的准备。',
+    points: [
+      {
+        heading: '没有推广置顶与无效推荐',
+        desc: '在传统求职软件里，排在前面的常常是付费推广位、猎头搬运岗或早已招满的过期信息，真正契合你的岗位反而被埋在后面。',
+      },
+      {
+        heading: '补齐“只在官网发布”的隐藏岗位',
+        desc: '许多顶级投行、买方基金、战略咨询与跨国企业只在自家官网（Greenhouse / Workday 等系统）发布实习与校招，并不会同步到求职软件。',
+      },
+      {
+        heading: '一站归整，按背景极速决策',
+        desc: '我们每天香港时间 08:00 自动巡检官网并清理失效链接。勾选你的背景或本地拖入简历（纯浏览器解析，不上传），即可按匹配度与截止日一眼锁定最该投的岗位，直达官网申请。',
+      },
+    ],
+  },
   {
     selector: '[data-tour="schedule"]',
     title: '每日自动更新机制',
     body: '本雷达每天香港时间 08:00 自动巡检企业官网并下架已关闭岗位。这里实时展示上次更新时间与下次预计更新时间，确保你看到的都是有效网申入口。',
-    actionTip: '操作建议：可每周四或周一固定来刷一次，优先投递临近截止的岗位。',
+    actionTip: '操作建议：可每周固定来刷一次，优先投递临近截止的岗位。',
   },
   {
     selector: '[data-tour="profile"]',
-    title: '第 1 步：设置求职画像或本地解析简历',
-    body: '勾选你的院校、学历、毕业年份、目标行业和意向地点，或切换到右侧标签拖入 PDF/Word 简历（仅在浏览器本地解析，绝不上传服务器）。',
+    title: '第 1 步：勾选画像或本地解析简历',
+    body: '你可以直接勾选院校、学历、毕业年份、目标行业和地点，或切换到「本地解析简历」拖入 PDF/Word——系统会自动帮你把识别到的学校、学历、毕业年份与 GPA 勾好，且简历绝不上传服务器。',
     actionTip: '实时联动：每增删一个行业或地点，下方的统计数字与岗位列表都会立刻刷新。',
   },
   {
@@ -69,13 +88,14 @@ function clearHighlight() {
 }
 
 function positionPopover(target) {
+  popoverEl.classList.remove('tour-welcome-card');
   const rect = target.getBoundingClientRect();
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const popWidth = Math.min(360, vw - 24);
   popoverEl.style.width = `${popWidth}px`;
+  popoverEl.style.transform = '';
 
-  // Measure height after rendering content
   const popRect = popoverEl.getBoundingClientRect();
   const popHeight = popRect.height || 210;
 
@@ -95,13 +115,67 @@ function positionPopover(target) {
   popoverEl.style.left = `${Math.round(left)}px`;
 }
 
-function renderStep(idx) {
+function renderWelcome(step) {
   clearHighlight();
+  popoverEl.classList.add('tour-welcome-card');
+  popoverEl.style.width = '';
+  popoverEl.style.top = '50%';
+  popoverEl.style.left = '50%';
+  popoverEl.style.transform = 'translate(-50%, -50%)';
+
+  const pointsHtml = step.points
+    .map(
+      (pt, i) => `
+      <div class="welcome-point">
+        <span class="welcome-num">0${i + 1}</span>
+        <div>
+          <strong>${pt.heading}</strong>
+          <p>${pt.desc}</p>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  popoverEl.innerHTML = `
+    <div class="welcome-header">
+      <div>
+        <div class="welcome-kicker">JOBRADAR HK / GC</div>
+        <h3 class="welcome-title">${step.title}</h3>
+        <p class="welcome-sub">${step.subtitle}</p>
+      </div>
+      <button type="button" class="tour-skip" id="tourSkipBtn" aria-label="关闭欢迎窗">关闭</button>
+    </div>
+    <div class="welcome-points">${pointsHtml}</div>
+    <div class="welcome-actions">
+      <button type="button" class="btn" id="welcomeDismissBtn">直接开始使用</button>
+      <button type="button" class="btn btn-primary" id="welcomeStartTourBtn">花 20 秒看使用引导 →</button>
+    </div>
+  `;
+
+  popoverEl.classList.remove('hidden');
+  overlayEl.classList.remove('hidden');
+
+  document.getElementById('tourSkipBtn').addEventListener('click', endTour);
+  document.getElementById('welcomeDismissBtn').addEventListener('click', endTour);
+  document.getElementById('welcomeStartTourBtn').addEventListener('click', () => {
+    currentIdx = 1;
+    renderStep(1);
+  });
+}
+
+function renderStep(idx) {
   const step = TOUR_STEPS[idx];
   if (!step) {
     endTour();
     return;
   }
+  if (step.type === 'welcome') {
+    renderWelcome(step);
+    return;
+  }
+
+  clearHighlight();
   const target = document.querySelector(step.selector);
   if (!target) {
     if (idx + 1 < TOUR_STEPS.length) {
@@ -117,19 +191,19 @@ function renderStep(idx) {
   target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   target.classList.add('tour-spotlight');
 
-  const isFirst = idx === 0;
+  const spotlightTotal = TOUR_STEPS.length - 1;
   const isLast = idx === TOUR_STEPS.length - 1;
 
   popoverEl.innerHTML = `
     <div class="tour-step-meta">
-      <span>新手引导 · ${idx + 1} / ${TOUR_STEPS.length}</span>
+      <span>新手引导 · ${idx} / ${spotlightTotal}</span>
       <button type="button" class="tour-skip" id="tourSkipBtn">跳过</button>
     </div>
     <h4 class="tour-title">${step.title}</h4>
     <p class="tour-body">${step.body}</p>
     <p class="tour-tip">${step.actionTip}</p>
     <div class="tour-actions">
-      <button type="button" class="btn btn-sm" id="tourPrevBtn" ${isFirst ? 'disabled' : ''}>上一步</button>
+      <button type="button" class="btn btn-sm" id="tourPrevBtn">上一步</button>
       <button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${isLast ? '开始使用' : '下一步 →'}</button>
     </div>
   `;
@@ -153,7 +227,6 @@ function renderStep(idx) {
     }
   });
 
-  // Position immediately and again after smooth scroll settles
   positionPopover(target);
   setTimeout(() => {
     if (isOpen && activeEl === target) positionPopover(target);
@@ -184,7 +257,10 @@ export function endTour() {
   isOpen = false;
   clearHighlight();
   if (overlayEl) overlayEl.classList.add('hidden');
-  if (popoverEl) popoverEl.classList.add('hidden');
+  if (popoverEl) {
+    popoverEl.classList.add('hidden');
+    popoverEl.classList.remove('tour-welcome-card');
+  }
   window.removeEventListener('keydown', handleKeydown);
   window.removeEventListener('resize', handleResizeOrScroll);
   window.removeEventListener('scroll', handleResizeOrScroll);
@@ -197,8 +273,7 @@ export function maybeStartTourOnFirstVisit() {
   try {
     if (localStorage.getItem(TOUR_STORAGE_KEY) === '1') return;
   } catch (_) {}
-  // Slight delay so initial job cards finish rendering before spotlighting first card
   setTimeout(() => {
     startTour();
-  }, 320);
+  }, 260);
 }

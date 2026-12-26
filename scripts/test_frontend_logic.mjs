@@ -18,18 +18,31 @@ const jobs = feed.jobs;
 
 assert.ok(jobs.length >= 20, `Expected >=20 jobs, got ${jobs.length}`);
 
-// 1. Test client-side resume extractor
+// 1. Test client-side resume extractor (bilingual school tier, GPA, grad year, Cantonese, skills)
 const sampleResume = `
+The Chinese University of Hong Kong (CUHK)
 Bachelor of Business Administration (Finance), Expected Graduation: May 2028
-Skills: Python (Pandas), SQL, Excel VBA, Bloomberg, DCF Valuation, Financial Modeling, AI Workflow (Claude / ChatGPT), English fluent.
+GPA: 3.72 / 4.00 | Languages: Mandarin (Native), English (Fluent), Cantonese (Fluent)
+Skills: Python (Pandas), SQL, Excel VBA, Bloomberg, DCF Valuation, Financial Modeling, AI Workflow (Claude / ChatGPT).
 Experience: Management Consulting Intern (Strategy & GTM), Equity Research Intern.
 `;
 const parsed = extractResumeProfile(sampleResume);
+assert.equal(parsed.inferredSchoolTier, 'hk_top3');
 assert.equal(parsed.inferredGradYear, 2028);
 assert.equal(parsed.inferredDegree, 'undergrad');
+assert.equal(parsed.inferredGpaBand, 'high');
+assert.equal(parsed.inferredCantonese, 'fluent');
+assert.ok(parsed.autoFilledLabels.length >= 4);
 assert.ok(parsed.skills.includes('Python'));
 assert.ok(parsed.skills.includes('DCF'));
 assert.ok(parsed.skills.includes('Bloomberg'));
+
+const c9Resume = `复旦大学 金融硕士 2025-2027 预计2027届毕业 GPA 3.35/4.0`;
+const parsedC9 = extractResumeProfile(c9Resume);
+assert.equal(parsedC9.inferredSchoolTier, 'c9_985');
+assert.equal(parsedC9.inferredDegree, 'master');
+assert.equal(parsedC9.inferredGradYear, 2027);
+assert.equal(parsedC9.inferredGpaBand, 'mid');
 
 // 2. Test strict profile-scoped real-time filtering (e.g., keeping ONLY 管理与战略咨询)
 const consultingOnlyProfile = {

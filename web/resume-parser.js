@@ -37,39 +37,130 @@ const SKILL_PATTERNS = [
   ['English', /english|ielts|toefl|英语|流利英文/i],
 ];
 
+const SCHOOL_TIER_RULES = [
+  [
+    'hk_top3',
+    '香港前三/港五',
+    /\b(cuhk|hku|hkust|polyu|cityu)\b|chinese\s+university\s+of\s+hong\s+kong|university\s+of\s+hong\s+kong|hong\s+kong\s+university\s+of\s+science|香港中文大学|香港大学|香港科技大学|香港理工大学|香港城市大学/i,
+  ],
+  [
+    'overseas_top50',
+    '海外名校 Top 50',
+    /\b(oxford|cambridge|harvard|stanford|mit|wharton|upenn|university\s+of\s+pennsylvania|columbia\s+university|cornell|uchicago|university\s+of\s+chicago|uc\s*berkeley|ucla|nyu|new\s+york\s+university|lse|london\s+school\s+of\s+economics|imperial\s+college|ucl|nus|national\s+university\s+of\s+singapore|ntu|nanyang\s+technological|university\s+of\s+toronto|university\s+of\s+melbourne|university\s+of\s+sydney|yale|princeton|duke|northwestern|university\s+of\s+michigan|warwick)\b|牛津|剑桥|哈佛|斯坦福|麻省理工|沃顿|哥伦比亚大学|康奈尔|芝加哥大学|伯克利|伦敦政经|帝国理工|伦敦大学学院|新加坡国立|南洋理工/i,
+  ],
+  [
+    'c9_985',
+    '内地 C9 / 985',
+    /\b(tsinghua|peking\s+university|pku|fudan|sjtu|shanghai\s+jiao\s*tong|zhejiang\s+university|zju|nanjing\s+university|nju|ustc|renmin\s+university|ruc|sun\s+yat[- ]sen|wuhan\s+university|nankai|tongji|xiamen\s+university|beihang|harbin\s+institute)\b|清华大学|北京大学|北大|复旦大学|复旦|上海交通大学|上海交大|浙江大学|南京大学|中国科学技术大学|中科大|中国人民大学|中山大学|武汉大学|南开大学|同济大学|厦门大学|北京航空航天|哈尔滨工业大学|985/i,
+  ],
+  [
+    '211_fin',
+    '内地 211 / 财经强校',
+    /\b(sufe|cufe|uibe|swufe|zuel)\b|上海财经|中央财经|对外经济贸易|西南财经|中南财经政法|中国政法|211/i,
+  ],
+];
+
+const DEGREE_LABELS = {
+  phd: '博士在读',
+  master: '硕士/MBA',
+  undergrad: '本科在读',
+};
+
+const GPA_LABELS = {
+  high: 'GPA ≥ 3.5',
+  mid: 'GPA 3.2–3.5',
+  low: 'GPA < 3.2',
+};
+
+function inferGradYear(text) {
+  // 1. Prioritize explicit graduation / expected cues
+  const cuePatterns = [
+    /(?:expected(?:\s+graduation)?|graduat(?:ing|ion)|class\s+of|预计毕业|预计|毕业时间|届)[^0-9]{0,24}\b(202[6-9]|2030)\b/gi,
+    /\b(202[6-9]|2030)\s*届/g,
+    /\b202[0-6]\s*(?:[-–—~]|to|至)\s*(?:(?:may|jun|june|jul|july|aug|dec|0?[5-8]月?)\s*)?(202[6-9]|2030)\b/gi,
+  ];
+  const cueYears = [];
+  for (const pat of cuePatterns) {
+    for (const m of text.matchAll(pat)) {
+      const y = Number(m[1]);
+      if (y >= 2026 && y <= 2030) cueYears.push(y);
+    }
+  }
+  if (cueYears.length) return Math.max(...cueYears);
+
+  // 2. Fallback to latest year in 2026-2030
+  const allYears = [...text.matchAll(/\b(202[6-9]|2030)\b/g)].map((m) => Number(m[1]));
+  return allYears.length ? Math.max(...allYears) : null;
+}
+
+function inferGpaBand(text) {
+  const values = [];
+  for (const m of text.matchAll(/gpa[^0-9]{0,16}([234]\.\d{1,2})/gi)) {
+    const v = parseFloat(m[1]);
+    if (v >= 2.0 && v <= 4.3) values.push(v);
+  }
+  for (const m of text.matchAll(/\b([234]\.\d{1,2})\s*\/\s*4(?:\.00?)?\b/g)) {
+    const v = parseFloat(m[1]);
+    if (v >= 2.0 && v <= 4.3) values.push(v);
+  }
+  if (values.length) {
+    const best = Math.max(...values);
+    if (best >= 3.5) return 'high';
+    if (best >= 3.2) return 'mid';
+    return 'low';
+  }
+  if (/first\s+class\s+hon|upper\s+second|\b2:1\b/i.test(text)) {
+    return 'high';
+  }
+  return null;
+}
+
 export function extractResumeProfile(rawText) {
   const text = String(rawText || '').trim();
   if (!text) {
     return {
       charCount: 0,
       skills: [],
+      inferredSchoolTier: null,
       inferredGradYear: null,
       inferredDegree: null,
+      inferredGpaBand: null,
       inferredCantonese: null,
       inferredTracks: [],
+      autoFilledLabels: [],
       rawSnippet: '',
     };
   }
 
   const skills = SKILL_PATTERNS.filter(([, re]) => re.test(text)).map(([name]) => name);
 
-  // Infer graduation year (latest year between 2026 and 2030 mentioned near grad/education)
-  const years = [...text.matchAll(/\b(202[6-9]|2030)\b/g)].map((m) => Number(m[1]));
-  const inferredGradYear = years.length ? Math.max(...years) : null;
+  let inferredSchoolTier = null;
+  let schoolLabel = null;
+  for (const [tierKey, label, re] of SCHOOL_TIER_RULES) {
+    if (re.test(text)) {
+      inferredSchoolTier = tierKey;
+      schoolLabel = label;
+      break;
+    }
+  }
 
-  // Infer degree
+  const inferredGradYear = inferGradYear(text);
+  const inferredGpaBand = inferGpaBand(text);
+
   let inferredDegree = null;
   if (/\bphd\b|doctor\s+of|博士/i.test(text)) inferredDegree = 'phd';
-  else if (/\bmaster\b|\bmba\b|\bmsc\b|\bmfin\b|硕士/i.test(text)) inferredDegree = 'master';
+  else if (/\bmaster\b|\bmba\b|\bmsc\b|\bmfin\b|\bmba\b|硕士/i.test(text)) inferredDegree = 'master';
   else if (/\bbachelor\b|\bbba\b|\bbsc\b|\bba\b|本科|学士/i.test(text)) inferredDegree = 'undergrad';
 
-  // Infer Cantonese
   let inferredCantonese = null;
-  if (/(fluent|native|母语|流利)[^.\n]{0,20}(cantonese|粤语|廣東話)|(cantonese|粤语|廣東話)[^.\n]{0,15}(fluent|native|母语|流利)/i.test(text)) {
+  if (
+    /(fluent|native|proficient|母语|流利)[^.\n]{0,20}(cantonese|粤语|廣東話)|(cantonese|粤语|廣東話)[^.\n]{0,15}(fluent|native|proficient|母语|流利)/i.test(
+      text
+    )
+  ) {
     inferredCantonese = 'fluent';
   }
 
-  // Infer likely tracks from skills
   const inferredTracks = [];
   if (skills.some((s) => ['Consulting', 'Strategy', 'Case Analysis'].includes(s))) {
     inferredTracks.push('管理与战略咨询');
@@ -87,13 +178,24 @@ export function extractResumeProfile(rawText) {
     inferredTracks.push('跨国企业管培/商分/财务');
   }
 
+  const autoFilledLabels = [];
+  if (schoolLabel) autoFilledLabels.push(schoolLabel);
+  if (inferredDegree) autoFilledLabels.push(DEGREE_LABELS[inferredDegree]);
+  if (inferredGradYear) autoFilledLabels.push(`${inferredGradYear}届`);
+  if (inferredGpaBand) autoFilledLabels.push(GPA_LABELS[inferredGpaBand]);
+  if (inferredCantonese === 'fluent') autoFilledLabels.push('粤语流利');
+  if (inferredTracks.length) autoFilledLabels.push(`${inferredTracks.length} 个意向行业`);
+
   return {
     charCount: text.length,
     skills,
+    inferredSchoolTier,
     inferredGradYear,
     inferredDegree,
+    inferredGpaBand,
     inferredCantonese,
     inferredTracks,
+    autoFilledLabels,
     rawSnippet: text.slice(0, 4000),
   };
 }
