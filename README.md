@@ -24,7 +24,7 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-26T13:51:35+08:00` ｜ 当前已核验在招岗位：**47** 个
+> 最后自动更新（HKT）：`2026-12-26T15:21:11+08:00` ｜ 当前已核验在招岗位：**59** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
@@ -60,21 +60,33 @@
 | **Schonfeld Strategic Advisors** | 2027 Equity Middle Office Intern | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8346895) |
 | **Shopee** | Business Analyst Intern - Regional SPX Express (Spring 2027) | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 | [Apply](https://careers.shopee.co.th/job-detail/J02200182/1) |
 | **Schonfeld Strategic Advisors（顶级多策略对冲基金）** | 2027 Systematic COO Intern (Data & Business Analyst Intern) - Hong Kong | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8244307) |
-| **Databricks** | Strategy & Operations Manager - Demand Gen Programs (APJ) | 管理与战略咨询 | 社招Junior | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8582993002) |
+| **IMC Trading** | Quantitative Trader – Equities (Live Trading) | 买方投研与一级市场 | 社招Junior | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.eu.greenhouse.io/imc/jobs/4787640101) |
+| **Jane Street** | Korea Trading Controls Specialist | 买方投研与一级市场 | 社招Junior | 香港 | 滚动招满即止 (Rolling) | [Apply](https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002) |
+| **LVMH** | Business Finance Analyst Intern | 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/LVMH2/744000161421439) |
+| **LVMH** | Commercial Intern, Regional | 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/LVMH2/744000157401419) |
+| **LVMH** | Creative & Content Intern | 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/LVMH2/744000153442141) |
+| **LVMH** | Data Analytics & Project Management Intern, Travel Retail | 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/LVMH2/744000151759079) |
 | **Marshall Wace** | Investment and Trading Intern | 买方投研与一级市场 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002) |
-| **Marshall Wace** | Technology Intern - 2027 - Singapore | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002) |
 | **Marshall Wace** | Technology Intern - Hong Kong - 2027 | 科技/AI战略与商分 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002) |
-| **Point72** | 2027 Economist Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://boards.greenhouse.io/point72/jobs/8932491002?gh_jid=8932491002) |
+| **Marshall Wace** | Technology Intern - 2027 - Singapore | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002) |
 | **Point72** | 2027 Trader Intern (12-week program) | 买方投研与一级市场 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002) |
+| **Point72** | Corporate Access Intern | 买方投研与一级市场 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002) |
 | **Point72（顶级多策略对冲基金）** | 2027 Asia Summer Internship - Investment Services (Hong Kong / Singapore) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/point72/jobs/8931689002) |
-| **Qube Research & Technologies (QRT)** | 2027 – Internship, Data Engineering | 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8749947002) |
 | **Qube Research & Technologies (QRT)** | 2027 – Internship, Data Scientist | 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002) |
 | **Schonfeld Strategic Advisors** | 2027 Core Operations Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8346893) |
-| **Schonfeld Strategic Advisors** | 2027 Enterprise Data Intern | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8356741) |
 | **Stripe** | Financial Data Analyst Intern, Technical Operations | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://stripe.com/jobs/search?gh_jid=8186442) |
+| **Virtu Financial** | 2027 Internship - Quantitative Researcher (PhD) | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/7617953002) |
+| **Virtu Financial** | 2027 Internship - Quantitative Trading | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/5208637002) |
+| **Virtu Financial** | Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage | 买方投研与一级市场 | 社招Junior | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/7098757002) |
+| **Virtu Financial** | Electronic Trading Support Specialist | 买方投研与一级市场 | 社招Junior | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/4929955002) |
 | **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Debt Capital Markets - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513) |
 | **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Equities - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508) |
-| **Mizuho Securities Asia** | 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507) |
+| **AECOM** | AECOM 2027 Hong Kong Graduate Program | 跨国企业管培/商分/财务 | 应届全职 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/AECOM2/744000167355679) |
+| **FTI Consulting** | Intern, Risk & Investigations | 管理与战略咨询 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1) |
+| **Kearney（科尔尼）** | 2027 Kearney Summer Analyst | 管理与战略咨询 | 2027暑期 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635) |
+| **Kearney（科尔尼）** | 2027 Kearney Summer Associate | 管理与战略咨询 | 2027暑期 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Associate_JR100659) |
+| **Kearney（科尔尼）** | 2027 Business Analyst (General Practice)_Campus | 管理与战略咨询 | 应届全职 | 上海 | 滚动招满即止 (Rolling) | [Apply](https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745) |
+| **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507) |
 <!-- JOBS_TABLE_END -->
 
 ---

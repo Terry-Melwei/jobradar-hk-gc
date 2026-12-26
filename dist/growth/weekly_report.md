@@ -1,8 +1,8 @@
 # JobRadar HK/GC Weekly Verified Bulletin (2026-12-26)
 
-- **Active Verified Roles**: 47
+- **Active Verified Roles**: 59
 - **Urgent Deadlines (≤14 days)**: 5
-- **Companies Covered**: 32
+- **Companies Covered**: 36
 
 ## All Active Roles
 
@@ -198,93 +198,165 @@
 - **Apply URL**: https://job-boards.greenhouse.io/schonfeld/jobs/8244307
 - **Summary**: 常驻香港办公室，加入 Systematic COO 团队：整合 PostgreSQL/REST API 多源数据构建分析库；用 Agent Skills 与 Python 搭建 AI 辅助自然语言数据查询工具；开发交易与运营 KPI 看板并自动化对账流程。
 
-### 33. Databricks — Strategy & Operations Manager - Demand Gen Programs (APJ)
-- **Track / Type**: 管理与战略咨询 | 社招Junior | 新加坡/APAC (线下)
+### 33. IMC Trading — Quantitative Trader – Equities (Live Trading)
+- **Track / Type**: 买方投研与一级市场 | 社招Junior | 香港 (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
-- **Apply URL**: https://databricks.com/company/careers/open-positions/job?gh_jid=8582993002
-- **Summary**: 在 Databricks（新加坡/APAC）担任 Strategy & Operations Manager - Demand Gen Programs (APJ)，围绕「管理与战略咨询」方向开展核心分析与项目支持。 官方 JD 摘要：SLSQ327R270 The Demand Gen Programs team works directly with Databricks' Sales Development and Sales leaders to build a world-class top-of-funnel engine. We give every xDR and AE the programs, plays and insights they need to turn market potential into predictable pipeline and revenue. We work where strategy, AI and...
+- **Apply URL**: https://job-boards.eu.greenhouse.io/imc/jobs/4787640101
+- **Summary**: 在 IMC Trading（香港）担任 Quantitative Trader – Equities (Live Trading)，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：IMC is seeking an experienced Quantitative Trader to focus on live trading operations and performance analysis for high to mid-frequency, delta-one equity strategies in APAC markets. Based in Hong Kong, this role sits close to production trading and is...
 
-### 34. Marshall Wace — Investment and Trading Intern
+### 34. Jane Street — Korea Trading Controls Specialist
+- **Track / Type**: 买方投研与一级市场 | 社招Junior | 香港 (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002
+- **Summary**: 在 Jane Street（香港）担任 Korea Trading Controls Specialist，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the Position We are looking for a Korea-focused Trading Controls Specialist to join our Hong Kong team. This person will focus on interpretation, design, and implementation of pre- and post-trade controls, whilst working with various internal teams to...
+
+### 35. LVMH — Business Finance Analyst Intern
+- **Track / Type**: 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://jobs.smartrecruiters.com/LVMH2/744000161421439
+- **Summary**: 在 LVMH（新加坡/APAC）担任 Business Finance Analyst Intern ，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：Business Finance Analyst Intern Singapore sg
+
+### 36. LVMH — Commercial Intern, Regional
+- **Track / Type**: 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://jobs.smartrecruiters.com/LVMH2/744000157401419
+- **Summary**: 在 LVMH（新加坡/APAC）担任 Commercial Intern, Regional，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：Commercial Intern, Regional Singapore sg
+
+### 37. LVMH — Creative & Content Intern
+- **Track / Type**: 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://jobs.smartrecruiters.com/LVMH2/744000153442141
+- **Summary**: 在 LVMH（新加坡/APAC）担任 Creative & Content Intern，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：Creative & Content Intern Singapore sg
+
+### 38. LVMH — Data Analytics & Project Management Intern, Travel Retail
+- **Track / Type**: 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://jobs.smartrecruiters.com/LVMH2/744000151759079
+- **Summary**: 在 LVMH（新加坡/APAC）担任 Data Analytics & Project Management Intern, Travel Retail，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：Data Analytics & Project Management Intern, Travel Retail Singapore sg
+
+### 39. Marshall Wace — Investment and Trading Intern
 - **Track / Type**: 买方投研与一级市场 | 日常实习 | 香港 (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002
-- **Summary**: 在 Marshall Wace（香港）担任 Investment and Trading Intern，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Investment and Trading Intern Duration: 10 weeks | Location: Hong Kong | Reports to: Head of Asia Treasury About the role Marshall Wace's Asia Treasury team is looking for a technically minded undergraduate to spend 10 weeks mapping, documenting and improving the workflows that underpin Treasury operations in Hong...
+- **Summary**: 在 Marshall Wace（香港）担任 Investment and Trading Intern，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Investment and Trading Intern Duration: 10 weeks | Location: Hong Kong | Reports to: Head of Asia Treasury About the role Marshall Wace's Asia Treasury team is looking for a technically minded undergraduate to spend 10 weeks mapping, documenting and...
 
-### 35. Marshall Wace — Technology Intern - 2027 - Singapore
-- **Track / Type**: 科技/AI战略与商分 | 日常实习 | 新加坡/APAC (远程)
-- **Deadline**: 滚动招满即止 (Rolling)
-- **Apply URL**: https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002
-- **Summary**: 在 Marshall Wace（新加坡/APAC）担任 Technology Intern - 2027 - Singapore，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Location: Singapore, fully in-office (no remote work) Dates: 17th May - 25th July 2027 Join Marshall Wace for the summer and experience first-hand what it means to be a member of the highly innovative and fast-paced technology team that powers one of the world's largest hedge funds. Interns in this programme will be...
-
-### 36. Marshall Wace — Technology Intern - Hong Kong - 2027
+### 40. Marshall Wace — Technology Intern - Hong Kong - 2027
 - **Track / Type**: 科技/AI战略与商分 | 日常实习 | 香港 (远程)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002
-- **Summary**: 在 Marshall Wace（香港）担任 Technology Intern - Hong Kong - 2027，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Location: Hong Kong, fully in-office (no remote work) Dates: 10 weeks, May - August start date - dependent on your course. Join Marshall Wace for the summer and experience first-hand what it means to be a member of the highly innovative and fast-paced technology team that powers one of the world's largest hedge...
+- **Summary**: 在 Marshall Wace（香港）担任 Technology Intern - Hong Kong - 2027，聚焦「科技/AI战略与商分」方向核心项目与分析支持。 官网摘要：Location: Hong Kong, fully in-office (no remote work) Dates: 10 weeks, May - August start date - dependent on your course. Join Marshall Wace for the summer and experience first-hand what it means to be a member of the highly innovative and fast-paced...
 
-### 37. Point72 — 2027 Economist Intern
-- **Track / Type**: 买方投研与一级市场 | 日常实习 | 新加坡/APAC (线下)
+### 41. Marshall Wace — Technology Intern - 2027 - Singapore
+- **Track / Type**: 科技/AI战略与商分 | 日常实习 | 新加坡/APAC (远程)
 - **Deadline**: 滚动招满即止 (Rolling)
-- **Apply URL**: https://boards.greenhouse.io/point72/jobs/8932491002?gh_jid=8932491002
-- **Summary**: 在 Point72（新加坡/APAC）担任 2027 Economist Intern，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：A Career with Point72's Economic and Strategy Research Team The Economic and Strategy Research team at Point72 conducts proprietary research on all major economies to support the long/short equity and macro businesses. Its analyses and forecasts inform our portfolio managers’ investment strategies. ABOUT THE ECONOMIC...
+- **Apply URL**: https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002
+- **Summary**: 在 Marshall Wace（新加坡/APAC）担任 Technology Intern - 2027 - Singapore，聚焦「科技/AI战略与商分」方向核心项目与分析支持。 官网摘要：Location: Singapore, fully in-office (no remote work) Dates: 17th May - 25th July 2027 Join Marshall Wace for the summer and experience first-hand what it means to be a member of the highly innovative and fast-paced technology team that powers one of the...
 
-### 38. Point72 — 2027 Trader Intern (12-week program)
+### 42. Point72 — 2027 Trader Intern (12-week program)
 - **Track / Type**: 买方投研与一级市场 | 日常实习 | 香港 (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002
-- **Summary**: 在 Point72（香港）担任 2027 Trader Intern (12-week program)，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：A Career with Point72’s Trading Team Point72’s Asia Trading Desk is comprised of long/short equity and derivatives execution traders who support the firm’s multi-manager platform of investment professionals. Trading is important to a wide variety of the firm’s stakeholders including but not limited to investment...
+- **Summary**: 在 Point72（香港）担任 2027 Trader Intern (12-week program)，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：A Career with Point72’s Trading Team Point72’s Asia Trading Desk is comprised of long/short equity and derivatives execution traders who support the firm’s multi-manager platform of investment professionals. Trading is important to a wide variety of the...
 
-### 39. Point72（顶级多策略对冲基金） — 2027 Asia Summer Internship - Investment Services (Hong Kong / Singapore)
+### 43. Point72 — Corporate Access Intern
+- **Track / Type**: 买方投研与一级市场 | 日常实习 | 香港 (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002
+- **Summary**: 在 Point72（香港）担任 Corporate Access Intern，聚焦「科技/AI战略与商分」方向核心项目与分析支持。 官网摘要：A Career with Point72’s Corporate Access Team Point72’s Corporate Access team is responsible for ensuring investment teams have the highest quality corporate access offering and services in support of their efforts to generate superior, risk-adjusted...
+
+### 44. Point72（顶级多策略对冲基金） — 2027 Asia Summer Internship - Investment Services (Hong Kong / Singapore)
 - **Track / Type**: 买方投研与一级市场 | 2027暑期 | 香港 (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://job-boards.greenhouse.io/point72/jobs/8931689002
 - **Summary**: 在香港或新加坡办公室匹配进入 Investment Services 旗下团队（Operations 交易支持、Regulatory Reporting 监管数据与流程自动化或 Human Capital），深度接触顶级多策略对冲基金运作。
 
-### 40. Qube Research & Technologies (QRT) — 2027 – Internship, Data Engineering
-- **Track / Type**: 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC (线下)
-- **Deadline**: 滚动招满即止 (Rolling)
-- **Apply URL**: https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8749947002
-- **Summary**: 在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Engineering，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：Location: Hong Kong, Singapore Programme duration: from 3 to 6 months, starting in 2027. Who qualifies: Penultimate or final-year students completing a bachelor’s or master’s degree Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset classes and...
-
-### 41. Qube Research & Technologies (QRT) — 2027 – Internship, Data Scientist
+### 45. Qube Research & Technologies (QRT) — 2027 – Internship, Data Scientist
 - **Track / Type**: 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002
-- **Summary**: 在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Scientist，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Final-year students working towards a Bachelor's, Master's or PhD Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset classes and markets worldwide. Our approach to investing is...
+- **Summary**: 在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Scientist，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Final-year students working towards a Bachelor's, Master's or PhD Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset...
 
-### 42. Schonfeld Strategic Advisors — 2027 Core Operations Intern
+### 46. Schonfeld Strategic Advisors — 2027 Core Operations Intern
 - **Track / Type**: 买方投研与一级市场 | 日常实习 | 新加坡/APAC (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://job-boards.greenhouse.io/schonfeld/jobs/8346893
-- **Summary**: 在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Core Operations Intern，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：The Role We are excited to offer an opportunity for a diverse group of talented students to join the internship program at Schonfeld. You’ll spend ten weeks within our Core Operations team where you will work directly with Operations senior management and across peer groups in all areas, while being immersed in the...
+- **Summary**: 在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Core Operations Intern，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：We are excited to offer an opportunity for a diverse group of talented students to join the internship program at Schonfeld. You’ll spend ten weeks within our Core Operations team where you will work directly with Operations senior management and across peer...
 
-### 43. Schonfeld Strategic Advisors — 2027 Enterprise Data Intern
-- **Track / Type**: 科技/AI战略与商分 | 日常实习 | 新加坡/APAC (线下)
-- **Deadline**: 滚动招满即止 (Rolling)
-- **Apply URL**: https://job-boards.greenhouse.io/schonfeld/jobs/8356741
-- **Summary**: 在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Enterprise Data Intern，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：The Role We are excited to offer an opportunity for exceptional individuals to join the internship program at Schonfeld. You’ll spend ten weeks with an experienced software engineering team within the Schonfeld Technology division where you will be immersed in the culture and atmosphere of Schonfeld, working...
-
-### 44. Stripe — Financial Data Analyst Intern, Technical Operations
+### 47. Stripe — Financial Data Analyst Intern, Technical Operations
 - **Track / Type**: 科技/AI战略与商分 | 日常实习 | 新加坡/APAC (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://stripe.com/jobs/search?gh_jid=8186442
-- **Summary**: 在 Stripe（新加坡/APAC）担任 Financial Data Analyst Intern, Technical Operations，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Who we are About Stripe Stripe is a technology company focused on improving the conditions for economic growth and prosperity. We build programmable financial infrastructure, rethinking from first principles how financial services should work, to make it easier and cheaper for any business to start and scale. More...
+- **Summary**: 在 Stripe（新加坡/APAC）担任 Financial Data Analyst Intern, Technical Operations，聚焦「科技/AI战略与商分」方向核心项目与分析支持。 官网摘要：About Stripe Stripe is a technology company focused on improving the conditions for economic growth and prosperity. We build programmable financial infrastructure, rethinking from first principles how financial services should work, to make it easier and...
 
-### 45. Mizuho Securities Asia（瑞穗证券亚洲） — 2027 Summer Internship Program, Debt Capital Markets - Hong Kong
+### 48. Virtu Financial — 2027 Internship - Quantitative Researcher (PhD)
+- **Track / Type**: 买方投研与一级市场 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://job-boards.greenhouse.io/virtu/jobs/7617953002
+- **Summary**: 在 Virtu Financial（新加坡/APAC）担任 2027 Internship - Quantitative Researcher (PhD)，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is an industry-leading financial technology firm that operates both proprietary trading and client-facing businesses in the global financial marketplace. Our cutting edge, proprietary technology is core to everything we do. We trade in over 35...
+
+### 49. Virtu Financial — 2027 Internship - Quantitative Trading
+- **Track / Type**: 买方投研与一级市场 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://job-boards.greenhouse.io/virtu/jobs/5208637002
+- **Summary**: 在 Virtu Financial（新加坡/APAC）担任 2027 Internship - Quantitative Trading，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is an industry-leading financial technology firm that operates both proprietary trading and client-facing businesses in the global financial marketplace. Our cutting edge, proprietary technology is core to everything we do. We trade in over 35...
+
+### 50. Virtu Financial — Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage
+- **Track / Type**: 买方投研与一级市场 | 社招Junior | 香港 (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://job-boards.greenhouse.io/virtu/jobs/7098757002
+- **Summary**: 在 Virtu Financial（香港）担任 Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is a leading financial firm that leverages cutting edge technology to deliver liquidity to the global markets and innovative, transparent trading solutions to our clients. As a market maker, Virtu provides deep liquidity that helps to create more...
+
+### 51. Virtu Financial — Electronic Trading Support Specialist
+- **Track / Type**: 买方投研与一级市场 | 社招Junior | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://job-boards.greenhouse.io/virtu/jobs/4929955002
+- **Summary**: 在 Virtu Financial（新加坡/APAC）担任 Electronic Trading Support Specialist ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is a leading financial firm that leverages cutting-edge technology to deliver liquidity to the global markets and innovative, transparent trading solutions to our clients. As a market maker, Virtu provides deep liquidity that helps to create more...
+
+### 52. Mizuho Securities Asia（瑞穗证券亚洲） — 2027 Summer Internship Program, Debt Capital Markets - Hong Kong
 - **Track / Type**: 投行与资本市场 | 2027暑期 | 香港 (线下)
 - **Deadline**: 滚动招满即止
 - **Apply URL**: https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513
 - **Summary**: 加入瑞穗证券亚洲香港债务资本市场（DCM）团队，支持香港、内地及台湾地区的债券承销与发行执行，撰写推介材料与路演文件、汇总信用债市场数据并起草定期市场综述。
 
-### 46. Mizuho Securities Asia（瑞穗证券亚洲） — 2027 Summer Internship Program, Equities - Hong Kong
+### 53. Mizuho Securities Asia（瑞穗证券亚洲） — 2027 Summer Internship Program, Equities - Hong Kong
 - **Track / Type**: 投行与资本市场 | 2027暑期 | 香港 (线下)
 - **Deadline**: 滚动招满即止
 - **Apply URL**: https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508
 - **Summary**: 深入瑞穗证券亚洲香港股票部（Equities）前台一线，系统覆盖机构销售、指数交易、企业接入、做市与交易执行、融资融券及衍生品等产品条线。
 
-### 47. Mizuho Securities Asia — 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong
+### 54. AECOM — AECOM 2027 Hong Kong Graduate Program
+- **Track / Type**: 跨国企业管培/商分/财务 | 应届全职 | 香港 (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://jobs.smartrecruiters.com/AECOM2/744000167355679
+- **Summary**: 在 AECOM（香港）担任 AECOM 2027 Hong Kong Graduate Program ，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：AECOM 2027 Hong Kong Graduate Program Hong Kong hk
+
+### 55. FTI Consulting — Intern, Risk & Investigations
+- **Track / Type**: 管理与战略咨询 | 日常实习 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1
+- **Summary**: 在 FTI Consulting（新加坡/APAC）担任 Intern, Risk & Investigations，聚焦「管理与战略咨询」方向核心项目与分析支持。 官网摘要：Intern, Risk & Investigations Singapore, Singapore
+
+### 56. Kearney（科尔尼） — 2027 Kearney Summer Analyst
+- **Track / Type**: 管理与战略咨询 | 2027暑期 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635
+- **Summary**: 在 Kearney（科尔尼）（新加坡/APAC）担任 2027 Kearney Summer Analyst，聚焦「管理与战略咨询」方向核心项目与分析支持。 官网摘要：2027 Kearney Summer Analyst Singapore
+
+### 57. Kearney（科尔尼） — 2027 Kearney Summer Associate
+- **Track / Type**: 管理与战略咨询 | 2027暑期 | 新加坡/APAC (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Associate_JR100659
+- **Summary**: 在 Kearney（科尔尼）（新加坡/APAC）担任 2027 Kearney Summer Associate，聚焦「管理与战略咨询」方向核心项目与分析支持。 官网摘要：2027 Kearney Summer Associate Singapore
+
+### 58. Kearney（科尔尼） — 2027 Business Analyst (General Practice)_Campus
+- **Track / Type**: 管理与战略咨询 | 应届全职 | 上海 (线下)
+- **Deadline**: 滚动招满即止 (Rolling)
+- **Apply URL**: https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745
+- **Summary**: 在 Kearney（科尔尼）（上海）担任 2027 Business Analyst (General Practice)_Campus，聚焦「管理与战略咨询」方向核心项目与分析支持。 官网摘要：2027 Business Analyst (General Practice)_Campus Shanghai
+
+### 59. Mizuho Securities Asia（瑞穗证券亚洲） — 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong
 - **Track / Type**: 投行与资本市场 | 2027暑期 | 香港 (线下)
 - **Deadline**: 滚动招满即止 (Rolling)
 - **Apply URL**: https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507
-- **Summary**: 在 Mizuho Securities Asia（香港）担任 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong，围绕「投行与资本市场」方向开展核心分析与项目支持。 官方 JD 摘要：2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong Hong Kong
+- **Summary**: 在 Mizuho Securities Asia（瑞穗证券亚洲）（香港）担任 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong，聚焦「投行与资本市场」方向核心项目与分析支持。 官网摘要：2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong Hong Kong
 

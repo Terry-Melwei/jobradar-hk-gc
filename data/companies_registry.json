@@ -1,103 +1,228 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated_at": "2026-12-26",
-  "notes": "Verified public ATS endpoints & curated target employers for HK + Greater China (SZ/SH/BJ) Business, Finance, Consulting, Tech/AI Strategy & MNC MT roles.",
+  "notes": "26 live-verified HTTP 200 public ATS JSON endpoints (Greenhouse, Ashby, SmartRecruiters, Workday CXS) + curated flagship portals for HK & Greater China.",
   "companies": [
     {
       "company": "Point72",
       "company_tier": "Tier 1 头部",
       "default_track": "买方投研与一级市场",
       "ats": "greenhouse",
-      "board_token": "point72",
-      "regions": ["Hong Kong", "Singapore", "Shanghai", "APAC"]
+      "board_token": "point72"
     },
     {
       "company": "Schonfeld Strategic Advisors",
       "company_tier": "Tier 1 头部",
       "default_track": "买方投研与一级市场",
       "ats": "greenhouse",
-      "board_token": "schonfeld",
-      "regions": ["Hong Kong", "Singapore", "APAC"]
+      "board_token": "schonfeld"
     },
     {
       "company": "Jane Street",
       "company_tier": "Tier 1 头部",
       "default_track": "买方投研与一级市场",
       "ats": "greenhouse",
-      "board_token": "janestreet",
-      "regions": ["Hong Kong", "Singapore"]
+      "board_token": "janestreet"
     },
     {
       "company": "Qube Research & Technologies (QRT)",
       "company_tier": "Tier 1 头部",
       "default_track": "买方投研与一级市场",
       "ats": "greenhouse",
-      "board_token": "quberesearchandtechnologies",
-      "regions": ["Hong Kong", "Singapore", "Shanghai", "Beijing"]
+      "board_token": "quberesearchandtechnologies"
     },
     {
       "company": "Marshall Wace",
       "company_tier": "Tier 1 头部",
       "default_track": "买方投研与一级市场",
       "ats": "greenhouse",
-      "board_token": "mwinternshipprogram",
-      "regions": ["Hong Kong", "Singapore"]
+      "board_token": "mwinternshipprogram"
+    },
+    {
+      "company": "Virtu Financial",
+      "company_tier": "Tier 1 头部",
+      "default_track": "买方投研与一级市场",
+      "ats": "greenhouse",
+      "board_token": "virtu"
+    },
+    {
+      "company": "PDT Partners",
+      "company_tier": "Tier 1 头部",
+      "default_track": "买方投研与一级市场",
+      "ats": "greenhouse",
+      "board_token": "pdtpartners"
+    },
+    {
+      "company": "IMC Trading",
+      "company_tier": "Tier 1 头部",
+      "default_track": "买方投研与一级市场",
+      "ats": "greenhouse",
+      "board_token": "imc"
+    },
+    {
+      "company": "Optiver",
+      "company_tier": "Tier 1 头部",
+      "default_track": "买方投研与一级市场",
+      "ats": "greenhouse",
+      "board_token": "optiver"
     },
     {
       "company": "Stripe",
       "company_tier": "Tier 1 头部",
       "default_track": "科技/AI战略与商分",
       "ats": "greenhouse",
-      "board_token": "stripe",
-      "regions": ["Hong Kong", "Singapore", "Shanghai"]
+      "board_token": "stripe"
     },
     {
       "company": "Databricks",
       "company_tier": "Tier 1 头部",
       "default_track": "科技/AI战略与商分",
       "ats": "greenhouse",
-      "board_token": "databricks",
-      "regions": ["Hong Kong", "Singapore", "Shanghai", "Beijing"]
-    },
-    {
-      "company": "Airbnb",
-      "company_tier": "Tier 1 头部",
-      "default_track": "科技/AI战略与商分",
-      "ats": "greenhouse",
-      "board_token": "airbnb",
-      "regions": ["Beijing", "Shanghai", "Hong Kong", "Singapore"]
-    },
-    {
-      "company": "Coinbase",
-      "company_tier": "Tier 2 优质精品",
-      "default_track": "科技/AI战略与商分",
-      "ats": "greenhouse",
-      "board_token": "coinbase",
-      "regions": ["Hong Kong", "Singapore"]
-    },
-    {
-      "company": "Scale AI",
-      "company_tier": "成长型/独角兽",
-      "default_track": "科技/AI战略与商分",
-      "ats": "greenhouse",
-      "board_token": "scaleai",
-      "regions": ["Hong Kong", "Singapore", "Remote"]
+      "board_token": "databricks"
     },
     {
       "company": "Anthropic",
       "company_tier": "Tier 1 头部",
       "default_track": "科技/AI战略与商分",
       "ats": "greenhouse",
-      "board_token": "anthropic",
-      "regions": ["Hong Kong", "Singapore", "Tokyo", "APAC"]
+      "board_token": "anthropic"
     },
     {
-      "company": "Airwallex",
+      "company": "Agoda",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "科技/AI战略与商分",
+      "ats": "greenhouse",
+      "board_token": "agoda"
+    },
+    {
+      "company": "Cloudflare",
+      "company_tier": "Tier 1 头部",
+      "default_track": "科技/AI战略与商分",
+      "ats": "greenhouse",
+      "board_token": "cloudflare"
+    },
+    {
+      "company": "MongoDB",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "科技/AI战略与商分",
+      "ats": "greenhouse",
+      "board_token": "mongodb"
+    },
+    {
+      "company": "Airwallex（空中云汇）",
       "company_tier": "成长型/独角兽",
       "default_track": "科技/AI战略与商分",
-      "ats": "curated",
-      "careers_url": "https://www.airwallex.com/careers",
-      "regions": ["Hong Kong", "Shanghai", "Shenzhen", "Singapore"]
+      "ats": "ashby",
+      "board_token": "airwallex"
+    },
+    {
+      "company": "OpenAI",
+      "company_tier": "Tier 1 头部",
+      "default_track": "科技/AI战略与商分",
+      "ats": "ashby",
+      "board_token": "openai"
+    },
+    {
+      "company": "Notion",
+      "company_tier": "成长型/独角兽",
+      "default_track": "科技/AI战略与商分",
+      "ats": "ashby",
+      "board_token": "notion"
+    },
+    {
+      "company": "Cohere",
+      "company_tier": "成长型/独角兽",
+      "default_track": "科技/AI战略与商分",
+      "ats": "ashby",
+      "board_token": "cohere"
+    },
+    {
+      "company": "Roland Berger（罗兰贝格）",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "管理与战略咨询",
+      "ats": "smartrecruiters",
+      "board_token": "RolandBerger",
+      "search_queries": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing"
+      ]
+    },
+    {
+      "company": "LVMH",
+      "company_tier": "Tier 1 头部",
+      "default_track": "跨国企业管培/商分/财务",
+      "ats": "smartrecruiters",
+      "board_token": "LVMH2",
+      "search_queries": [
+        "Hong Kong",
+        "Shanghai",
+        "Singapore"
+      ]
+    },
+    {
+      "company": "Visa",
+      "company_tier": "Tier 1 头部",
+      "default_track": "科技/AI战略与商分",
+      "ats": "smartrecruiters",
+      "board_token": "Visa",
+      "search_queries": [
+        "Hong Kong",
+        "Shanghai",
+        "Singapore"
+      ]
+    },
+    {
+      "company": "AECOM",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "跨国企业管培/商分/财务",
+      "ats": "smartrecruiters",
+      "board_token": "AECOM2",
+      "search_queries": [
+        "Hong Kong",
+        "Singapore"
+      ]
+    },
+    {
+      "company": "Mizuho Securities Asia（瑞穗证券亚洲）",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "投行与资本市场",
+      "ats": "workday",
+      "workday_host": "mizuhogroup.wd102.myworkdayjobs.com",
+      "workday_tenant": "mizuhogroup",
+      "workday_site": "External",
+      "search_queries": [
+        "Hong Kong Intern",
+        "Hong Kong Analyst"
+      ]
+    },
+    {
+      "company": "Kearney（科尔尼）",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "管理与战略咨询",
+      "ats": "workday",
+      "workday_host": "kearney.wd504.myworkdayjobs.com",
+      "workday_tenant": "kearney",
+      "workday_site": "External",
+      "search_queries": [
+        "Hong Kong",
+        "Shanghai",
+        "Singapore"
+      ]
+    },
+    {
+      "company": "FTI Consulting",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "管理与战略咨询",
+      "ats": "workday",
+      "workday_host": "fticonsulting.wd108.myworkdayjobs.com",
+      "workday_tenant": "fticonsulting",
+      "workday_site": "FTIConsultingCareers",
+      "search_queries": [
+        "Hong Kong",
+        "Shanghai",
+        "Singapore"
+      ]
     },
     {
       "company": "Alvarez & Marsal",
@@ -105,18 +230,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www.alvarezandmarsal.com/careers",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
-    },
-    {
-      "company": "Mizuho Securities Asia",
-      "company_tier": "Tier 2 优质精品",
-      "default_track": "投行与资本市场",
-      "ats": "workday",
-      "workday_host": "mizuhogroup.wd102.myworkdayjobs.com",
-      "workday_tenant": "mizuhogroup",
-      "workday_site": "External",
-      "search_text": "Hong Kong Intern",
-      "regions": ["Hong Kong"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "BlackRock",
@@ -124,7 +243,11 @@
       "default_track": "买方投研与一级市场",
       "ats": "curated",
       "careers_url": "https://careers.blackrock.com/students",
-      "regions": ["Hong Kong", "Shanghai", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Singapore"
+      ]
     },
     {
       "company": "Jefferies",
@@ -132,7 +255,9 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.jefferies.com/careers/",
-      "regions": ["Hong Kong"]
+      "regions": [
+        "Hong Kong"
+      ]
     },
     {
       "company": "Oliver Wyman",
@@ -140,15 +265,11 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www.oliverwyman.com/careers.html",
-      "regions": ["Hong Kong", "Shanghai", "Beijing"]
-    },
-    {
-      "company": "Kearney",
-      "company_tier": "Tier 2 优质精品",
-      "default_track": "管理与战略咨询",
-      "ats": "curated",
-      "careers_url": "https://www.kearney.com/careers",
-      "regions": ["Hong Kong", "Shanghai", "Beijing"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing"
+      ]
     },
     {
       "company": "McKinsey & Company",
@@ -156,7 +277,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www.mckinsey.com/careers/students",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "Boston Consulting Group (BCG)",
@@ -164,7 +290,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://careers.bcg.com/",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "Bain & Company",
@@ -172,7 +303,11 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www.bain.com/careers/",
-      "regions": ["Hong Kong", "Shanghai", "Beijing"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing"
+      ]
     },
     {
       "company": "Goldman Sachs",
@@ -180,7 +315,12 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.goldmansachs.com/careers/students",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Singapore"
+      ]
     },
     {
       "company": "Morgan Stanley",
@@ -188,7 +328,12 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.morganstanley.com/people-opportunities/students-graduates",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Singapore"
+      ]
     },
     {
       "company": "J.P. Morgan",
@@ -196,7 +341,12 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://careers.jpmorgan.com/global/en/students/programs",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Singapore"
+      ]
     },
     {
       "company": "Standard Chartered",
@@ -204,7 +354,12 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://jobs.standardchartered.com/",
-      "regions": ["Hong Kong", "Shanghai", "Shenzhen", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Shenzhen",
+        "Singapore"
+      ]
     },
     {
       "company": "HSBC",
@@ -212,7 +367,11 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.hsbc.com/careers/students-and-graduates",
-      "regions": ["Hong Kong", "Shanghai", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Shenzhen"
+      ]
     },
     {
       "company": "UBS",
@@ -220,7 +379,12 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.ubs.com/global/en/careers/students.html",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Singapore"
+      ]
     },
     {
       "company": "BNP Paribas",
@@ -228,7 +392,11 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://group.bnpparibas/en/careers",
-      "regions": ["Hong Kong", "Shanghai", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Singapore"
+      ]
     },
     {
       "company": "Macquarie",
@@ -236,7 +404,10 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.macquarie.com/hk/en/careers/graduates-and-interns.html",
-      "regions": ["Hong Kong", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Singapore"
+      ]
     },
     {
       "company": "Swire (太古集团)",
@@ -244,7 +415,10 @@
       "default_track": "跨国企业管培/商分/财务",
       "ats": "curated",
       "careers_url": "https://careers.swire.com/",
-      "regions": ["Hong Kong", "Mainland China"]
+      "regions": [
+        "Hong Kong",
+        "Mainland China"
+      ]
     },
     {
       "company": "Jardine Matheson (怡和集团)",
@@ -252,7 +426,10 @@
       "default_track": "跨国企业管培/商分/财务",
       "ats": "curated",
       "careers_url": "https://www.jardines.com/en/careers",
-      "regions": ["Hong Kong", "Mainland China"]
+      "regions": [
+        "Hong Kong",
+        "Mainland China"
+      ]
     },
     {
       "company": "Cathay Pacific (国泰航空)",
@@ -260,7 +437,9 @@
       "default_track": "跨国企业管培/商分/财务",
       "ats": "curated",
       "careers_url": "https://careers.cathaypacific.com/",
-      "regions": ["Hong Kong"]
+      "regions": [
+        "Hong Kong"
+      ]
     },
     {
       "company": "ByteDance / BytePlus",
@@ -268,7 +447,13 @@
       "default_track": "科技/AI战略与商分",
       "ats": "curated",
       "careers_url": "https://jobs.bytedance.com/",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen",
+        "Singapore"
+      ]
     },
     {
       "company": "Google",
@@ -276,7 +461,13 @@
       "default_track": "科技/AI战略与商分",
       "ats": "curated",
       "careers_url": "https://www.google.com/about/careers/applications/students/",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen", "Singapore"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen",
+        "Singapore"
+      ]
     },
     {
       "company": "Tencent (腾讯)",
@@ -284,7 +475,12 @@
       "default_track": "科技/AI战略与商分",
       "ats": "curated",
       "careers_url": "https://join.qq.com/",
-      "regions": ["Shenzhen", "Beijing", "Shanghai", "Hong Kong"]
+      "regions": [
+        "Shenzhen",
+        "Beijing",
+        "Shanghai",
+        "Hong Kong"
+      ]
     },
     {
       "company": "Alibaba / Ant Group",
@@ -292,7 +488,12 @@
       "default_track": "科技/AI战略与商分",
       "ats": "curated",
       "careers_url": "https://talent.alibaba.com/",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Hangzhou"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Hangzhou"
+      ]
     },
     {
       "company": "CICC (中金公司)",
@@ -300,7 +501,12 @@
       "default_track": "投行与资本市场",
       "ats": "curated",
       "careers_url": "https://www.cicc.com/en/careers/",
-      "regions": ["Hong Kong", "Beijing", "Shanghai", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Beijing",
+        "Shanghai",
+        "Shenzhen"
+      ]
     },
     {
       "company": "Deloitte China",
@@ -308,7 +514,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www2.deloitte.com/cn/en/careers/students.html",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "PwC Hong Kong & Mainland",
@@ -316,7 +527,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www.pwccn.com/en/careers/students.html",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "EY Hong Kong & Greater China",
@@ -324,7 +540,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://www.ey.com/en_cn/careers/students",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "KPMG China",
@@ -332,7 +553,12 @@
       "default_track": "管理与战略咨询",
       "ats": "curated",
       "careers_url": "https://home.kpmg/cn/en/home/careers/graduates.html",
-      "regions": ["Hong Kong", "Shanghai", "Beijing", "Shenzhen"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai",
+        "Beijing",
+        "Shenzhen"
+      ]
     },
     {
       "company": "L'Oréal Hong Kong & China",
@@ -340,7 +566,10 @@
       "default_track": "跨国企业管培/商分/财务",
       "ats": "curated",
       "careers_url": "https://careers.loreal.com/",
-      "regions": ["Hong Kong", "Shanghai"]
+      "regions": [
+        "Hong Kong",
+        "Shanghai"
+      ]
     }
   ]
 }
