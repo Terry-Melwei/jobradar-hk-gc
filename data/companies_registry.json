@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "updated_at": "2026-12-26",
-  "notes": "26 live-verified HTTP 200 public ATS JSON endpoints (Greenhouse, Ashby, SmartRecruiters, Workday CXS) + curated flagship portals for HK & Greater China.",
+  "notes": "27 live-verified HTTP 200 public ATS JSON endpoints (Greenhouse, Ashby, SmartRecruiters, Workday CXS) + curated flagship portals for HK & Greater China.",
   "companies": [
     {
       "company": "Point72",
@@ -225,6 +225,19 @@
       ]
     },
     {
+      "company": "Oliver Wyman / MMC",
+      "company_tier": "Tier 2 优质精品",
+      "default_track": "管理与战略咨询",
+      "ats": "workday",
+      "workday_host": "mmc.wd1.myworkdayjobs.com",
+      "workday_tenant": "mmc",
+      "workday_site": "MMC",
+      "search_queries": [
+        "Oliver Wyman Hong Kong",
+        "Oliver Wyman Shanghai"
+      ]
+    },
+    {
       "company": "Alvarez & Marsal",
       "company_tier": "Tier 2 优质精品",
       "default_track": "管理与战略咨询",
@@ -257,18 +270,6 @@
       "careers_url": "https://www.jefferies.com/careers/",
       "regions": [
         "Hong Kong"
-      ]
-    },
-    {
-      "company": "Oliver Wyman",
-      "company_tier": "Tier 2 优质精品",
-      "default_track": "管理与战略咨询",
-      "ats": "curated",
-      "careers_url": "https://www.oliverwyman.com/careers.html",
-      "regions": [
-        "Hong Kong",
-        "Shanghai",
-        "Beijing"
       ]
     },
     {
