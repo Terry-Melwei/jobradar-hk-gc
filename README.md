@@ -1,4 +1,4 @@
-# JobRadar HK/GC · 香港与大中华区开源公益求职雷达
+# JobRadar HK/GC · 香港与大中华区开源公益求职雷达 https://jobradar-hk-gc.terry162450.workers.dev
 
 > **100% 免费 · MIT 开源 · 零服务器成本 · 零隐私上传 · 每日死链核验**  
 > Open-source, zero-server, non-commercial job radar for **Hong Kong + Mainland Tier-1 (Shenzhen / Shanghai / Beijing)** Business, Finance, Consulting, Tech/AI Strategy & MNC Management Trainee roles.
