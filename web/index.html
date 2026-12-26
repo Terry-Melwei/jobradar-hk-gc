@@ -3,44 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobRadar HK/GC · 开源公益求职雷达（香港 & 内地一线）</title>
-  <meta name="description" content="100% 免费开源公益的香港与内地一线商科、金融、咨询、AI商业岗求职雷达：直连官方 ATS、每日死链核验、免注册 6 维筛选与浏览器纯本地简历匹配。" />
+  <title>JobRadar HK/GC · 香港与内地一线商科金融求职雷达</title>
+  <meta name="description" content="直连企业官网网申，每日自动更新香港与内地一线商科、金融、咨询及科技商业在招岗位，免注册按个人背景与本地简历实时匹配。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="container">
-    <header class="hero">
-      <div class="hero-top">
+    <header class="masthead">
+      <div class="masthead-top">
         <div>
-          <h1>
-            JobRadar HK/GC
-            <span class="hero-tag">100% 免费开源公益</span>
-            <span class="hero-tag">零死链核验</span>
-          </h1>
-          <p class="hero-sub">
-            聚焦<strong>香港 + 内地一线（深/沪/京）</strong>商科、金融、咨询、科技/AI 商业策略与跨国管培岗位。直连官网 ATS 每日巡检，免注册即用，支持 6 维画像极速匹配与<strong>浏览器纯本地简历解析（零上传）</strong>。
+          <h1>JobRadar HK/GC</h1>
+          <p class="masthead-sub">
+            直连企业官网网申 · 聚焦香港与内地一线商科、金融、咨询与科技商业在招岗位，按你的背景实时筛选匹配
           </p>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-hero" id="submitJobBtn" href="#" target="_blank" rel="noopener noreferrer">✨ 推荐新岗位</a>
-          <a class="btn btn-hero" id="skillBtn" href="#" target="_blank" rel="noopener noreferrer">🤖 下载 AI Skill</a>
-          <a class="btn btn-hero" id="githubRepoBtn" href="#" target="_blank" rel="noopener noreferrer">⭐ GitHub 开源</a>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-sm btn-outline-blue" id="startTourBtn">📖 新手引导</button>
+          <button type="button" class="btn btn-sm" id="openContributeBtn">共建 / 反馈岗位</button>
+          <a class="btn btn-sm btn-ghost" id="skillBtn" href="#" target="_blank" rel="noopener noreferrer">AI Skill</a>
+          <a class="btn btn-sm btn-ghost" id="githubRepoBtn" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <div class="hero-meta" id="heroMeta">正在加载已核验岗位池...</div>
+      <div class="schedule-strip" id="scheduleStrip" data-tour="schedule">正在加载更新状态...</div>
     </header>
 
     <!-- Dual-Mode Personalization Panel -->
-    <section class="panel" aria-label="个性化求职画像与本地简历匹配">
+    <section class="panel" data-tour="profile" aria-label="个性化求职画像与本地简历匹配">
       <div class="panel-header">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <h2 class="panel-title">🎯 个人求职匹配设置</h2>
+        <div class="panel-title-wrap">
+          <h2 class="panel-title">个人求职匹配</h2>
+          <span class="live-scope-pill" id="liveScopePill">匹配中...</span>
           <div class="mode-tabs" role="tablist">
-            <button type="button" class="mode-tab active" data-mode="wizard" role="tab">免简历 · 6 维极速勾选</button>
-            <button type="button" class="mode-tab" data-mode="resume" role="tab">上传简历 · 纯本地解析</button>
+            <button type="button" class="mode-tab active" data-mode="wizard" role="tab">免简历 · 6 维勾选</button>
+            <button type="button" class="mode-tab" data-mode="resume" role="tab">本地解析简历</button>
           </div>
         </div>
-        <button type="button" class="btn btn-sm btn-ghost" id="toggleProfileBtn">收起画像设置 ▴</button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-sm btn-ghost" id="resetProfileBtn">重置条件</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="toggleProfileBtn">收起 ▴</button>
+        </div>
       </div>
 
       <div id="profileBody">
@@ -78,7 +79,7 @@
           </div>
 
           <div class="field">
-            <label for="cantoneseLevel">粤语水平（动态预警）</label>
+            <label for="cantoneseLevel">粤语水平</label>
             <select id="cantoneseLevel">
               <option value="basic">基础 / 不会粤语</option>
               <option value="fluent">粤语流利 / 母语</option>
@@ -86,10 +87,10 @@
           </div>
 
           <div class="field">
-            <label for="gpaBand">GPA 区间（动态预警）</label>
+            <label for="gpaBand">GPA 区间</label>
             <select id="gpaBand">
               <option value="high">GPA ≥ 3.5 / 4.0（或 2:1+）</option>
-              <option value="mid">GPA 3.2 – 3.5（边缘可冲刺）</option>
+              <option value="mid">GPA 3.2 – 3.5</option>
               <option value="low">GPA &lt; 3.2 或暂不填写</option>
             </select>
           </div>
@@ -105,17 +106,17 @@
           </div>
 
           <div class="field full">
-            <label>4. 目标岗位类型 / 职级（多选）</label>
+            <label>4. 目标岗位类型（多选，实时联动下方统计与列表）</label>
             <div class="chip-group" id="levelChips"></div>
           </div>
 
           <div class="field full">
-            <label>5. 目标行业 / 赛道（多选）</label>
+            <label>5. 目标行业 / 赛道（多选，实时联动下方统计与列表）</label>
             <div class="chip-group" id="trackChips"></div>
           </div>
 
           <div class="field full">
-            <label>6. 意向城市与办公地（多选）</label>
+            <label>6. 意向城市与办公地（多选，实时联动下方统计与列表）</label>
             <div class="chip-group" id="locationChips"></div>
           </div>
         </div>
@@ -123,7 +124,7 @@
         <!-- Tab 2: Client-Side Resume Parser -->
         <div id="resumePane" class="hidden">
           <div class="privacy-banner">
-            🔒 隐私零上传承诺：你的 PDF / DOCX / 文本简历仅在当前浏览器内存中解析提取技能标签，绝不会发送至任何服务器。
+            简历仅在你的浏览器内存中解析提取关键词，绝不上传至任何服务器。
           </div>
           <div class="dropzone" id="resumeDropzone">
             <strong>点击选择或拖拽简历文件到此处</strong>
@@ -142,15 +143,15 @@
       </div>
     </section>
 
-    <!-- KPI Strip -->
-    <section class="kpi-grid" id="kpiGrid" aria-label="申请进度统计"></section>
+    <!-- KPI Strip (Real-Time Scoped to User Profile) -->
+    <section class="kpi-grid" id="kpiGrid" data-tour="kpis" aria-label="申请进度统计"></section>
 
     <!-- Filter & Search Bar -->
-    <section class="panel" aria-label="岗位筛选器">
+    <section class="panel" aria-label="状态与关键词检索">
       <div class="tabs" id="statusTabs"></div>
       <div class="controls">
         <select id="trackFilter">
-          <option value="">全部赛道</option>
+          <option value="">当前范围内全部行业</option>
           <option value="管理与战略咨询">管理与战略咨询</option>
           <option value="投行与资本市场">投行与资本市场</option>
           <option value="买方投研与一级市场">买方投研与一级市场</option>
@@ -158,7 +159,7 @@
           <option value="跨国企业管培/商分/财务">跨国企业管培/商分/财务</option>
         </select>
         <select id="locationFilter">
-          <option value="">全部地点</option>
+          <option value="">当前范围内全部地点</option>
           <option value="香港">香港</option>
           <option value="深圳">深圳</option>
           <option value="上海">上海</option>
@@ -167,29 +168,29 @@
           <option value="远程">远程</option>
         </select>
         <select id="levelFilter">
-          <option value="">全部职级/类型</option>
+          <option value="">当前范围内全部类型</option>
           <option value="intern_summer">2027 暑期实习</option>
           <option value="intern_daily">日常 / Off-cycle 实习</option>
           <option value="grad">应届全职 (Grad)</option>
           <option value="junior">社招 Junior</option>
           <option value="senior">社招 Senior</option>
         </select>
-        <input id="searchInput" type="search" placeholder="搜索公司、岗位、技能或个人备注..." />
+        <input id="searchInput" type="search" placeholder="搜索公司、岗位、技能或备注..." />
       </div>
     </section>
 
-    <div class="toolbar-row">
+    <div class="toolbar-row" data-tour="toolbar">
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <span id="resultCount">正在加载...</span>
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text);">
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--ink);">
           <input type="checkbox" id="onlyMatchToggle" />
-          仅看高匹配（≥65分）
+          仅看高匹配（≥70分）
         </label>
       </div>
       <div class="toolbar-actions">
-        <button type="button" class="btn btn-sm" id="exportCsvBtn">📊 导出 Excel (CSV)</button>
-        <button type="button" class="btn btn-sm" id="exportJsonBtn">💾 导出进度备份</button>
-        <button type="button" class="btn btn-sm" id="importJsonBtn">📂 导入备份</button>
+        <button type="button" class="btn btn-sm" id="exportCsvBtn">导出 Excel (CSV)</button>
+        <button type="button" class="btn btn-sm" id="exportJsonBtn">导出进度备份</button>
+        <button type="button" class="btn btn-sm" id="importJsonBtn">导入备份</button>
         <input type="file" id="importJsonInput" accept=".json" class="hidden" />
       </div>
     </div>
@@ -198,10 +199,10 @@
 
     <footer>
       <div>
-        <strong>公益与合规声明</strong>：JobRadar HK/GC 是一个 <strong>100% 免费、MIT 开源、非商业性质</strong>的求职信息聚合工具——<strong>无付费墙、无广告、无赞助打赏、不收集个人简历与账号数据</strong>。所有申请状态与备注均保存在你的本地浏览器中。
+        <strong>公益与免责声明</strong>：JobRadar HK/GC 为免费、MIT 开源的非商业求职工具——无付费墙、无广告、无赞助打赏，不收集个人简历与账号数据，申请进度与备注仅保存在你的本机浏览器。
       </div>
       <div>
-        所有岗位均链接至企业官方或公开校招入口，请以雇主官网最新披露的截止时间、签证与资格要求为准；如发现链接已失效，欢迎点击卡片中的「🚩 报错已截止」帮助社区共同维护。
+        所有岗位直连企业官方或公开校招入口，请以雇主官网最新截止时间及签证/资格口径为准。
       </div>
     </footer>
   </div>
@@ -210,12 +211,12 @@
   <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="byokModalTitle">🤖 AI 深度诊断 (BYOK · 可选进阶功能)</h3>
+        <h3 id="byokModalTitle">AI 深度诊断 (BYOK · 可选)</h3>
         <button type="button" class="btn btn-sm" id="closeByokBtn">关闭</button>
       </div>
       <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
-        目标岗位：<strong id="byokJobTitle" style="color:var(--text);"></strong><br />
-        填入你自己的大模型 API Key，浏览器将直接向服务商请求 1v1 简历诊断与英文校友内推私信草稿（Key 默认仅存当前标签页 <code>sessionStorage</code>，绝不经由本站）。
+        目标岗位：<strong id="byokJobTitle" style="color:var(--ink);"></strong><br />
+        填入你自己的大模型 API Key，浏览器将直接向服务商请求 1v1 简历微调建议与英文校友内推私信草稿（Key 默认仅存当前标签页 <code>sessionStorage</code>，绝不经由本站）。
       </p>
       <div class="profile-grid">
         <div class="field">
@@ -247,6 +248,35 @@
         <button type="button" class="btn btn-primary" id="runByokBtn">运行 1v1 诊断</button>
       </div>
       <div class="byok-output" id="byokOutput"></div>
+    </div>
+  </div>
+
+  <!-- In-Page Contribute / Feedback Modal -->
+  <div class="modal-backdrop" id="contributeModal" role="dialog" aria-modal="true" aria-labelledby="contributeTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="contributeTitle">共建补充岗位 / 反馈失效链接</h3>
+        <button type="button" class="btn btn-sm" id="closeContributeBtn">关闭</button>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--ink-secondary);">
+        由于本站采用<strong>零服务器静态架构</strong>（无后台数据库收集表单），社区补充的岗位与失效反馈通过公开开源仓库或社群通道核验入库。你可以任选以下两种方式：
+      </p>
+      <div class="contribute-options">
+        <div class="contribute-card">
+          <div>
+            <h4>方式一：复制标准模板（无需 GitHub）</h4>
+            <p>一键复制岗位提交模板，直接发在小红书帖子评论区或高校求职群里，维护者核验后会合并进每日更新池。</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="copyTemplateBtn">复制岗位推荐模板</button>
+        </div>
+        <div class="contribute-card">
+          <div>
+            <h4>方式二：GitHub Issue 表单（适合有账号者）</h4>
+            <p>直接打开预填好的公开 Issue 表单提交新岗位或报错已截止，合入后你的 ID 将记录在开源贡献者列表。</p>
+          </div>
+          <a class="btn btn-sm" id="submitJobBtn" href="#" target="_blank" rel="noopener noreferrer">前往 GitHub Issue 提交 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 

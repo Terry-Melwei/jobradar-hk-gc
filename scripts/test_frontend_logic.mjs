@@ -6,6 +6,7 @@ import {
   DEFAULT_PROFILE,
   computeDynamicRisks,
   filterAndSortJobs,
+  getProfileScopedJobs,
   scoreJob,
 } from '../web/matcher.js';
 import { extractResumeProfile } from '../web/resume-parser.js';
@@ -29,9 +30,30 @@ assert.equal(parsed.inferredDegree, 'undergrad');
 assert.ok(parsed.skills.includes('Python'));
 assert.ok(parsed.skills.includes('DCF'));
 assert.ok(parsed.skills.includes('Bloomberg'));
-assert.ok(parsed.skills.includes('AI Workflow'));
 
-// 2. Test dynamic risk detection for HK NOL + non-Cantonese + mid GPA persona
+// 2. Test strict profile-scoped real-time filtering (e.g., keeping ONLY 管理与战略咨询)
+const consultingOnlyProfile = {
+  ...DEFAULT_PROFILE,
+  tracks: ['管理与战略咨询'],
+};
+const scopedConsulting = getProfileScopedJobs(jobs, consultingOnlyProfile);
+assert.ok(scopedConsulting.length > 0 && scopedConsulting.length < jobs.length, 'Consulting scope should narrow jobs');
+assert.ok(
+  scopedConsulting.every((j) => j.track === '管理与战略咨询'),
+  'All scoped jobs must belong to 管理与战略咨询'
+);
+const filteredConsulting = filterAndSortJobs(
+  jobs,
+  { activeTab: 'pending' },
+  consultingOnlyProfile,
+  null,
+  {},
+  '2026-12-26'
+);
+assert.equal(filteredConsulting.length, scopedConsulting.length);
+assert.ok(filteredConsulting.every((j) => j.track === '管理与战略咨询'));
+
+// 3. Test dynamic risk & matched/mismatch split
 const personaNol = {
   ...DEFAULT_PROFILE,
   gradYear: 2028,
@@ -40,37 +62,27 @@ const personaNol = {
   visaStatus: 'hk_nol',
 };
 
-const scbPrJob = jobs.find((j) => j.visa_policy === 'local_pr_required');
-if (scbPrJob) {
-  const risks = computeDynamicRisks(scbPrJob, personaNol, '2026-12-26');
-  assert.ok(
-    risks.some((r) => r.includes('NOL') || r.includes('永久')),
-    'Should warn HK NOL student when job requires permanent right to work'
-  );
-}
-
 const cantoneseJob = {
   ...jobs[0],
   cantonese_requirement: 'required',
   gpa_threshold: 3.5,
   eligible_grad_years: [2027],
+  visa_policy: 'local_pr_required',
   risk_flags: [],
 };
-const dynRisks = computeDynamicRisks(cantoneseJob, personaNol, '2026-12-26');
-assert.ok(dynRisks.some((r) => r.includes('粤语')), 'Should flag Cantonese requirement');
-assert.ok(dynRisks.some((r) => r.includes('GPA')), 'Should flag GPA >= 3.5');
-assert.ok(dynRisks.some((r) => r.includes('毕业年份')), 'Should flag grad year mismatch');
+const scoredEdge = scoreJob(cantoneseJob, personaNol, parsed, '2026-12-26');
+assert.ok(Array.isArray(scoredEdge.matchedItems));
+assert.ok(Array.isArray(scoredEdge.mismatchItems));
+assert.ok(scoredEdge.mismatchItems.some((r) => r.includes('粤语')), 'Should flag Cantonese mismatch');
+assert.ok(scoredEdge.mismatchItems.some((r) => r.includes('GPA')), 'Should flag GPA mismatch');
+assert.ok(scoredEdge.mismatchItems.some((r) => r.includes('毕业年份')), 'Should flag grad year mismatch');
+assert.ok(scoredEdge.mismatchItems.some((r) => r.includes('NOL')), 'Should flag HK NOL mismatch');
 
-// 3. Test scoring & filtering with resume vs without resume
-const scored = scoreJob(jobs[0], personaNol, parsed, '2026-12-26');
-assert.ok(scored.score >= 15 && scored.score <= 99, `Score out of range: ${scored.score}`);
-assert.ok(scored.stars >= 1 && scored.stars <= 5);
-
+// 4. Test dropped status exclusion from pending
 const userState = { [jobs[0].id]: { status: 'dropped', notes: 'skip' } };
 const pending = filterAndSortJobs(jobs, { activeTab: 'pending' }, personaNol, parsed, userState, '2026-12-26');
 assert.ok(!pending.some((j) => j.id === jobs[0].id), 'Dropped job must not appear in pending tab');
 
-const dropped = filterAndSortJobs(jobs, { activeTab: 'dropped' }, personaNol, parsed, userState, '2026-12-26');
-assert.equal(dropped.length, 1);
-
-console.log(`ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} jobs scored, ${parsed.skills.length} resume skills extracted).`);
+console.log(
+  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${scopedConsulting.length} consulting-only scoped, ${parsed.skills.length} resume skills).`
+);

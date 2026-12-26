@@ -5,22 +5,21 @@ import {
   DEFAULT_PROFILE,
   daysUntil,
   filterAndSortJobs,
-  isRecentWeek,
+  getProfileScopedJobs,
 } from './matcher.js';
 import { extractResumeProfile, parseResumeFile } from './resume-parser.js';
 import { getPresets, loadByokConfig, runByokDiagnosis, saveByokConfig } from './byok.js';
+import { maybeStartTourOnFirstVisit, startTour } from './tour.js';
 
-// Swap this single constant after pushing your fork/repo to GitHub
 const REPO_SLUG = 'Terry-Melwei/jobradar-hk-gc';
 
 const STORAGE_KEYS = {
-  profile: 'jobradar_profile_v2',
+  profile: 'jobradar_profile_v3',
   userState: 'jobradar_user_state_v2',
   resume: 'jobradar_resume_v2',
 };
 
-const STATUS_LABELS = {
-  new: '🆕 待看',
+const ACTIVE_STATUS_LABELS = {
   starred: '⭐ 重点待投',
   applied: '✅ 已申请',
   in_progress: '🎯 笔面试中',
@@ -28,13 +27,12 @@ const STATUS_LABELS = {
 };
 
 const TABS = [
-  { key: 'pending', label: '待处理（默认）' },
-  { key: 'week_new', label: '🆕 本周新增' },
-  { key: 'urgent', label: '🔥 紧急截止(≤14天)' },
-  { key: 'starred', label: '⭐ 重点待投' },
-  { key: 'applied', label: '✅ 已申请' },
-  { key: 'in_progress', label: '🎯 笔面试中' },
-  { key: 'dropped', label: '❌ 已放弃' },
+  { key: 'pending', label: '待处理' },
+  { key: 'urgent', label: '14天内截止' },
+  { key: 'starred', label: '重点待投' },
+  { key: 'applied', label: '已申请' },
+  { key: 'in_progress', label: '笔面试中' },
+  { key: 'dropped', label: '已放弃' },
   { key: 'all', label: '全部' },
 ];
 
@@ -87,13 +85,29 @@ function safeUrl(url) {
   return /^https?:\/\//i.test(t) ? t : '';
 }
 
-function todayHktStr() {
+function nowHktDate() {
   const now = new Date();
-  const hkt = new Date(now.getTime() + (8 * 60 + now.getTimezoneOffset()) * 60000);
+  return new Date(now.getTime() + (8 * 60 + now.getTimezoneOffset()) * 60000);
+}
+
+function todayHktStr() {
+  const hkt = nowHktDate();
   const y = hkt.getFullYear();
   const m = String(hkt.getMonth() + 1).padStart(2, '0');
   const d = String(hkt.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+}
+
+function computeNextUpdateHktStr() {
+  const hkt = nowHktDate();
+  const next = new Date(hkt.getTime());
+  if (hkt.getHours() >= 8) {
+    next.setDate(next.getDate() + 1);
+  }
+  const y = next.getFullYear();
+  const m = String(next.getMonth() + 1).padStart(2, '0');
+  const d = String(next.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d} 08:00 HKT`;
 }
 
 function githubIssueUrl(template, params) {
@@ -114,6 +128,15 @@ function showToast(text, undoFn = null) {
   state.toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
 }
 
+function pulseLiveScope() {
+  const pill = document.getElementById('liveScopePill');
+  if (!pill) return;
+  pill.classList.remove('pulse');
+  void pill.offsetWidth;
+  pill.classList.add('pulse');
+  setTimeout(() => pill.classList.remove('pulse'), 280);
+}
+
 function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
   const prev = state.userState[jobId] || { status: 'new', notes: '' };
   state.userState[jobId] = {
@@ -126,20 +149,27 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
 
   const undoFn =
     prevStatus && patch.status && prevStatus !== patch.status
-      ? () => updateJobUserState(jobId, { status: prevStatus }, `已撤销，恢复为 ${STATUS_LABELS[prevStatus]}`)
+      ? () =>
+          updateJobUserState(
+            jobId,
+            { status: prevStatus },
+            `已撤销，恢复为 ${ACTIVE_STATUS_LABELS[prevStatus] || '待处理'}`
+          )
       : null;
   showToast(toastLabel, undoFn);
 }
 
-function renderHeroMeta() {
-  const meta = document.getElementById('heroMeta');
-  const stats = state.feed?.stats || {};
-  const genAt = state.feed?.generated_at ? state.feed.generated_at.replace('T', ' ').slice(0, 16) : '-';
-  meta.innerHTML = `
-    <span>✅ 已核验在招：<strong>${stats.total_active ?? 0}</strong> 个</span>
-    <span>🏢 覆盖机构：<strong>${stats.companies_count ?? 0}</strong> 家</span>
-    <span>🕒 最近自动巡检：<strong>${escapeHtml(genAt)} HKT</strong></span>
-    <span>🔒 简历纯本地解析，零数据上传</span>
+function renderScheduleStrip() {
+  const strip = document.getElementById('scheduleStrip');
+  const total = state.feed?.jobs?.length ?? 0;
+  const genAt = state.feed?.generated_at ? state.feed.generated_at.replace('T', ' ').slice(0, 16) + ' HKT' : '-';
+  const nextAt = computeNextUpdateHktStr();
+
+  strip.innerHTML = `
+    <span><span class="schedule-dot"></span>当前在招岗位：<strong>${total}</strong> 个</span>
+    <span>更新周期：<strong>每日 08:00 (HKT)</strong> 自动巡检官网</span>
+    <span>上次更新：<strong>${escapeHtml(genAt)}</strong></span>
+    <span>下次预计更新：<strong>${escapeHtml(nextAt)}</strong></span>
   `;
 
   document.getElementById('submitJobBtn').href = githubIssueUrl('new-job.yml', {
@@ -188,7 +218,7 @@ function renderProfilePanel() {
       state.profile[grp] = arr;
       saveJson(STORAGE_KEYS.profile, state.profile);
       renderProfilePanel();
-      renderDashboard();
+      renderDashboard(true);
     });
   });
 
@@ -204,11 +234,11 @@ function renderResumeSummary() {
   }
   box.classList.remove('hidden');
   const skillsHtml = r.skills.length
-    ? r.skills.map((s) => `<span class="badge badge-match">✓ ${escapeHtml(s)}</span>`).join('')
-    : '<span class="badge">暂未命中预设关键词（可继续结合上方 6 维选项使用）</span>';
+    ? r.skills.map((s) => `<span class="pill-match">✓ ${escapeHtml(s)}</span>`).join('')
+    : '<span class="pill-mismatch">暂未命中预设关键词（可继续结合上方 6 维选项使用）</span>';
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong>📄 已在本地解析简历（${r.charCount} 字，命中 ${r.skills.length} 项核心技能）</strong>
+      <strong>已在本地解析简历（${r.charCount} 字，命中 ${r.skills.length} 项核心技能）</strong>
       <div style="display:flex;gap:6px;">
         <button type="button" class="btn btn-sm btn-primary" id="syncResumeProfileBtn">一键同步推断画像</button>
         <button type="button" class="btn btn-sm" id="clearResumeBtn">清除本地简历</button>
@@ -224,8 +254,8 @@ function renderResumeSummary() {
     if (r.inferredTracks?.length) state.profile.tracks = r.inferredTracks;
     saveJson(STORAGE_KEYS.profile, state.profile);
     renderProfilePanel();
-    renderDashboard();
-    showToast('已将简历推断维度同步至 6 维画像并重新打分');
+    renderDashboard(true);
+    showToast('已将简历推断维度同步至 6 维画像并刷新列表');
   });
 
   document.getElementById('clearResumeBtn').addEventListener('click', () => {
@@ -233,13 +263,12 @@ function renderResumeSummary() {
     localStorage.removeItem(STORAGE_KEYS.resume);
     document.getElementById('resumePaste').value = '';
     renderResumeSummary();
-    renderDashboard();
-    showToast('已清除本地内存与缓存中的简历数据');
+    renderDashboard(true);
+    showToast('已清除本地浏览器中的简历数据');
   });
 }
 
-function renderKpis(today) {
-  const jobs = state.feed?.jobs || [];
+function renderKpis(scopedJobs, today) {
   let pending = 0,
     urgent = 0,
     starred = 0,
@@ -247,7 +276,7 @@ function renderKpis(today) {
     inProgress = 0,
     dropped = 0;
 
-  for (const j of jobs) {
+  for (const j of scopedJobs) {
     const st = (state.userState[j.id] && state.userState[j.id].status) || 'new';
     const d = daysUntil(j.deadline_date, today);
     if (['new', 'starred'].includes(st)) {
@@ -262,11 +291,11 @@ function renderKpis(today) {
 
   const items = [
     { key: 'pending', label: '待处理', value: pending, cls: '' },
-    { key: 'urgent', label: '🔥 14天内截止', value: urgent, cls: 'kpi-urgent' },
-    { key: 'starred', label: '⭐ 重点待投', value: starred, cls: 'kpi-starred' },
-    { key: 'applied', label: '✅ 已申请', value: applied, cls: 'kpi-applied' },
-    { key: 'in_progress', label: '🎯 笔面试中', value: inProgress, cls: 'kpi-progress' },
-    { key: 'dropped', label: '❌ 已放弃', value: dropped, cls: '' },
+    { key: 'urgent', label: '14天内截止', value: urgent, cls: 'kpi-urgent' },
+    { key: 'starred', label: '重点待投', value: starred, cls: '' },
+    { key: 'applied', label: '已申请', value: applied, cls: 'kpi-applied' },
+    { key: 'in_progress', label: '笔面试中', value: inProgress, cls: 'kpi-progress' },
+    { key: 'dropped', label: '已放弃', value: dropped, cls: '' },
   ];
 
   const grid = document.getElementById('kpiGrid');
@@ -303,20 +332,22 @@ function renderTabs() {
   });
 }
 
-function renderDeadlineBadge(job, today) {
+function formatMechanism(job, today) {
   const days = daysUntil(job.deadline_date, today);
   if (days !== null) {
-    if (days < 0) return `<span class="badge badge-deadline-red">已过截止 (${escapeHtml(job.deadline_date)})</span>`;
-    if (days <= 7)
-      return `<span class="badge badge-deadline-red">🔥 ${days === 0 ? '今日截止' : days + '天后截止'} (${escapeHtml(job.deadline_date)})</span>`;
-    if (days <= 14)
-      return `<span class="badge badge-deadline-amber">⏰ ${days}天后截止 (${escapeHtml(job.deadline_date)})</span>`;
-    return `<span class="badge badge-deadline-blue">截止：${escapeHtml(job.deadline_date)}</span>`;
+    if (days < 0) {
+      return { text: `固定截止 · 已过期 (${job.deadline_date})`, urgent: true };
+    }
+    if (days <= 14) {
+      const rem = days === 0 ? '今日截止' : `剩 ${days} 天`;
+      return { text: `固定截止 · ${job.deadline_date}（${rem}）`, urgent: true };
+    }
+    return { text: `固定截止 · ${job.deadline_date}`, urgent: false };
   }
-  return `<span class="badge badge-deadline-blue">${escapeHtml(job.deadline || '滚动招满即止')}</span>`;
+  return { text: '滚动招聘 (Rolling)', urgent: false };
 }
 
-function renderJobs(today) {
+function renderJobs(scopedJobs, today) {
   const list = document.getElementById('jobList');
   const countEl = document.getElementById('resultCount');
   const allJobs = state.feed?.jobs || [];
@@ -331,32 +362,33 @@ function renderJobs(today) {
   };
 
   const jobs = filterAndSortJobs(allJobs, filters, state.profile, state.resumeData, state.userState, today);
-  countEl.textContent = `当前筛选显示 ${jobs.length} 条（总活跃岗位 ${allJobs.length} 条）`;
+  countEl.textContent = `当前显示 ${jobs.length} 个岗位（画像范围内共 ${scopedJobs.length} 个）`;
 
   if (jobs.length === 0) {
     list.innerHTML = `
       <div class="empty-state">
-        <h3>当前筛选条件下暂无岗位</h3>
-        <p>可切换上方状态标签、关闭「仅看高匹配」，或点击顶部「➕ 推荐新岗位」帮社区补充目标雇主。</p>
+        <h3>当前条件下暂无岗位</h3>
+        <p>你可以在上方增加行业/地点勾选、切换状态标签，或点击「重置条件」恢复全部范围。</p>
       </div>
     `;
     return;
   }
 
   list.innerHTML = jobs
-    .map((job) => {
+    .map((job, idx) => {
       const st = job._status;
       const isOpen = state.expandedIds.has(job.id);
       const url = safeUrl(job.apply_url);
-      const tierCls = (job.company_tier || '').includes('1') ? 'badge-tier1' : 'badge-tier2';
-      const typeCls =
-        job.level === 'intern_daily' ? 'badge-daily' : job.level === 'grad' ? 'badge-grad' : 'badge-summer';
       const score = job._match.score;
       const scoreCls = score >= 82 ? 'score-high' : score >= 65 ? 'score-mid' : 'score-low';
-      const risks = job._match.dynamicRisks || [];
-      const reasons = job._match.reasons || [];
-      const newBadge =
-        isRecentWeek(job.first_seen, today) && st === 'new' ? '<span class="badge">🆕 新收录</span>' : '';
+      const matchedItems = job._match.matchedItems || [];
+      const mismatchItems = job._match.mismatchItems || [];
+      const mech = formatMechanism(job, today);
+
+      const statusBadgeHtml =
+        st && st !== 'new' && ACTIVE_STATUS_LABELS[st]
+          ? `<span class="active-status-tag st-${escapeHtml(st)}">${ACTIVE_STATUS_LABELS[st]}</span>`
+          : '';
 
       const expiredIssueUrl = githubIssueUrl('report-expired.yml', {
         title: `[报错已截止] ${job.company} - ${job.role_title}`,
@@ -365,32 +397,29 @@ function renderJobs(today) {
       });
 
       return `
-        <article class="job-card status-${escapeHtml(st)}" data-id="${escapeHtml(job.id)}">
+        <article class="job-card status-${escapeHtml(st)}" data-id="${escapeHtml(job.id)}" ${idx === 0 ? 'data-tour="first-card"' : ''}>
           <div class="job-header">
-            <div>
-              <div class="job-title-row">
-                <span class="company-name">${escapeHtml(job.company)}</span>
-                <span class="role-title">${escapeHtml(job.role_title)}</span>
-                <span class="score-pill ${scoreCls}">匹配 ${score}分 · ${'★'.repeat(job._match.stars)}</span>
-              </div>
-              <div class="badges">
-                ${newBadge}
-                <span class="badge ${tierCls}">${escapeHtml(job.company_tier)}</span>
-                <span class="badge">${escapeHtml(job.track)}</span>
-                <span class="badge ${typeCls}">${escapeHtml(job.internship_type)}</span>
-                <span class="badge">📍 ${escapeHtml(job.location)}${job.work_mode ? ' · ' + escapeHtml(job.work_mode) : ''}</span>
-                ${renderDeadlineBadge(job, today)}
-                ${reasons.map((r) => `<span class="badge badge-match">${escapeHtml(r)}</span>`).join('')}
-              </div>
+            <div class="job-title-row">
+              <span class="company-name">${escapeHtml(job.company)}</span>
+              <span class="role-title">${escapeHtml(job.role_title)}</span>
             </div>
-            <span class="badge">${STATUS_LABELS[st] || escapeHtml(st)}</span>
+            ${statusBadgeHtml}
           </div>
 
-          ${
-            risks.length
-              ? `<div class="risk-strip">${risks.map((r) => `<span class="risk-pill">${escapeHtml(r)}</span>`).join('')}</div>`
-              : ''
-          }
+          <!-- Row 1: Objective Facts (Industry, Summer/Daily/Grad, Location, Rolling/Deadline Mechanism) -->
+          <div class="facts-row">
+            <span class="fact-item"><span class="fact-label">行业</span><span class="fact-val">${escapeHtml(job.track)}</span></span>
+            <span class="fact-item"><span class="fact-label">类型</span><span class="fact-val">${escapeHtml(job.internship_type)}</span></span>
+            <span class="fact-item"><span class="fact-label">地点</span><span class="fact-val">${escapeHtml(job.location)}${job.work_mode ? ' · ' + escapeHtml(job.work_mode) : ''}</span></span>
+            <span class="fact-item"><span class="fact-label">机制</span><span class="${mech.urgent ? 'fact-urgent' : 'fact-val'}">${escapeHtml(mech.text)}</span></span>
+          </div>
+
+          <!-- Row 2: Leading Match Score + Matched Items + Mismatch/Gap Items -->
+          <div class="match-row">
+            <span class="score-badge ${scoreCls}">匹配 ${score}分</span>
+            ${matchedItems.map((m) => `<span class="pill-match">✓ ${escapeHtml(m)}</span>`).join('')}
+            ${mismatchItems.map((g) => `<span class="pill-mismatch">! ${escapeHtml(g)}</span>`).join('')}
+          </div>
 
           <p class="summary-preview">${escapeHtml(job.summary_what_you_do || '')}</p>
 
@@ -404,11 +433,11 @@ function renderJobs(today) {
             <div class="utility-buttons">
               ${
                 url
-                  ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">🔗 直达官网申请</a>`
+                  ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">直达官网申请 ↗</a>`
                   : ''
               }
-              <button type="button" class="btn btn-sm" data-action="share">📤 复制分享</button>
-              <button type="button" class="btn btn-sm" data-action="byok">🤖 AI诊断</button>
+              <button type="button" class="btn btn-sm" data-action="share">分享</button>
+              <button type="button" class="btn btn-sm" data-action="byok">AI诊断</button>
               <button type="button" class="btn btn-sm" data-action="toggle">${isOpen ? '收起详情 ▴' : '展开详情 ▾'}</button>
             </div>
           </div>
@@ -435,12 +464,12 @@ function renderJobs(today) {
               <p>${escapeHtml(job.how_to_apply || '点击上方直达官网入口申请。')}</p>
             </div>
             <div class="detail-box full-span">
-              <h4>6. 我的个人备注（仅保存在本机浏览器）</h4>
+              <h4>6. 个人备注（仅保存在本机浏览器）</h4>
               <textarea class="notes-area" data-role="notes" placeholder="记录内推人、OA 截止日、面试进度...">${escapeHtml(job._notes || '')}</textarea>
               <div class="notes-footer">
                 <span>首次收录：${escapeHtml(job.first_seen)} ｜ 最近核验：${escapeHtml(job.last_verified)}</span>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <a class="btn btn-sm btn-ghost" href="${escapeHtml(expiredIssueUrl)}" target="_blank" rel="noopener noreferrer">🚩 报错已截止</a>
+                  <a class="btn btn-sm btn-ghost" href="${escapeHtml(expiredIssueUrl)}" target="_blank" rel="noopener noreferrer">报错已截止 ↗</a>
                   <button type="button" class="btn btn-sm" data-action="save-notes">保存备注</button>
                 </div>
               </div>
@@ -469,7 +498,7 @@ function attachCardListeners(list, renderedJobs) {
         updateJobUserState(
           jobId,
           { status: next },
-          `已保存到本机浏览器：${STATUS_LABELS[next] || next}`,
+          `已保存到本机浏览器：${ACTIVE_STATUS_LABELS[next] || '待处理'}`,
           prev
         );
       });
@@ -478,19 +507,20 @@ function attachCardListeners(list, renderedJobs) {
     card.querySelector('[data-action="toggle"]').addEventListener('click', () => {
       if (state.expandedIds.has(jobId)) state.expandedIds.delete(jobId);
       else state.expandedIds.add(jobId);
-      renderJobs(todayHktStr());
+      renderDashboard();
     });
 
     card.querySelector('[data-action="share"]').addEventListener('click', async () => {
       const shareText = [
         `【真在招】${job.company} — ${job.role_title}`,
-        `📍 ${job.location} (${job.work_mode})｜${job.internship_type}｜截止：${job.deadline_date || job.deadline}`,
-        `🔗 官方直达：${job.apply_url}`,
-        `— 来自免费开源「JobRadar HK/GC 求职雷达」（免注册、每日自动测死链）`,
+        `行业：${job.track}｜类型：${job.internship_type}｜地点：${job.location} (${job.work_mode})`,
+        `截止：${job.deadline_date || job.deadline}`,
+        `官方直达：${job.apply_url}`,
+        `— 来自开源公益「JobRadar HK/GC 求职雷达」`,
       ].join('\n');
       try {
         await navigator.clipboard.writeText(shareText);
-        showToast('已复制岗位分享卡片，可直接发给求职搭子或校园群');
+        showToast('已复制岗位分享文案，可直接转发给求职搭子');
       } catch (_) {
         window.prompt('请复制下方分享文案：', shareText);
       }
@@ -540,13 +570,13 @@ function exportBackupJson() {
 }
 
 function exportCsv() {
-  const jobs = state.feed?.jobs || [];
-  const header = ['状态', '公司', '岗位', '赛道', '类型', '地点', '截止时间', '直达链接', '个人备注'];
+  const jobs = getProfileScopedJobs(state.feed?.jobs || [], state.profile);
+  const header = ['状态', '公司', '岗位', '行业', '类型', '地点', '截止/机制', '直达链接', '个人备注'];
   const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = jobs.map((j) => {
     const u = state.userState[j.id] || {};
     return [
-      STATUS_LABELS[u.status || 'new'] || '待看',
+      ACTIVE_STATUS_LABELS[u.status] || '待处理',
       j.company,
       j.role_title,
       j.track,
@@ -570,16 +600,66 @@ function exportCsv() {
   showToast('已导出 Excel 兼容 CSV 跟踪表');
 }
 
-function renderDashboard() {
+function renderDashboard(animatePulse = false) {
   if (!state.feed) return;
   const today = todayHktStr();
-  renderHeroMeta();
-  renderKpis(today);
+  const allJobs = state.feed.jobs || [];
+  const scopedJobs = getProfileScopedJobs(allJobs, state.profile);
+
+  const pill = document.getElementById('liveScopePill');
+  pill.textContent = `已实时匹配 ${scopedJobs.length} / ${allJobs.length} 个岗位`;
+  if (animatePulse) pulseLiveScope();
+
+  renderScheduleStrip();
+  renderKpis(scopedJobs, today);
   renderTabs();
-  renderJobs(today);
+  renderJobs(scopedJobs, today);
 }
 
 function bindGlobalEvents() {
+  // Onboarding Tour trigger
+  document.getElementById('startTourBtn').addEventListener('click', startTour);
+
+  // In-page Contribute Modal
+  const contribModal = document.getElementById('contributeModal');
+  document.getElementById('openContributeBtn').addEventListener('click', () => contribModal.classList.add('open'));
+  document.getElementById('closeContributeBtn').addEventListener('click', () => contribModal.classList.remove('open'));
+  contribModal.addEventListener('click', (e) => {
+    if (e.target === contribModal) contribModal.classList.remove('open');
+  });
+  document.getElementById('copyTemplateBtn').addEventListener('click', async () => {
+    const tpl = [
+      '【JobRadar 岗位补充】',
+      '公司名称：',
+      '岗位名称：',
+      '所属行业：咨询 / 投行 / 买方 / 科技AI商分 / 跨国管培',
+      '岗位类型：2027暑期 / 日常实习 / 应届全职',
+      '工作地点：香港 / 深圳 / 上海 / 北京 / 新加坡',
+      '官网直达链接：https://',
+      '截止日期或滚动：',
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(tpl);
+      showToast('已复制岗位补充模板，可直接发送给维护者或评论区');
+      contribModal.classList.remove('open');
+    } catch (_) {
+      window.prompt('请复制模板：', tpl);
+    }
+  });
+
+  // Reset profile
+  document.getElementById('resetProfileBtn').addEventListener('click', () => {
+    state.profile = structuredClone(DEFAULT_PROFILE);
+    saveJson(STORAGE_KEYS.profile, state.profile);
+    document.getElementById('trackFilter').value = '';
+    document.getElementById('locationFilter').value = '';
+    document.getElementById('levelFilter').value = '';
+    document.getElementById('searchInput').value = '';
+    renderProfilePanel();
+    renderDashboard(true);
+    showToast('已重置全部画像筛选条件');
+  });
+
   // Toast undo
   document.getElementById('toastUndo').addEventListener('click', () => {
     if (state.undoAction) {
@@ -605,7 +685,7 @@ function bindGlobalEvents() {
   const bodyEl = document.getElementById('profileBody');
   collapseBtn.addEventListener('click', () => {
     const hidden = bodyEl.classList.toggle('hidden');
-    collapseBtn.textContent = hidden ? '展开画像设置 ▾' : '收起画像设置 ▴';
+    collapseBtn.textContent = hidden ? '展开 ▾' : '收起 ▴';
   });
 
   // Profile dropdowns
@@ -613,7 +693,7 @@ function bindGlobalEvents() {
     document.getElementById(id).addEventListener('change', (e) => {
       state.profile[key] = isNum && e.target.value !== 'working' ? Number(e.target.value) : e.target.value;
       saveJson(STORAGE_KEYS.profile, state.profile);
-      renderDashboard();
+      renderDashboard(true);
     });
   };
   bindSelect('schoolTier', 'schoolTier');
@@ -634,8 +714,8 @@ function bindGlobalEvents() {
       state.resumeData = parsed;
       saveJson(STORAGE_KEYS.resume, parsed);
       renderResumeSummary();
-      renderDashboard();
-      showToast(`解析完成：命中 ${parsed.skills.length} 项技能，已更新岗位匹配分`);
+      renderDashboard(true);
+      showToast(`解析完成：命中 ${parsed.skills.length} 项技能，已刷新匹配分`);
     } catch (err) {
       showToast('解析提示：' + err.message);
     }
@@ -663,18 +743,18 @@ function bindGlobalEvents() {
     state.resumeData = parsed;
     saveJson(STORAGE_KEYS.resume, parsed);
     renderResumeSummary();
-    renderDashboard();
-    showToast(`文本解析完成：命中 ${parsed.skills.length} 项技能，已更新匹配分`);
+    renderDashboard(true);
+    showToast(`文本解析完成：命中 ${parsed.skills.length} 项技能，已刷新匹配分`);
   });
 
-  // Filters
+  // Secondary filters
   ['trackFilter', 'locationFilter', 'levelFilter'].forEach((id) => {
-    document.getElementById(id).addEventListener('change', () => renderJobs(todayHktStr()));
+    document.getElementById(id).addEventListener('change', () => renderDashboard());
   });
-  document.getElementById('searchInput').addEventListener('input', () => renderJobs(todayHktStr()));
+  document.getElementById('searchInput').addEventListener('input', () => renderDashboard());
   document.getElementById('onlyMatchToggle').addEventListener('change', (e) => {
     state.onlyProfileMatch = e.target.checked;
-    renderJobs(todayHktStr());
+    renderDashboard();
   });
 
   // Backup / Export
@@ -696,7 +776,7 @@ function bindGlobalEvents() {
         saveJson(STORAGE_KEYS.userState, state.userState);
       }
       renderProfilePanel();
-      renderDashboard();
+      renderDashboard(true);
       showToast('已成功恢复本地进度备份');
     } catch (_) {
       showToast('备份文件格式无效');
@@ -754,11 +834,12 @@ async function init() {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     state.feed = await resp.json();
     renderDashboard();
+    maybeStartTourOnFirstVisit();
   } catch (err) {
     document.getElementById('jobList').innerHTML = `
       <div class="empty-state">
         <h3>无法加载岗位数据文件 (./data/jobs.json)</h3>
-        <p>${escapeHtml(err.message)}。若你在本地直接双击打开 HTML，请改用 <code>python3 -m http.server 8080 --directory web</code> 预览，或直接部署至 Cloudflare Pages / GitHub Pages。</p>
+        <p>${escapeHtml(err.message)}。请使用 <code>python3 -m http.server 8080 --directory web</code> 本地预览或通过 Cloudflare Pages 访问。</p>
       </div>
     `;
   }

@@ -1,5 +1,5 @@
 /**
- * Pure client-side matching & dynamic risk engine for JobRadar HK/GC.
+ * Pure client-side matching, profile-scoping & dynamic risk engine for JobRadar HK/GC.
  * Zero backend calls — also directly unit-testable under Node.js.
  */
 
@@ -34,7 +34,7 @@ export const DEFAULT_PROFILE = {
   gradYear: 2028,
   levels: ['intern_summer', 'intern_daily', 'grad'],
   tracks: [...ALL_TRACKS],
-  locations: ['香港', '深圳', '上海', '北京'],
+  locations: ['香港', '深圳', '上海', '北京', '新加坡/APAC'],
   cantonese: 'basic',
   gpaBand: 'mid',
   visaStatus: 'hk_nol',
@@ -62,21 +62,54 @@ export function isRecentWeek(firstSeenStr, todayStr) {
   return diff >= 0 && diff <= 7;
 }
 
-export function computeDynamicRisks(job, profile, todayStr) {
-  const risks = [...(Array.isArray(job.risk_flags) ? job.risk_flags : [])];
+/**
+ * Strictly scopes the active job pool to the user's top-level profile selections
+ * (tracks, levels, locations) so both KPI counters and job list refresh in real time.
+ */
+export function getProfileScopedJobs(jobs, profile = DEFAULT_PROFILE) {
+  if (!Array.isArray(jobs)) return [];
+  const p = profile || DEFAULT_PROFILE;
+  const selectedTracks = Array.isArray(p.tracks) ? p.tracks : [];
+  const selectedLevels = Array.isArray(p.levels) ? p.levels : [];
+  const selectedLocs = Array.isArray(p.locations) ? p.locations : [];
+
+  return jobs.filter((job) => {
+    if (selectedTracks.length > 0 && !selectedTracks.includes(job.track)) {
+      return false;
+    }
+    if (selectedLevels.length > 0 && !selectedLevels.includes(job.level)) {
+      return false;
+    }
+    if (selectedLocs.length > 0) {
+      const jobLocs =
+        Array.isArray(job.locations) && job.locations.length ? job.locations : [job.location];
+      const locHit =
+        jobLocs.some((loc) => selectedLocs.includes(loc)) ||
+        (selectedLocs.includes('远程') && job.work_mode === '远程');
+      if (!locHit) return false;
+    }
+    return true;
+  });
+}
+
+function cleanRiskLabel(raw) {
+  return String(raw || '')
+    .replace(/^[⚠️🔥❗\s]+/, '')
+    .trim();
+}
+
+export function computeDynamicRisks(job, profile = DEFAULT_PROFILE, todayStr = '2026-12-26') {
+  const mismatches = [];
   const pushUnique = (msg) => {
-    if (!risks.some((r) => r.includes(msg.slice(0, 10)))) {
-      risks.push(msg);
+    const clean = cleanRiskLabel(msg);
+    if (!clean) return;
+    const key = clean.slice(0, 8);
+    if (!mismatches.some((r) => r.includes(key))) {
+      mismatches.push(clean);
     }
   };
 
-  // 1. Deadline urgency
-  const days = daysUntil(job.deadline_date, todayStr);
-  if (days !== null && days >= 0 && days <= 7) {
-    pushUnique(`🔥 紧急：距离截止仅剩 ${days === 0 ? '今天' : days + ' 天'}（${job.deadline_date}）`);
-  }
-
-  // 2. Graduation year mismatch
+  // 1. Graduation year mismatch
   const eligYears = Array.isArray(job.eligible_grad_years) ? job.eligible_grad_years : [];
   if (
     eligYears.length > 0 &&
@@ -84,49 +117,61 @@ export function computeDynamicRisks(job, profile, todayStr) {
     profile.gradYear !== 'working' &&
     !eligYears.includes(Number(profile.gradYear))
   ) {
-    pushUnique(`⚠️ 毕业年份边缘匹配（岗位面向 ${eligYears.join('/')} 届）`);
+    pushUnique(`毕业年份偏好 ${eligYears.join('/')} 届`);
   }
 
-  // 3. Degree check
+  // 2. Degree mismatch
   const degs = Array.isArray(job.degree_levels) ? job.degree_levels : [];
   if (degs.length > 0 && profile.degree && !degs.includes(profile.degree)) {
     const label = degs.includes('master') && !degs.includes('undergrad') ? '硕士/MBA' : degs.join('/');
-    pushUnique(`⚠️ 学历偏好提醒（岗位偏好 ${label}）`);
+    pushUnique(`学历偏好 ${label}`);
   }
 
-  // 4. Cantonese check
+  // 3. Cantonese mismatch
   if (job.cantonese_requirement === 'required' && profile.cantonese !== 'fluent') {
-    pushUnique('⚠️ 岗位要求粤语流利');
+    pushUnique('要求粤语流利');
   }
 
-  // 5. GPA check
+  // 4. GPA mismatch
   if (typeof job.gpa_threshold === 'number' && job.gpa_threshold >= 3.5) {
     if (profile.gpaBand === 'mid') {
-      pushUnique(`⚠️ 标明 GPA ≥ ${job.gpa_threshold.toFixed(1)}（建议用专业 GPA 或强实习冲刺）`);
+      pushUnique(`标明 GPA ≥ ${job.gpa_threshold.toFixed(1)}（可用专业GPA/实习冲刺）`);
     } else if (profile.gpaBand === 'low') {
-      pushUnique(`⚠️ 标明 GPA ≥ ${job.gpa_threshold.toFixed(1)}（存在硬筛风险）`);
+      pushUnique(`标明 GPA ≥ ${job.gpa_threshold.toFixed(1)}（硬筛风险）`);
     }
   }
 
-  // 6. HK Visa / NOL check
+  // 5. Visa / HK NOL mismatch
   if (job.visa_policy === 'local_pr_required' && profile.visaStatus === 'hk_nol') {
-    pushUnique('⚠️ JD 标注需香港永久工作权（非本地生请核实是否接受 NOL）');
+    pushUnique('需核实是否接受 HK NOL（JD 标明需本地永久工作权）');
   } else if (job.visa_policy === 'cn_citizen_or_permit' && profile.visaStatus === 'hk_local_only') {
-    pushUnique('⚠️ 岗位位于内地，需确认内地工作许可/回乡证口径');
+    pushUnique('岗位位于内地，需确认内地工作许可');
   }
 
-  return risks;
+  // 6. Add at most 1 concise static job warning if not already covered
+  const staticFlags = Array.isArray(job.risk_flags) ? job.risk_flags : [];
+  for (const rf of staticFlags) {
+    if (mismatches.length >= 3) break;
+    const cleaned = cleanRiskLabel(rf);
+    if (!cleaned) continue;
+    // Skip generic rolling boilerplate or duplicates already expressed above
+    if (/官方\s*ATS\s*滚动审核|滚动招满即止，建议尽早/.test(cleaned)) continue;
+    if (/粤语|GPA|毕业|永久|NOL|截止/.test(cleaned) && mismatches.length > 0) continue;
+    pushUnique(cleaned.length > 42 ? cleaned.slice(0, 42) + '…' : cleaned);
+  }
+
+  return mismatches;
 }
 
 export function scoreJob(job, profile = DEFAULT_PROFILE, resumeData = null, todayStr = '2026-12-26') {
   let score = 0;
-  const reasons = [];
+  const matchedItems = [];
 
   // 1. Track alignment (30 pts)
   const selectedTracks = Array.isArray(profile.tracks) ? profile.tracks : [];
   if (selectedTracks.length === 0 || selectedTracks.includes(job.track)) {
     score += 30;
-    reasons.push('✓ 赛道匹配');
+    matchedItems.push('赛道匹配');
   } else {
     score += 6;
   }
@@ -143,7 +188,7 @@ export function scoreJob(job, profile = DEFAULT_PROFILE, resumeData = null, toda
   if (levelHit && gradHit) {
     score += 25;
     if (profile.gradYear && profile.gradYear !== 'working') {
-      reasons.push(`✓ ${profile.gradYear}届匹配`);
+      matchedItems.push(`${profile.gradYear}届匹配`);
     }
   } else if (levelHit) {
     score += 13;
@@ -162,7 +207,7 @@ export function scoreJob(job, profile = DEFAULT_PROFILE, resumeData = null, toda
     (selectedLocs.includes('远程') && job.work_mode === '远程');
   if (locHit) {
     score += 15;
-    reasons.push(`✓ 地点契合`);
+    matchedItems.push('地点契合');
   } else {
     score += 3;
   }
@@ -176,10 +221,9 @@ export function scoreJob(job, profile = DEFAULT_PROFILE, resumeData = null, toda
     const ratio = jobSkills.length > 0 ? matchedSkills.length / jobSkills.length : 0.5;
     score += Math.round(8 + ratio * 12);
     if (matchedSkills.length > 0) {
-      reasons.push(`✓ 简历命中: ${matchedSkills.slice(0, 3).join(' / ')}`);
+      matchedItems.push(`简历命中: ${matchedSkills.slice(0, 3).join(' / ')}`);
     }
   } else {
-    // Baseline score from school tier & quality
     const tierBonus = ['hk_top3', 'overseas_top50', 'c9_985'].includes(profile.schoolTier) ? 16 : 13;
     score += tierBonus;
   }
@@ -189,18 +233,23 @@ export function scoreJob(job, profile = DEFAULT_PROFILE, resumeData = null, toda
   if (job.cantonese_requirement === 'required' && profile.cantonese !== 'fluent') friction -= 5;
   if (typeof job.gpa_threshold === 'number' && job.gpa_threshold >= 3.5 && profile.gpaBand === 'low') friction -= 4;
   if (job.visa_policy === 'local_pr_required' && profile.visaStatus === 'hk_nol') friction -= 3;
+  if (job.visa_policy === 'open_or_nol_ok' && profile.visaStatus === 'hk_nol') {
+    matchedItems.push('支持 HK NOL');
+  }
   score += Math.max(0, friction);
 
   score = Math.max(15, Math.min(99, Math.round(score)));
   const stars = score >= 88 ? 5 : score >= 76 ? 4 : score >= 62 ? 3 : score >= 48 ? 2 : 1;
-  const dynamicRisks = computeDynamicRisks(job, profile, todayStr);
+  const mismatchItems = computeDynamicRisks(job, profile, todayStr);
 
   return {
     score,
     stars,
-    reasons,
+    reasons: matchedItems,
+    matchedItems,
+    mismatchItems,
     matchedSkills,
-    dynamicRisks,
+    dynamicRisks: mismatchItems,
   };
 }
 
@@ -211,11 +260,14 @@ export function filterAndSortJobs(jobs, filters, profile, resumeData, userState,
     location = '',
     level = '',
     onlyProfileMatch = false,
+    ignoreProfileScope = false,
     query = '',
   } = filters || {};
   const q = (query || '').trim().toLowerCase();
 
-  const enriched = jobs.map((job) => {
+  const scoped = ignoreProfileScope ? jobs : getProfileScopedJobs(jobs, profile);
+
+  const enriched = scoped.map((job) => {
     const st = (userState && userState[job.id] && userState[job.id].status) || 'new';
     const notes = (userState && userState[job.id] && userState[job.id].notes) || '';
     const match = scoreJob(job, profile, resumeData, todayStr);
@@ -260,7 +312,6 @@ export function filterAndSortJobs(jobs, filters, profile, resumeData, userState,
   });
 
   filtered.sort((a, b) => {
-    // 1) Profile match score bucket (high priority) combined with urgent deadline
     const da = daysUntil(a.deadline_date, todayStr);
     const db = daysUntil(b.deadline_date, todayStr);
     const aUrgent = da !== null && da >= 0 && da <= 14;
