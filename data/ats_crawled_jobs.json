@@ -1,0 +1,1182 @@
+{
+  "schema_version": 2,
+  "crawled_at": "2026-12-26T13:48:47+08:00",
+  "companies_attempted": 12,
+  "companies_failed": 0,
+  "errors": [],
+  "jobs": [
+    {
+      "id": "marshall-wace__investment-and-trading-intern__item__intern_daily",
+      "company": "Marshall Wace",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Investment and Trading Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "SQL"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Marshall Wace（香港）担任 Investment and Trading Intern，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Investment and Trading Intern Duration: 10 weeks | Location: Hong Kong | Reports to: Head of Asia Treasury About the role Marshall Wace's Asia Treasury team is looking for a technically minded undergraduate to spend 10 weeks mapping, documenting and improving the workflows that underpin Treasury operations in Hong...",
+      "company_overview": "Marshall Wace 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Marshall Wace 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Marshall Wace 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002"
+      ]
+    },
+    {
+      "id": "marshall-wace__quant-developer-intern-hong-kong-2__item__intern_daily",
+      "company": "Marshall Wace",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Quant Developer Intern - Hong Kong 2027",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "Strategy",
+        "Data Analysis"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Marshall Wace（香港）担任 Quant Developer Intern - Hong Kong 2027，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：About Marshall Wace Marshall Wace is a leading global alternatives investment manager with around $85bn in assets under management and over 700 employees working across London, New York, Hong Kong, Singapore, Shanghai, and Abu Dhabi. Operating as a single team across the globe, we are dedicated to creating long-term...",
+      "company_overview": "Marshall Wace 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Marshall Wace 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Marshall Wace 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002"
+      ]
+    },
+    {
+      "id": "marshall-wace__technology-intern-2027-singapore__apac__intern_daily",
+      "company": "Marshall Wace",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Technology Intern - 2027 - Singapore",
+      "track": "科技/AI战略与商分",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "远程",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "AI Workflow"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Marshall Wace（新加坡/APAC）担任 Technology Intern - 2027 - Singapore，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Location: Singapore, fully in-office (no remote work) Dates: 17th May - 25th July 2027 Join Marshall Wace for the summer and experience first-hand what it means to be a member of the highly innovative and fast-paced technology team that powers one of the world's largest hedge funds. Interns in this programme will be...",
+      "company_overview": "Marshall Wace 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Marshall Wace 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Marshall Wace 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002"
+      ]
+    },
+    {
+      "id": "marshall-wace__technology-intern-hong-kong-2027__item__intern_daily",
+      "company": "Marshall Wace",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Technology Intern - Hong Kong - 2027",
+      "track": "科技/AI战略与商分",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "远程",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "AI Workflow"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Marshall Wace（香港）担任 Technology Intern - Hong Kong - 2027，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Location: Hong Kong, fully in-office (no remote work) Dates: 10 weeks, May - August start date - dependent on your course. Join Marshall Wace for the summer and experience first-hand what it means to be a member of the highly innovative and fast-paced technology team that powers one of the world's largest hedge...",
+      "company_overview": "Marshall Wace 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Marshall Wace 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Marshall Wace 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002"
+      ]
+    },
+    {
+      "id": "jane-street__strategy-and-product__item__junior",
+      "company": "Jane Street",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Strategy and Product",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Strategy"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Jane Street（香港）担任 Strategy and Product，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：About the Position SPs are versatile generalists who take a deeply analytical and strategic approach to solving Jane Street’s most pressing problems. They move across groups as firm priorities evolve, developing a holistic view of our business and driving cross-functional growth. As an SP Intern, you'll work on...",
+      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002",
+      "source_urls": [
+        "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002"
+      ]
+    },
+    {
+      "id": "schonfeld-strategic__2027-core-operations-intern__apac__intern_daily",
+      "company": "Schonfeld Strategic Advisors",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Core Operations Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "SQL",
+        "Excel",
+        "VBA",
+        "Accounting",
+        "Equity Research",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Core Operations Intern，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：The Role We are excited to offer an opportunity for a diverse group of talented students to join the internship program at Schonfeld. You’ll spend ten weeks within our Core Operations team where you will work directly with Operations senior management and across peer groups in all areas, while being immersed in the...",
+      "company_overview": "Schonfeld Strategic Advisors 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Schonfeld Strategic Advisors 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Schonfeld Strategic Advisors 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346893",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/schonfeld/jobs/8346893"
+      ]
+    },
+    {
+      "id": "schonfeld-strategic__2027-enterprise-data-intern__apac__intern_daily",
+      "company": "Schonfeld Strategic Advisors",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Enterprise Data Intern",
+      "track": "科技/AI战略与商分",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "Strategy",
+        "Fixed Income"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Enterprise Data Intern，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：The Role We are excited to offer an opportunity for exceptional individuals to join the internship program at Schonfeld. You’ll spend ten weeks with an experienced software engineering team within the Schonfeld Technology division where you will be immersed in the culture and atmosphere of Schonfeld, working...",
+      "company_overview": "Schonfeld Strategic Advisors 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Schonfeld Strategic Advisors 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Schonfeld Strategic Advisors 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8356741",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/schonfeld/jobs/8356741"
+      ]
+    },
+    {
+      "id": "schonfeld-strategic__2027-equity-middle-office-intern__item__intern_daily",
+      "company": "Schonfeld Strategic Advisors",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Equity Middle Office Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "SQL",
+        "Accounting",
+        "AI Workflow",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Schonfeld Strategic Advisors（香港）担任 2027 Equity Middle Office Intern，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：The Role We are seeking a detail-oriented and analytical intern to join our Operations division under the Middle Office team at Schonfeld in our Hong Kong office. You’ll spend ten weeks within our team where you will work directly with Operations senior management and across peer groups in all areas, while being...",
+      "company_overview": "Schonfeld Strategic Advisors 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Schonfeld Strategic Advisors 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Schonfeld Strategic Advisors 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346895",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/schonfeld/jobs/8346895"
+      ]
+    },
+    {
+      "id": "qube-research-techno__2027-internship-or-graduate-quanti__item__intern_daily",
+      "company": "Qube Research & Technologies (QRT)",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 – Internship or Graduate, Quantitative Research and Trading",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 上海",
+      "locations": [
+        "香港",
+        "上海",
+        "北京",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "AI Workflow"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 上海）担任 2027 – Internship or Graduate, Quantitative Research and Trading ，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Penultimate or final-year students completing a bachelor’s, master’s or PhD degree Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset classes and markets worldwide. Our approach to...",
+      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 上海 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002"
+      ]
+    },
+    {
+      "id": "qube-research-techno__2027-internship-data-engineering__item__intern_daily",
+      "company": "Qube Research & Technologies (QRT)",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 – Internship, Data Engineering",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "SQL"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Engineering，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：Location: Hong Kong, Singapore Programme duration: from 3 to 6 months, starting in 2027. Who qualifies: Penultimate or final-year students completing a bachelor’s or master’s degree Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset classes and...",
+      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8749947002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8749947002"
+      ]
+    },
+    {
+      "id": "qube-research-techno__2027-internship-data-scientist__item__intern_daily",
+      "company": "Qube Research & Technologies (QRT)",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 – Internship, Data Scientist",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "Accounting",
+        "Strategy",
+        "Data Analysis",
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Scientist，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Final-year students working towards a Bachelor's, Master's or PhD Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset classes and markets worldwide. Our approach to investing is...",
+      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002"
+      ]
+    },
+    {
+      "id": "point72__2027-asia-summer-internship-invest__item__intern_summer",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Asia Summer Internship - Investment Services",
+      "track": "买方投研与一级市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Strategy",
+        "Data Analysis",
+        "Equity Research",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Point72（香港 / 新加坡/APAC）担任 2027 Asia Summer Internship - Investment Services，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：A Career with Point72’s Investment Services Team Our Investment Services colleagues are subject-matter experts who excel in their fields, comprise more than half our firm, and are critical to our success. As strategic partners, they support our investment professionals across areas including strategy, operations,...",
+      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 / 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002"
+      ]
+    },
+    {
+      "id": "point72__2027-economist-intern__apac__intern_daily",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Economist Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Excel",
+        "Strategy",
+        "Data Analysis",
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Point72（新加坡/APAC）担任 2027 Economist Intern，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：A Career with Point72's Economic and Strategy Research Team The Economic and Strategy Research team at Point72 conducts proprietary research on all major economies to support the long/short equity and macro businesses. Its analyses and forecasts inform our portfolio managers’ investment strategies. ABOUT THE ECONOMIC...",
+      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8932491002?gh_jid=8932491002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8932491002?gh_jid=8932491002"
+      ]
+    },
+    {
+      "id": "point72__2027-mi-data-research-ai-intern-ap__item__intern_daily",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 MI Data Research & AI Intern - APAC",
+      "track": "科技/AI战略与商分",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "AI Workflow",
+        "Data Analysis"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Point72（香港 / 新加坡/APAC）担任 2027 MI Data Research & AI Intern - APAC，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：A Career with Point72’s proprietary research team On our proprietary research team—Market Intelligence—you’ll partner with our investment professionals and Compliance team to work with alternative data to uncover insights about companies, industries, and the broader economy through deep fundamental research and...",
+      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 / 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002"
+      ]
+    },
+    {
+      "id": "point72__2027-trader-intern-12-week-program__item__intern_daily",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Trader Intern (12-week program)",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": 3.2,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Point72（香港）担任 2027 Trader Intern (12-week program)，围绕「买方投研与一级市场」方向开展核心分析与项目支持。 官方 JD 摘要：A Career with Point72’s Trading Team Point72’s Asia Trading Desk is comprised of long/short equity and derivatives execution traders who support the firm’s multi-manager platform of investment professionals. Trading is important to a wide variety of the firm’s stakeholders including but not limited to investment...",
+      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属赛道：买方投研与一级市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002"
+      ]
+    },
+    {
+      "id": "mizuho-securities-as__2027-summer-internship-program-deb__item__intern_summer",
+      "company": "Mizuho Securities Asia",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "2027 Summer Internship Program, Debt Capital Markets - Hong Kong",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_workday",
+      "base_quality_score": 82,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Mizuho Securities Asia（香港）担任 2027 Summer Internship Program, Debt Capital Markets - Hong Kong，围绕「投行与资本市场」方向开展核心分析与项目支持。 官方 JD 摘要：2027 Summer Internship Program, Debt Capital Markets - Hong Kong Hong Kong",
+      "company_overview": "Mizuho Securities Asia 官方招聘系统（ATS）直连在招岗位，所属赛道：投行与资本市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Mizuho Securities Asia 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Mizuho Securities Asia 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513",
+      "source_urls": [
+        "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513"
+      ]
+    },
+    {
+      "id": "mizuho-securities-as__2027-summer-internship-program-equ__item__intern_summer",
+      "company": "Mizuho Securities Asia",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "2027 Summer Internship Program, Equities - Hong Kong",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_workday",
+      "base_quality_score": 82,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Mizuho Securities Asia（香港）担任 2027 Summer Internship Program, Equities - Hong Kong，围绕「投行与资本市场」方向开展核心分析与项目支持。 官方 JD 摘要：2027 Summer Internship Program, Equities - Hong Kong Hong Kong",
+      "company_overview": "Mizuho Securities Asia 官方招聘系统（ATS）直连在招岗位，所属赛道：投行与资本市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Mizuho Securities Asia 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Mizuho Securities Asia 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508",
+      "source_urls": [
+        "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508"
+      ]
+    },
+    {
+      "id": "mizuho-securities-as__2027-summer-internship-program-equ__item__intern_summer",
+      "company": "Mizuho Securities Asia",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_workday",
+      "base_quality_score": 82,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Mizuho Securities Asia（香港）担任 2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong，围绕「投行与资本市场」方向开展核心分析与项目支持。 官方 JD 摘要：2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong Hong Kong",
+      "company_overview": "Mizuho Securities Asia 官方招聘系统（ATS）直连在招岗位，所属赛道：投行与资本市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Mizuho Securities Asia 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Mizuho Securities Asia 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510",
+      "source_urls": [
+        "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510"
+      ]
+    },
+    {
+      "id": "mizuho-securities-as__2027-summer-internship-program-ris__item__intern_summer",
+      "company": "Mizuho Securities Asia",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_workday",
+      "base_quality_score": 82,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Mizuho Securities Asia（香港）担任 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong，围绕「投行与资本市场」方向开展核心分析与项目支持。 官方 JD 摘要：2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong Hong Kong",
+      "company_overview": "Mizuho Securities Asia 官方招聘系统（ATS）直连在招岗位，所属赛道：投行与资本市场。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Mizuho Securities Asia 在 香港 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Mizuho Securities Asia 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507",
+      "source_urls": [
+        "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507"
+      ]
+    },
+    {
+      "id": "stripe__financial-data-analyst-intern-tech__apac__intern_daily",
+      "company": "Stripe",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Financial Data Analyst Intern, Technical Operations",
+      "track": "科技/AI战略与商分",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028,
+        2029
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "SQL",
+        "Data Analysis"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 官方 ATS 滚动审核，建议尽早投递"
+      ],
+      "summary_what_you_do": "在 Stripe（新加坡/APAC）担任 Financial Data Analyst Intern, Technical Operations，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：Who we are About Stripe Stripe is a technology company focused on improving the conditions for economic growth and prosperity. We build programmable financial infrastructure, rethinking from first principles how financial services should work, to make it easier and cheaper for any business to start and scale. More...",
+      "company_overview": "Stripe 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Stripe 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Stripe 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://stripe.com/jobs/search?gh_jid=8186442",
+      "source_urls": [
+        "https://stripe.com/jobs/search?gh_jid=8186442"
+      ]
+    },
+    {
+      "id": "stripe__sales-strategy-operations-business__apac__junior",
+      "company": "Stripe",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Sales Strategy & Operations Business Partner (APAC)",
+      "track": "管理与战略咨询",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "SQL",
+        "Excel",
+        "Strategy",
+        "Consulting",
+        "Go-To-Market"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Stripe（新加坡/APAC）担任 Sales Strategy & Operations Business Partner (APAC)，围绕「管理与战略咨询」方向开展核心分析与项目支持。 官方 JD 摘要：Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the...",
+      "company_overview": "Stripe 官方招聘系统（ATS）直连在招岗位，所属赛道：管理与战略咨询。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Stripe 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Stripe 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://stripe.com/jobs/search?gh_jid=8462863",
+      "source_urls": [
+        "https://stripe.com/jobs/search?gh_jid=8462863"
+      ]
+    },
+    {
+      "id": "databricks__strategy-operations-manager-demand__apac__junior",
+      "company": "Databricks",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Strategy & Operations Manager - Demand Gen Programs (APJ)",
+      "track": "管理与战略咨询",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "SQL",
+        "Excel",
+        "Strategy",
+        "Consulting",
+        "Go-To-Market",
+        "AI Workflow"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Databricks（新加坡/APAC）担任 Strategy & Operations Manager - Demand Gen Programs (APJ)，围绕「管理与战略咨询」方向开展核心分析与项目支持。 官方 JD 摘要：SLSQ327R270 The Demand Gen Programs team works directly with Databricks' Sales Development and Sales leaders to build a world-class top-of-funnel engine. We give every xDR and AE the programs, plays and insights they need to turn market potential into predictable pipeline and revenue. We work where strategy, AI and...",
+      "company_overview": "Databricks 官方招聘系统（ATS）直连在招岗位，所属赛道：管理与战略咨询。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Databricks 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Databricks 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8582993002",
+      "source_urls": [
+        "https://databricks.com/company/careers/open-positions/job?gh_jid=8582993002"
+      ]
+    },
+    {
+      "id": "anthropic__finance-strategy-deal-strategy-apa__apac__junior",
+      "company": "Anthropic",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Finance & Strategy, Deal Strategy - APAC",
+      "track": "科技/AI战略与商分",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "混合",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "open_or_nol_ok",
+      "skills_required": [
+        "Financial Modeling",
+        "Strategy",
+        "Consulting",
+        "AI Workflow"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Anthropic（新加坡/APAC）担任 Finance & Strategy, Deal Strategy - APAC，围绕「科技/AI战略与商分」方向开展核心分析与项目支持。 官方 JD 摘要：About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build...",
+      "company_overview": "Anthropic 官方招聘系统（ATS）直连在招岗位，所属赛道：科技/AI战略与商分。",
+      "requirements_detail": "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。",
+      "referral_process": "建议在 LinkedIn 检索 Anthropic 在 新加坡/APAC 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Anthropic 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。",
+      "apply_url": "https://job-boards.greenhouse.io/anthropic/jobs/5448886008",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/anthropic/jobs/5448886008"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+【JobRadar 开源公益周报｜2026-12-26】香港 & 内地一线商科/金融/咨询/AI商业岗
+本期共收录 47 个已核验在招岗位（全部官网直链，已剔除过期岗）：
+
+🔥 紧急截止（14天内）：
+- McKinsey & Company（麦肯锡） | 2027 Summer Business Analyst Intern（暑期商业分析师实习生） (香港/内地, 截止 2026-12-27)
+- Google（谷歌中国） | Business Intern (May 2027, 10–12 Weeks) (上海/北京/深圳, 截止 2026-12-31)
+- Google（谷歌） | MBA Intern, 2027 (Shanghai) (上海, 截止 2026-12-31)
+- Shell（壳牌中国） | Shell Graduate Programme 2027 - China (北京/上海, 截止 2026-12-31)
+- Bank of America（美国银行） | Global Investment Banking Summer Analyst - 2027 - Singapore (新加坡/APAC, 截止 2027-01-03)
+
+📌 精选在招（节选）：
+- McKinsey & Company（麦肯锡） | 2027 Summer Business Analyst Intern（暑期商业分析师实习生） (香港/内地 / 2027暑期)
+- Google（谷歌中国） | Business Intern (May 2027, 10–12 Weeks) (上海/北京/深圳 / 2027暑期)
+- Google（谷歌） | MBA Intern, 2027 (Shanghai) (上海 / 2027暑期)
+- Shell（壳牌中国） | Shell Graduate Programme 2027 - China (北京/上海 / 应届全职)
+- Bank of America（美国银行） | Global Investment Banking Summer Analyst - 2027 - Singapore (新加坡/APAC / 2027暑期)
+- Swire（太古集团） | Swire Summer Internship Programme 2027（通往太古 MT 核心通道） (香港/内地 / 2027暑期)
+- Standard Chartered（渣打银行） | Syndicate & Portfolio Management Intern - Hong Kong 2027 (香港 / 2027暑期)
+- Standard Chartered（渣打银行） | Markets Intern (Global Markets Internship Programme 2027) - Hong Kong (香港 / 2027暑期)
+
+🔗 免费开源网页看板（免注册、支持勾选毕业年份/GPA/粤语/NOL 签证与本地简历匹配）：<部署后填入你的 Cloudflare Pages 链接>
+💡 纯公益开源项目，零收费零广告，欢迎在网页内提 Issue 补充新岗位或报错已截止！

@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+"""Zero-dependency public ATS crawler for JobRadar HK/GC.
+
+Fetches public job postings from Greenhouse, Lever, Ashby, SmartRecruiters,
+and Workday CXS JSON endpoints registered in data/companies_registry.json,
+filters for Hong Kong + Greater China (SZ/SH/BJ) / APAC business, finance,
+consulting, tech/AI strategy, and MNC MT roles, and outputs standardized
+job records into data/ats_crawled_jobs.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+try:
+    from zoneinfo import ZoneInfo
+
+    HKT = ZoneInfo("Asia/Hong_Kong")
+except Exception:
+    HKT = timezone(timedelta(hours=8))
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY_PATH = ROOT / "data" / "companies_registry.json"
+OUT_PATH = ROOT / "data" / "ats_crawled_jobs.json"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+TARGET_LOCATION_PATTERNS = [
+    ("香港", re.compile(r"\b(hong\s*kong|hksar|central,\s*hk)\b|香港", re.I)),
+    ("深圳", re.compile(r"\b(shenzhen)\b|深圳", re.I)),
+    ("上海", re.compile(r"\b(shanghai)\b|上海", re.I)),
+    ("北京", re.compile(r"\b(beijing)\b|北京", re.I)),
+    ("新加坡/APAC", re.compile(r"\b(singapore|apac|asia\s*pacific|greater\s*china)\b|新加坡|亚太|大中华", re.I)),
+]
+
+EXCLUDE_LOCATION_RE = re.compile(
+    r"\b(dach|emea|europe|uk|london|germany|france|spain|italy|brazil|latam|canada|mexico|japan|tokyo|kansai|osaka|korea|seoul|india|bengaluru|australia|sydney|melbourne|new\s*york|san\s*francisco|seattle|austin|chicago|boston)\b",
+    re.I,
+)
+
+INCLUDE_ROLE_RE = re.compile(
+    r"\b("
+    r"intern|internship|summer\s+analyst|summer\s+associate|graduate|campus|"
+    r"management\s+trainee|strategy|strategic|consulting|consultant|"
+    r"investment|banking|capital\s+markets|ecm|dcm|m&a|private\s+equity|venture|"
+    r"equity\s+research|asset\s+management|global\s+markets|sales\s+and\s+trading|"
+    r"business\s+analyst|bizops|corporate\s+finance|fp&a|deal\s+strategy|"
+    r"product\s+strategy|gtm|go-to-market|market\s+intelligence|data\s+research|middle\s+office|core\s+operations"
+    r")\b|实习|管培|战略|咨询|投行|投研|商业分析|商分|战投|资本市场|研究",
+    re.I,
+)
+
+EXCLUDE_ROLE_RE = re.compile(
+    r"\b("
+    r"software\s+engineer|security\s+engineer|developer|frontend|backend|full[\s-]?stack|c\+\+|devops|sre|"
+    r"site\s+reliability|ios|android|firmware|hardware\s+engineer|mechanical|electrical|"
+    r"solutions?\s+architect|forward\s+deployed\s+engineer|it\s+operations|facilities|"
+    r"lawyer|counsel|attorney|paralegal|receptionist|janitor|driver|chef|barista|"
+    r"warehouse|retail\s+store|clinical|nurse|physician|dentist|security\s+guard|recruiter|talent\s+acquisition"
+    r")\b",
+    re.I,
+)
+
+SKILL_KEYWORDS = [
+    ("Python", re.compile(r"\bpython\b", re.I)),
+    ("SQL", re.compile(r"\bsql\b", re.I)),
+    ("Excel", re.compile(r"\bexcel\b", re.I)),
+    ("VBA", re.compile(r"\bvba\b", re.I)),
+    ("Bloomberg", re.compile(r"\bbloomberg\b", re.I)),
+    ("Financial Modeling", re.compile(r"financial\s+model|three[- ]statement|财务建模", re.I)),
+    ("DCF", re.compile(r"\bdcf\b|discounted\s+cash\s+flow", re.I)),
+    ("Valuation", re.compile(r"\bvaluation\b|估值", re.I)),
+    ("Accounting", re.compile(r"\baccounting\b|会计", re.I)),
+    ("Strategy", re.compile(r"\bstrateg(y|ic)\b|战略", re.I)),
+    ("Consulting", re.compile(r"\bconsult(ing|ant)\b|咨询", re.I)),
+    ("Market Research", re.compile(r"market\s+research|industry\s+research|行研|行业研究", re.I)),
+    ("Go-To-Market", re.compile(r"\bgtm\b|go[\s-]to[\s-]market", re.I)),
+    ("AI Workflow", re.compile(r"\b(ai|llm|genai|agent|mcp|rag|chatgpt|claude)\b", re.I)),
+    ("Data Analysis", re.compile(r"data\s+analy|pandas|tableau|power\s*bi|数据分析", re.I)),
+    ("Equity Research", re.compile(r"equity\s+research|stocks?|equities|股票研究", re.I)),
+    ("Fixed Income", re.compile(r"fixed\s+income|bond|credit|dcm|固定收益|债券", re.I)),
+    ("M&A", re.compile(r"\bm&a\b|mergers?\s+and\s+acquisitions?|并购", re.I)),
+]
+
+
+def today_hkt() -> str:
+    return datetime.now(HKT).strftime("%Y-%m-%d")
+
+
+def strip_html(raw: str) -> str:
+    if not raw:
+        return ""
+    text = html.unescape(raw)
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def slugify(value: str, max_len: int = 36) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    return (s[:max_len].strip("-")) or "item"
+
+
+def http_get_json(url: str, timeout: int = 15) -> Any:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json, text/plain, */*",
+        },
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def http_post_json(url: str, payload: dict[str, Any], timeout: int = 15) -> Any:
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def extract_locations(loc_text: str) -> list[str]:
+    found: list[str] = []
+    for label, pat in TARGET_LOCATION_PATTERNS:
+        if pat.search(loc_text):
+            found.append(label)
+    return found
+
+
+def classify_level(title: str, content: str) -> tuple[str, str]:
+    t = f"{title} {content[:500]}".lower()
+    if re.search(r"summer\s+202[678]|202[678]\s+summer|暑期实习|summer\s+intern|summer\s+analyst|summer\s+associate", t):
+        return "intern_summer", "2027暑期"
+    if re.search(r"\bintern(ship)?\b|off[- ]cycle|日常实习|实习生", title.lower()):
+        return "intern_daily", "日常实习"
+    if re.search(r"graduate|campus|management\s+trainee|\bmt\b|new\s+grad|entry[- ]level|应届|校招", title.lower()):
+        return "grad", "应届全职"
+    if re.search(r"\bsenior\b|\bvp\b|vice\s+president|director|principal|head\s+of|lead\b", title.lower()):
+        return "senior", "社招Senior"
+    return "junior", "社招Junior"
+
+
+def classify_track(title: str, content: str, default_track: str) -> str:
+    text = f"{title} {content[:600]}".lower()
+    if re.search(r"consult|advisory|strategy\s+&\s+operations|management\s+consulting|咨询", text):
+        return "管理与战略咨询"
+    if re.search(r"investment\s+bank|ecm|dcm|capital\s+markets|m&a|corporate\s+finance|global\s+markets|syndicate|投行|券商", text):
+        return "投行与资本市场"
+    if re.search(r"hedge\s+fund|private\s+equity|venture\s+capital|equity\s+research|asset\s+management|portfolio|buy[- ]side|investment\s+services|investment\s+and\s+trading|systematic\s+coo|买方|投研", text):
+        return "买方投研与一级市场"
+    if re.search(r"management\s+trainee|\bmt\b|fmcg|retail|aviation|hospitality|fp&a|管培", text):
+        return "跨国企业管培/商分/财务"
+    if re.search(r"\bai\b|llm|tech|cloud|byteplus|gtm|bizops|business\s+analyst|commercial\s+strategy|product\s+strategy|战略|商分", text):
+        return "科技/AI战略与商分"
+    return default_track
+
+
+def detect_grad_years(title: str, content: str, level: str) -> list[int]:
+    years = sorted({int(y) for y in re.findall(r"\b(202[6-9]|2030)\b", f"{title} {content}")})
+    valid = [y for y in years if 2026 <= y <= 2030]
+    if valid:
+        return valid[:3]
+    if level == "intern_summer":
+        return [2027, 2028]
+    if level == "intern_daily":
+        return [2027, 2028, 2029]
+    if level == "grad":
+        return [2026, 2027]
+    return []
+
+
+def detect_risk_and_meta(title: str, content: str, locations: list[str], level: str) -> dict[str, Any]:
+    text = f"{title} {content}"
+    low = text.lower()
+    risks: list[str] = []
+
+    gpa_threshold = None
+    gpa_m = re.search(r"gpa\s*(?:of\s*)?(?:>=|≥|at\s+least|minimum|above)?\s*([34]\.\d{1,2})", low)
+    if gpa_m:
+        try:
+            gpa_threshold = float(gpa_m.group(1))
+            if gpa_threshold >= 3.5:
+                risks.append(f"⚠️ JD 标明 GPA ≥ {gpa_threshold:.1f}")
+        except ValueError:
+            pass
+
+    cantonese = "none"
+    if re.search(r"(fluent|native|proficient|required|must)[^.\n]{0,40}cantonese|cantonese[^.\n]{0,30}(required|essential|must|fluent)|粤语流利|母语粤语", low):
+        cantonese = "required"
+        risks.append("⚠️ JD 标明要求粤语流利")
+    elif re.search(r"cantonese|粤语|廣東話", low):
+        cantonese = "preferred"
+
+    visa_policy = "unknown"
+    if re.search(r"permanent\s+resident|right\s+of\s+abode|hong\s+kong\s+permanent|hkid\s+without\s+visa", low):
+        visa_policy = "local_pr_required"
+        risks.append("⚠️ 标明需香港永久工作权，非本地生请核实是否接受 NOL")
+    elif re.search(r"\bnol\b|visa\s+sponsorship|work\s+permit\s+provided", low):
+        visa_policy = "open_or_nol_ok"
+    elif locations and all(loc in {"上海", "北京", "深圳"} for loc in locations):
+        visa_policy = "cn_citizen_or_permit"
+    elif "香港" in locations:
+        visa_policy = "verify_nol"
+
+    work_mode = "线下"
+    if re.search(r"\bhybrid\b|混合办公", low):
+        work_mode = "混合"
+    elif re.search(r"\bremote\b|远程办公", low):
+        work_mode = "远程"
+
+    skills = [name for name, pat in SKILL_KEYWORDS if pat.search(text)][:8]
+    if not skills:
+        skills = ["Excel", "Business Analysis", "English"]
+
+    degree_levels = ["undergrad", "master"]
+    if re.search(r"mba\s+only|master'?s\s+required|phd\s+required", low):
+        degree_levels = ["master"]
+        risks.append("⚠️ 偏好或要求硕士/高年级学历")
+
+    if level in ("intern_summer", "intern_daily"):
+        risks.append("⚠️ 官方 ATS 滚动审核，建议尽早投递")
+
+    return {
+        "gpa_threshold": gpa_threshold,
+        "cantonese_requirement": cantonese,
+        "visa_policy": visa_policy,
+        "work_mode": work_mode,
+        "skills_required": skills,
+        "degree_levels": degree_levels,
+        "risk_flags": risks[:4],
+    }
+
+
+def make_neutral_summary(company: str, title: str, content: str, track: str, location_str: str) -> dict[str, str]:
+    clean = strip_html(content)
+    snippet = clean[:320].strip()
+    if len(clean) > 320:
+        snippet = snippet.rsplit(" ", 1)[0] + "..."
+    return {
+        "summary_what_you_do": (
+            f"在 {company}（{location_str}）担任 {title}，围绕「{track}」方向开展核心分析与项目支持。"
+            + (f" 官方 JD 摘要：{snippet}" if snippet else "")
+        ),
+        "company_overview": f"{company} 官方招聘系统（ATS）直连在招岗位，所属赛道：{track}。",
+        "requirements_detail": (
+            "核心要求以官网 JD 为准（已自动提取学历/语言/技能标签并参与上方匹配打分）；建议点击直达官网核对完整任职资格与截止时间。"
+        ),
+        "referral_process": (
+            f"建议在 LinkedIn 检索 {company} 在 {location_str} 对应团队的本校校友或行业前辈礼貌约 Coffee Chat 了解团队风格与内推机会；滚动审核岗位切勿因等待内推错过黄金窗口。"
+        ),
+        "how_to_apply": (
+            f"1) 点击「直达官网申请」进入 {company} 官方 ATS 页面；2) 提交对应方向的中/英文 PDF 简历；3) 完成后在上方看板勾选「✅ 已申请」持续跟踪状态。"
+        ),
+    }
+
+
+def build_job_record(
+    company_cfg: dict[str, Any],
+    title: str,
+    loc_text: str,
+    apply_url: str,
+    content_html: str,
+    source_type: str,
+) -> dict[str, Any] | None:
+    if not title or not apply_url or not apply_url.startswith("http"):
+        return None
+    if EXCLUDE_ROLE_RE.search(title):
+        return None
+    if not INCLUDE_ROLE_RE.search(title):
+        return None
+
+    if EXCLUDE_LOCATION_RE.search(f"{loc_text} {title}") and not re.search(r"hong\s*kong|shenzhen|shanghai|beijing|singapore|香港|深圳|上海|北京|新加坡", f"{loc_text} {title}", re.I):
+        return None
+    locations = extract_locations(f"{loc_text} {title}")
+    if not locations:
+        return None
+
+    level, internship_type = classify_level(title, content_html)
+    # MVP focuses on Intern & Grad, plus keeps junior only for explicit HK/CN/SG strategy/finance
+    if level == "senior":
+        return None
+    if level == "junior" and not re.search(r"strategy|finance|investment|research|analyst|consulting", title, re.I):
+        return None
+
+    company = company_cfg["company"]
+    track = classify_track(title, content_html, company_cfg.get("default_track", "科技/AI战略与商分"))
+    clean_text = strip_html(content_html)
+    meta = detect_risk_and_meta(title, clean_text, locations, level)
+    grad_years = detect_grad_years(title, clean_text, level)
+    loc_display = " / ".join(locations[:2])
+    summaries = make_neutral_summary(company, title, clean_text, track, loc_display)
+
+    resume_dir_map = {
+        "管理与战略咨询": "咨询/商业策略",
+        "投行与资本市场": "金融/投行/投研",
+        "买方投研与一级市场": "金融/投行/投研",
+        "科技/AI战略与商分": "数据/AI商业",
+        "跨国企业管培/商分/财务": "综合管培",
+    }
+
+    today = today_hkt()
+    job_id = f"{slugify(company, 20)}__{slugify(title, 34)}__{slugify(locations[0], 10)}__{level}"
+
+    return {
+        "id": job_id,
+        "company": company,
+        "company_tier": company_cfg.get("company_tier", "Tier 2 优质精品"),
+        "role_title": title.strip(),
+        "track": track,
+        "level": level,
+        "internship_type": internship_type,
+        "location": loc_display,
+        "locations": locations,
+        "work_mode": meta["work_mode"],
+        "eligible_grad_years": grad_years,
+        "degree_levels": meta["degree_levels"],
+        "school_tier_preference": "target_preferred" if "Tier 1" in company_cfg.get("company_tier", "") else "all",
+        "gpa_threshold": meta["gpa_threshold"],
+        "cantonese_requirement": meta["cantonese_requirement"],
+        "english_requirement": "fluent",
+        "visa_policy": meta["visa_policy"],
+        "skills_required": meta["skills_required"],
+        "resume_direction": resume_dir_map.get(track, "综合管培"),
+        "deadline": "滚动招满即止 (Rolling)",
+        "deadline_date": None,
+        "first_seen": today,
+        "last_verified": today,
+        "is_active": True,
+        "source_type": source_type,
+        "base_quality_score": 88 if "Tier 1" in company_cfg.get("company_tier", "") else 82,
+        "risk_flags": meta["risk_flags"],
+        **summaries,
+        "apply_url": apply_url.strip(),
+        "source_urls": [apply_url.strip()],
+    }
+
+
+def fetch_greenhouse(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    token = cfg["board_token"]
+    url = f"https://boards-api.greenhouse.io/v1/boards/{urllib.parse.quote(token)}/jobs?content=true"
+    data = http_get_json(url)
+    results: list[dict[str, Any]] = []
+    for item in data.get("jobs", []):
+        title = item.get("title", "")
+        loc = (item.get("location") or {}).get("name", "")
+        apply_url = item.get("absolute_url", "")
+        content = item.get("content", "")
+        rec = build_job_record(cfg, title, loc, apply_url, content, "ats_greenhouse")
+        if rec:
+            results.append(rec)
+    return results
+
+
+def fetch_lever(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    slug = cfg["board_token"]
+    url = f"https://api.lever.co/v0/postings/{urllib.parse.quote(slug)}?mode=json"
+    data = http_get_json(url)
+    results: list[dict[str, Any]] = []
+    if not isinstance(data, list):
+        return results
+    for item in data:
+        title = item.get("text", "")
+        loc = (item.get("categories") or {}).get("location", "")
+        apply_url = item.get("hostedUrl", "")
+        content = item.get("descriptionPlain") or item.get("description") or ""
+        rec = build_job_record(cfg, title, loc, apply_url, content, "ats_lever")
+        if rec:
+            results.append(rec)
+    return results
+
+
+def fetch_ashby(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    slug = cfg["board_token"]
+    url = f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(slug)}"
+    data = http_get_json(url)
+    results: list[dict[str, Any]] = []
+    for item in data.get("jobs", []):
+        title = item.get("title", "")
+        loc = item.get("location", "")
+        apply_url = item.get("jobUrl") or item.get("applyUrl") or ""
+        content = item.get("descriptionPlain") or item.get("descriptionHtml") or ""
+        rec = build_job_record(cfg, title, loc, apply_url, content, "ats_ashby")
+        if rec:
+            results.append(rec)
+    return results
+
+
+def fetch_smartrecruiters(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    slug = cfg["board_token"]
+    url = f"https://api.smartrecruiters.com/v1/companies/{urllib.parse.quote(slug)}/postings?limit=50"
+    data = http_get_json(url)
+    results: list[dict[str, Any]] = []
+    for item in data.get("content", []):
+        title = item.get("name", "")
+        loc_obj = item.get("location") or {}
+        loc = f"{loc_obj.get('city', '')} {loc_obj.get('country', '')}".strip()
+        job_id = item.get("id", "")
+        apply_url = f"https://jobs.smartrecruiters.com/{slug}/{job_id}" if job_id else ""
+        rec = build_job_record(cfg, title, loc, apply_url, title, "ats_smartrecruiters")
+        if rec:
+            results.append(rec)
+    return results
+
+
+def fetch_workday(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    host = cfg["workday_host"]
+    tenant = cfg["workday_tenant"]
+    site = cfg["workday_site"]
+    search_text = cfg.get("search_text", "Hong Kong")
+    endpoint = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+    payload = {
+        "appliedFacets": {},
+        "limit": 20,
+        "offset": 0,
+        "searchText": search_text,
+    }
+    data = http_post_json(endpoint, payload)
+    results: list[dict[str, Any]] = []
+    for item in data.get("jobPostings", []):
+        title = item.get("title", "")
+        loc = item.get("locationsText", "")
+        ext_path = item.get("externalPath", "")
+        apply_url = f"https://{host}/en-US/{site}{ext_path}" if ext_path else ""
+        rec = build_job_record(cfg, title, loc, apply_url, f"{title} {loc}", "ats_workday")
+        if rec:
+            results.append(rec)
+    return results
+
+
+FETCHERS = {
+    "greenhouse": fetch_greenhouse,
+    "lever": fetch_lever,
+    "ashby": fetch_ashby,
+    "smartrecruiters": fetch_smartrecruiters,
+    "workday": fetch_workday,
+}
+
+
+def crawl_company(cfg: dict[str, Any]) -> tuple[str, list[dict[str, Any]], str | None]:
+    ats = cfg.get("ats", "curated")
+    fn = FETCHERS.get(ats)
+    if not fn:
+        return cfg["company"], [], None
+    try:
+        jobs = fn(cfg)
+        return cfg["company"], jobs, None
+    except Exception as exc:
+        return cfg["company"], [], f"{type(exc).__name__}: {exc}"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Crawl public ATS boards for JobRadar HK/GC")
+    parser.add_argument("--registry", default=str(REGISTRY_PATH))
+    parser.add_argument("--out", default=str(OUT_PATH))
+    parser.add_argument("--dry-run", action="store_true", help="Do not write output file")
+    parser.add_argument("--limit", type=int, default=0, help="Limit number of ATS companies to crawl")
+    parser.add_argument("--max-per-company", type=int, default=4, help="Cap jobs per company to keep feed balanced")
+    args = parser.parse_args()
+
+    registry = json.loads(Path(args.registry).read_text(encoding="utf-8"))
+    ats_companies = [c for c in registry.get("companies", []) if c.get("ats") in FETCHERS]
+    if args.limit > 0:
+        ats_companies = ats_companies[: args.limit]
+
+    all_jobs: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [pool.submit(crawl_company, cfg) for cfg in ats_companies]
+        for fut in as_completed(futures):
+            company, jobs, err = fut.result()
+            if err:
+                errors.append({"company": company, "error": err})
+                print(f"[WARN] {company}: {err}", file=sys.stderr)
+            else:
+                # Prioritize intern_summer > intern_daily > grad > junior
+                prio = {"intern_summer": 0, "intern_daily": 1, "grad": 2, "junior": 3}
+                jobs.sort(key=lambda j: (prio.get(j["level"], 9), j["role_title"]))
+                kept = jobs[: args.max_per_company]
+                all_jobs.extend(kept)
+                print(f"[OK] {company}: {len(kept)} matched (of {len(jobs)} filtered)")
+
+    output = {
+        "schema_version": 2,
+        "crawled_at": datetime.now(HKT).isoformat(timespec="seconds"),
+        "companies_attempted": len(ats_companies),
+        "companies_failed": len(errors),
+        "errors": errors,
+        "jobs": all_jobs,
+    }
+
+    if not args.dry_run:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {len(all_jobs)} ATS jobs to {out_path}")
+    else:
+        print(f"Dry-run complete: {len(all_jobs)} ATS jobs matched.")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

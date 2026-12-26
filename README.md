@@ -1,0 +1,105 @@
+# JobRadar HK/GC · 香港与大中华区开源公益求职雷达
+
+> **100% 免费 · MIT 开源 · 零服务器成本 · 零隐私上传 · 每日死链核验**  
+> Open-source, zero-server, non-commercial job radar for **Hong Kong + Mainland Tier-1 (Shenzhen / Shanghai / Beijing)** Business, Finance, Consulting, Tech/AI Strategy & MNC Management Trainee roles.
+
+## 为什么做这个项目？
+
+很多香港和内地商科、金融、咨询及泛商业方向同学在找实习和校招时，长期被三个痛点困扰：
+1. **招聘网站充斥过期岗与中介贴**：点进去才发现早在上个月关闭。
+2. **信息分散且存在付费信息差**：大量免费公开的企业官网招聘被打包成付费社群表格售卖。
+3. **缺少香港/大中华区专属风险提示**：毕业年份、GPA 门槛、粤语要求、以及香港非本地生学生签（NOL）与永居口径常常藏在 JD 角落。
+
+**JobRadar HK/GC** 采用**「共享静态岗位池 + 浏览器纯本地匹配」**架构，把全网抓取和死链核验留在开源仓库的每日 GitHub Actions 中统一完成，把匹配与进度跟踪完全交给用户本地浏览器：
+- **免注册 6 维极速匹配**：勾选院校档次、学历、毕业年份、目标职级（Intern/Grad/Junior/Senior）、赛道和地点/语言/签证条件，毫秒级动态打分与风险标红。
+- **简历纯本地解析（零上传）**：拖入 `.pdf` / `.docx` / `.txt` 简历，完全在浏览器内存中提取技能关键词与匹配度，**简历绝不离开你的设备**。
+- **一键勾选看板**：支持 `✅ 已申请 / ❌ 放弃 / ⭐ 重点 / 🎯 笔面试中` 与备注（保存在本机 `localStorage`，支持 JSON 备份与 Excel CSV 导出）。
+- **可选 BYOK 深度诊断**：进阶用户可填入自己的 DeepSeek / Gemini / OpenAI Key，由浏览器直连模型生成 1v1 简历建议与英文校友 Coffee Chat 私信草稿。
+- **配套 AI Agent Skill**：支持一键安装到 Antigravity / Claude Code / Cursor / OpenClaw（见 `skill/job-radar-hk-gc/`）。
+
+---
+
+## 📋 当前已核验在招岗位清单（每日自动更新）
+
+> 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
+
+<!-- JOBS_TABLE_START -->
+> 最后自动更新（HKT）：`2026-12-26T13:51:35+08:00` ｜ 当前已核验在招岗位：**47** 个
+
+| 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
+|---|---|---|---|---|---|---|
+| **McKinsey & Company（麦肯锡）** | 2027 Summer Business Analyst Intern（暑期商业分析师实习生） | 管理与战略咨询 | 2027暑期 | 香港/内地 | 2026-12-27 | [Apply](https://www.mckinsey.com/careers/students) |
+| **Google（谷歌中国）** | Business Intern (May 2027, 10–12 Weeks) | 科技/AI战略与商分 | 2027暑期 | 上海/北京/深圳 | 2026-12-31 | [Apply](https://hk.prosple.com/graduate-employers/google-china/jobs-internships/business-intern-1) |
+| **Google（谷歌）** | MBA Intern, 2027 (Shanghai) | 科技/AI战略与商分 | 2027暑期 | 上海 | 2026-12-31 | [Apply](https://www.google.com/about/careers/applications/jobs/results/122745878459884230-mba-intern-2027) |
+| **Shell（壳牌中国）** | Shell Graduate Programme 2027 - China | 跨国企业管培/商分/财务 | 应届全职 | 北京/上海 | 2026-12-31 | [Apply](https://shell.wd3.myworkdayjobs.com/en-US/ShellCareers/job/Shell-Graduate-Programme-2027---China_R205121) |
+| **Bank of America（美国银行）** | Global Investment Banking Summer Analyst - 2027 - Singapore | 投行与资本市场 | 2027暑期 | 新加坡/APAC | 2027-01-03 | [Apply](https://careers.bankofamerica.com/en-us/students/job-detail/14364/global-investment-banking-summer-analyst-2027-singapore-singapore-singapore) |
+| **Swire（太古集团）** | Swire Summer Internship Programme 2027（通往太古 MT 核心通道） | 跨国企业管培/商分/财务 | 2027暑期 | 香港/内地 | 2027-01-31 | [Apply](https://careers.swire.com/en/careers/swire-summer-internship-programme) |
+| **Standard Chartered（渣打银行）** | Syndicate & Portfolio Management Intern - Hong Kong 2027 | 投行与资本市场 | 2027暑期 | 香港 | 2027-01-31 | [Apply](https://jobs.standardchartered.com/job/Central-Syndicate-&-Portfolio-Management-Intern-Hong-Kong-2027/59124-en_GB) |
+| **Standard Chartered（渣打银行）** | Markets Intern (Global Markets Internship Programme 2027) - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 2027-01-31 | [Apply](https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB) |
+| **Louis Vuitton (LVMH)** | HORIZONS Program – Retail Management Trainee \| Hong Kong [2027 Intake] | 跨国企业管培/商分/财务 | 应届全职 | 香港 | 2027-03-31 | [Apply](https://www.lvmh.com/en/join-us/our-job-offers/LVM34779) |
+| **HSBC（汇丰银行）** | HSBC Student Work Placement 2027 (Hong Kong) | 跨国企业管培/商分/财务 | 日常实习 | 香港 | 2027-04-30 | [Apply](https://apply.careers.hsbc.com/emergingtalent/job/Central-HSBC-Student-Work-Placement-2027-Hong/1380281757/) |
+| **ByteDance / BytePlus（字节跳动海外云与 AI）** | Strategy Intern (BytePlus) - 2027 Start | 科技/AI战略与商分 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://joinbytedance.com/search/7665661991717800245) |
+| **Point72（顶级多策略对冲基金）** | 2027 MI Data Research & AI Intern - APAC | 买方投研与一级市场 | 2027暑期 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/point72/jobs/8899753002) |
+| **Accenture（埃森哲香港）** | 2027 Campus Recruitment & Consulting Internship Programs (IIP / Banking Management Consulting Placement) | 管理与战略咨询 | 日常实习 | 香港 | 滚动招满即止 | [Apply](https://www.accenture.com/hk-en/careers/life-at-accenture/internships-careers) |
+| **Anthropic** | Finance & Strategy, Deal Strategy - APAC | 科技/AI战略与商分 | 社招Junior | 新加坡/APAC | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5448886008) |
+| **BNP Paribas（法国巴黎银行）** | 2027 APAC Long Internship Programme – Global Markets, Hong Kong | 投行与资本市场 | 日常实习 | 香港 | 滚动招满即止 | [Apply](https://group.bnpparibas/en/careers/job-offer/2027-apac-long-internship-programme-global-markets-hong-kong) |
+| **ByteDance（字节跳动）** | 战略分析实习生 - Global Business Solutions (ByteIntern 2027届) | 科技/AI战略与商分 | 2027暑期 | 北京/上海 | 滚动招满即止 | [Apply](https://jobs.bytedance.com/campus/position/7680565406628710661/detail) |
+| **ByteDance（字节跳动）** | Consumer Financing Product Management - Intern (Global Payment) - 2027 Start | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 | [Apply](https://jobs.bytedance.com/en/position/7668615648356927797/detail) |
+| **Deloitte China（德勤中国）** | 2027 Graduate Program (Consulting / Tax / Audit) | 管理与战略咨询 | 应届全职 | 香港/内地 | 滚动招满即止 | [Apply](https://www.deloitte.com/cn/en/careers/explore-your-fit/students/graduate-program.html) |
+| **Jane Street** | Strategy and Product Internship, Hong Kong (May–August 2027) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://www.janestreet.com/join-jane-street/position/8630713002/) |
+| **Jane Street** | Sales and Trading Internship, Hong Kong (May–August 2027) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://www.janestreet.com/join-jane-street/position/8630687002/) |
+| **L'Oréal（欧莱雅）** | Singapore Management Trainee 2027 (SeedZ MT Programme) | 跨国企业管培/商分/财务 | 应届全职 | 新加坡/APAC | 滚动审核（预计 2027 年 1 月中旬 AC） | [Apply](https://careers.loreal.com/en/job/singapore/singapore-management-trainee-2027/3456/47253891392) |
+| **Man Group（英仕曼集团）** | Quant Research Analyst Intern | 买方投研与一级市场 | 日常实习 | 上海 | 滚动招满即止 | [Apply](https://job-boards.eu.greenhouse.io/mangroup/jobs/4982410101) |
+| **Marshall Wace** | Quant Developer Intern - Hong Kong 2027 | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002) |
+| **Millennium（千禧年基金）** | 2027 Marketing and Communications Intern, Hong Kong | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://campusjobs.mlp.com/careers/job/755959495059) |
+| **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Equity Capital Markets / Corporate Finance - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/external/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510) |
+| **PIMCO（品浩）** | 2027 Summer Internship – Account Analyst, APAC | 买方投研与一级市场 | 2027暑期 | 香港/新加坡/上海 | 分批滚动审核，招满即止 | [Apply](https://pimco.wd1.myworkdayjobs.com/en-US/pimco-careers/job/Singapore/XMLNAME-2027-Summer-Internship---Account-Analyst--APAC_R106818-1) |
+| **PwC Singapore** | Consulting - Finance Transformation Mid Year Internship (May to July 2027) | 管理与战略咨询 | 2027暑期 | 新加坡/APAC | 滚动招满即止 | [Apply](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Singapore/Consulting---Finance-Transformation-Mid-Year-Internship--May-to-July-2027-_778968WD) |
+| **PwC Singapore** | Consulting - Commercial and Service Excellence Off Cycle Internship (July to December 2027) | 管理与战略咨询 | 日常实习 | 新加坡/APAC | 滚动招满即止 | [Apply](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Consulting---Commercial-and-Service-Excellence-Off-Cycle-Internship--July-to-December-2027-_779254WD) |
+| **Qube Research & Technologies (QRT)** | 2027 – Internship or Graduate, Quantitative Research and Trading | 买方投研与一级市场 | 2027暑期 | 香港/内地/新加坡 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002) |
+| **Schonfeld Strategic Advisors** | 2027 Equity Middle Office Intern | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8346895) |
+| **Shopee** | Business Analyst Intern - Regional SPX Express (Spring 2027) | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 | [Apply](https://careers.shopee.co.th/job-detail/J02200182/1) |
+| **Schonfeld Strategic Advisors（顶级多策略对冲基金）** | 2027 Systematic COO Intern (Data & Business Analyst Intern) - Hong Kong | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8244307) |
+| **Databricks** | Strategy & Operations Manager - Demand Gen Programs (APJ) | 管理与战略咨询 | 社招Junior | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8582993002) |
+| **Marshall Wace** | Investment and Trading Intern | 买方投研与一级市场 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002) |
+| **Marshall Wace** | Technology Intern - 2027 - Singapore | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002) |
+| **Marshall Wace** | Technology Intern - Hong Kong - 2027 | 科技/AI战略与商分 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002) |
+| **Point72** | 2027 Economist Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://boards.greenhouse.io/point72/jobs/8932491002?gh_jid=8932491002) |
+| **Point72** | 2027 Trader Intern (12-week program) | 买方投研与一级市场 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002) |
+| **Point72（顶级多策略对冲基金）** | 2027 Asia Summer Internship - Investment Services (Hong Kong / Singapore) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/point72/jobs/8931689002) |
+| **Qube Research & Technologies (QRT)** | 2027 – Internship, Data Engineering | 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8749947002) |
+| **Qube Research & Technologies (QRT)** | 2027 – Internship, Data Scientist | 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002) |
+| **Schonfeld Strategic Advisors** | 2027 Core Operations Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8346893) |
+| **Schonfeld Strategic Advisors** | 2027 Enterprise Data Intern | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8356741) |
+| **Stripe** | Financial Data Analyst Intern, Technical Operations | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://stripe.com/jobs/search?gh_jid=8186442) |
+| **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Debt Capital Markets - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513) |
+| **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Equities - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508) |
+| **Mizuho Securities Asia** | 2027 Summer Internship Program, Risk Management (Market Risk) - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507) |
+<!-- JOBS_TABLE_END -->
+
+---
+
+## 🚀 3 种使用方式
+
+### 1. 直接用网页版（推荐 95% 同学）
+- 本地预览：
+  ```bash
+  python3 -m http.server 8080 --directory web
+  # 浏览器打开 http://127.0.0.1:8080/
+  ```
+- 免费公网部署（\$0/月，无限静态流量）：详见 [docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md)。
+
+### 2. 作为 AI Agent Skill 安装（适合 Claude Code / Antigravity / Cursor / OpenClaw 用户）
+将 `skill/job-radar-hk-gc/` 复制到你的 Agent Skills 目录（例如 `~/.claude/skills/job-radar-hk-gc` 或工作区 skills 目录），即可让本地 AI 直接拉取最新 `data/jobs.json` 并对照本地简历做深度筛选。
+
+### 3. 参与众包共建
+- 发现未收录的真在招好岗？提一个 **[➕ 推荐新岗位 Issue](.github/ISSUE_TEMPLATE/new-job.yml)**。
+- 发现某个链接已关闭？在网页卡片点击 **「🚩 报错已截止」** 一键提交 Issue。
+- 详细协作规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
+## 🛡️ 公益合规与免责声明
+
+- **非商业公益性质**：本项目以 MIT 协议完全开源，**永久免费，不设付费墙、不投放广告、不接受商业赞助或打赏、不收集用户简历或个人账号数据**。
+- **信息准确性**：所有岗位均指向企业官方或公开校招入口，并定期进行自动化探活与截止日校验；但企业可能随时提前关闭滚动招聘，具体申请资格、签证政策（含香港非本地生 NOL 适用性）请一律以雇主官网及高校就业中心最新口径为准。

@@ -1,0 +1,67 @@
+name: "➕ 推荐新岗位 / New Verified Job"
+description: "向社区补充一个当前真在招的香港或内地一线商科/金融/咨询/AI商业岗"
+title: "[新岗位推荐] 公司名 - 岗位名称"
+labels: ["new-job", "community"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: 公司名称 (Company)
+      placeholder: "例如：Goldman Sachs / ByteDance / BCG"
+    validations:
+      required: true
+  - type: input
+    id: role_title
+    attributes:
+      label: 岗位名称 (Role Title)
+      placeholder: "例如：2027 Summer Analyst - IBD Hong Kong"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: 所属赛道 (Track)
+      options:
+        - 管理与战略咨询
+        - 投行与资本市场
+        - 买方投研与一级市场
+        - 科技/AI战略与商分
+        - 跨国企业管培/商分/财务
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: 岗位类型 / 职级
+      options:
+        - 2027暑期 (intern_summer)
+        - 日常/Off-cycle 实习 (intern_daily)
+        - 应届全职 (grad)
+        - 社招 Junior (junior)
+        - 社招 Senior (senior)
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 工作地点 (Location)
+      placeholder: "香港 / 深圳 / 上海 / 北京 / 新加坡"
+    validations:
+      required: true
+  - type: input
+    id: apply_url
+    attributes:
+      label: 官方网申直达链接 (Official Apply URL)
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: 截止日期 (Deadline, YYYY-MM-DD 或 Rolling)
+      placeholder: "2027-01-31 或 Rolling"
+  - type: textarea
+    id: notes
+    attributes:
+      label: 门槛补充（毕业年份 / GPA / 粤语 / NOL 签证说明，选填）
+      placeholder: "例如：仅限 2028 届、要求粤语流利、支持 HK NOL..."

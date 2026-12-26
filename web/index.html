@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobRadar HK/GC · 开源公益求职雷达（香港 & 内地一线）</title>
+  <meta name="description" content="100% 免费开源公益的香港与内地一线商科、金融、咨询、AI商业岗求职雷达：直连官方 ATS、每日死链核验、免注册 6 维筛选与浏览器纯本地简历匹配。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>
+            JobRadar HK/GC
+            <span class="hero-tag">100% 免费开源公益</span>
+            <span class="hero-tag">零死链核验</span>
+          </h1>
+          <p class="hero-sub">
+            聚焦<strong>香港 + 内地一线（深/沪/京）</strong>商科、金融、咨询、科技/AI 商业策略与跨国管培岗位。直连官网 ATS 每日巡检，免注册即用，支持 6 维画像极速匹配与<strong>浏览器纯本地简历解析（零上传）</strong>。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-hero" id="submitJobBtn" href="#" target="_blank" rel="noopener noreferrer">✨ 推荐新岗位</a>
+          <a class="btn btn-hero" id="skillBtn" href="#" target="_blank" rel="noopener noreferrer">🤖 下载 AI Skill</a>
+          <a class="btn btn-hero" id="githubRepoBtn" href="#" target="_blank" rel="noopener noreferrer">⭐ GitHub 开源</a>
+        </div>
+      </div>
+      <div class="hero-meta" id="heroMeta">正在加载已核验岗位池...</div>
+    </header>
+
+    <!-- Dual-Mode Personalization Panel -->
+    <section class="panel" aria-label="个性化求职画像与本地简历匹配">
+      <div class="panel-header">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <h2 class="panel-title">🎯 个人求职匹配设置</h2>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="wizard" role="tab">免简历 · 6 维极速勾选</button>
+            <button type="button" class="mode-tab" data-mode="resume" role="tab">上传简历 · 纯本地解析</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="toggleProfileBtn">收起画像设置 ▴</button>
+      </div>
+
+      <div id="profileBody">
+        <!-- Tab 1: 6-Dimension Wizard -->
+        <div id="wizardPane" class="profile-grid">
+          <div class="field">
+            <label for="schoolTier">1. 院校背景档次</label>
+            <select id="schoolTier">
+              <option value="hk_top3">香港前三 / 港五高校</option>
+              <option value="overseas_top50">海外名校 (QS/USNews Top 50)</option>
+              <option value="c9_985">内地 C9 / 985 高校</option>
+              <option value="211_fin">内地 211 / 财经政法强校</option>
+              <option value="other">其他本科 / 硕士院校</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="degreeLevel">2. 当前学历</label>
+            <select id="degreeLevel">
+              <option value="undergrad">本科在读 (Undergrad)</option>
+              <option value="master">硕士 / MBA 在读</option>
+              <option value="phd">博士在读 (PhD)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gradYear">3. 预计毕业年份</label>
+            <select id="gradYear">
+              <option value="2026">2026 届</option>
+              <option value="2027">2027 届</option>
+              <option value="2028">2028 届</option>
+              <option value="2029">2029 届及以后</option>
+              <option value="working">已毕业 / 在职</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cantoneseLevel">粤语水平（动态预警）</label>
+            <select id="cantoneseLevel">
+              <option value="basic">基础 / 不会粤语</option>
+              <option value="fluent">粤语流利 / 母语</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gpaBand">GPA 区间（动态预警）</label>
+            <select id="gpaBand">
+              <option value="high">GPA ≥ 3.5 / 4.0（或 2:1+）</option>
+              <option value="mid">GPA 3.2 – 3.5（边缘可冲刺）</option>
+              <option value="low">GPA &lt; 3.2 或暂不填写</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="visaStatus">香港工作资格 / 签证</label>
+            <select id="visaStatus">
+              <option value="hk_nol">非本地生学生签（持 HK NOL）</option>
+              <option value="hk_pr">香港本地生 / 永居 / IANG</option>
+              <option value="cn_only">仅内地 / 需签证赞助</option>
+              <option value="hk_local_only">仅香港本地工作（不考虑内地）</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label>4. 目标岗位类型 / 职级（多选）</label>
+            <div class="chip-group" id="levelChips"></div>
+          </div>
+
+          <div class="field full">
+            <label>5. 目标行业 / 赛道（多选）</label>
+            <div class="chip-group" id="trackChips"></div>
+          </div>
+
+          <div class="field full">
+            <label>6. 意向城市与办公地（多选）</label>
+            <div class="chip-group" id="locationChips"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Client-Side Resume Parser -->
+        <div id="resumePane" class="hidden">
+          <div class="privacy-banner">
+            🔒 隐私零上传承诺：你的 PDF / DOCX / 文本简历仅在当前浏览器内存中解析提取技能标签，绝不会发送至任何服务器。
+          </div>
+          <div class="dropzone" id="resumeDropzone">
+            <strong>点击选择或拖拽简历文件到此处</strong>
+            <p>支持 .pdf / .docx / .txt / .md（首次解析 PDF/DOCX 将按需加载前端解析库）</p>
+            <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt,.md" class="hidden" />
+          </div>
+          <div class="resume-paste-wrap field">
+            <label for="resumePaste">或者直接粘贴简历文本（适合扫描版 PDF 或快速体验）：</label>
+            <textarea id="resumePaste" rows="4" placeholder="粘贴你的教育背景、实习经历与技能清单（如 Python, SQL, DCF, Bloomberg, 咨询/投行项目）..."></textarea>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" id="parsePasteBtn">本地解析文本并打分</button>
+            </div>
+          </div>
+          <div id="resumeSummaryBox" class="resume-summary hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="kpiGrid" aria-label="申请进度统计"></section>
+
+    <!-- Filter & Search Bar -->
+    <section class="panel" aria-label="岗位筛选器">
+      <div class="tabs" id="statusTabs"></div>
+      <div class="controls">
+        <select id="trackFilter">
+          <option value="">全部赛道</option>
+          <option value="管理与战略咨询">管理与战略咨询</option>
+          <option value="投行与资本市场">投行与资本市场</option>
+          <option value="买方投研与一级市场">买方投研与一级市场</option>
+          <option value="科技/AI战略与商分">科技/AI战略与商分</option>
+          <option value="跨国企业管培/商分/财务">跨国企业管培/商分/财务</option>
+        </select>
+        <select id="locationFilter">
+          <option value="">全部地点</option>
+          <option value="香港">香港</option>
+          <option value="深圳">深圳</option>
+          <option value="上海">上海</option>
+          <option value="北京">北京</option>
+          <option value="新加坡/APAC">新加坡/APAC</option>
+          <option value="远程">远程</option>
+        </select>
+        <select id="levelFilter">
+          <option value="">全部职级/类型</option>
+          <option value="intern_summer">2027 暑期实习</option>
+          <option value="intern_daily">日常 / Off-cycle 实习</option>
+          <option value="grad">应届全职 (Grad)</option>
+          <option value="junior">社招 Junior</option>
+          <option value="senior">社招 Senior</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="搜索公司、岗位、技能或个人备注..." />
+      </div>
+    </section>
+
+    <div class="toolbar-row">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span id="resultCount">正在加载...</span>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text);">
+          <input type="checkbox" id="onlyMatchToggle" />
+          仅看高匹配（≥65分）
+        </label>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-sm" id="exportCsvBtn">📊 导出 Excel (CSV)</button>
+        <button type="button" class="btn btn-sm" id="exportJsonBtn">💾 导出进度备份</button>
+        <button type="button" class="btn btn-sm" id="importJsonBtn">📂 导入备份</button>
+        <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+      </div>
+    </div>
+
+    <main class="job-list" id="jobList"></main>
+
+    <footer>
+      <div>
+        <strong>公益与合规声明</strong>：JobRadar HK/GC 是一个 <strong>100% 免费、MIT 开源、非商业性质</strong>的求职信息聚合工具——<strong>无付费墙、无广告、无赞助打赏、不收集个人简历与账号数据</strong>。所有申请状态与备注均保存在你的本地浏览器中。
+      </div>
+      <div>
+        所有岗位均链接至企业官方或公开校招入口，请以雇主官网最新披露的截止时间、签证与资格要求为准；如发现链接已失效，欢迎点击卡片中的「🚩 报错已截止」帮助社区共同维护。
+      </div>
+    </footer>
+  </div>
+
+  <!-- Optional BYOK Modal -->
+  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="byokModalTitle">🤖 AI 深度诊断 (BYOK · 可选进阶功能)</h3>
+        <button type="button" class="btn btn-sm" id="closeByokBtn">关闭</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
+        目标岗位：<strong id="byokJobTitle" style="color:var(--text);"></strong><br />
+        填入你自己的大模型 API Key，浏览器将直接向服务商请求 1v1 简历诊断与英文校友内推私信草稿（Key 默认仅存当前标签页 <code>sessionStorage</code>，绝不经由本站）。
+      </p>
+      <div class="profile-grid">
+        <div class="field">
+          <label for="byokPreset">模型预设</label>
+          <select id="byokPreset">
+            <option value="deepseek">DeepSeek (推荐低成本)</option>
+            <option value="gemini">Google Gemini (OpenAI 兼容)</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="byokModel">Model ID</label>
+          <input type="text" id="byokModel" value="deepseek-chat" />
+        </div>
+        <div class="field full">
+          <label for="byokBaseUrl">API Base URL</label>
+          <input type="text" id="byokBaseUrl" value="https://api.deepseek.com/v1" />
+        </div>
+        <div class="field full">
+          <label for="byokApiKey">API Key</label>
+          <input type="password" id="byokApiKey" placeholder="sk-..." autocomplete="off" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <label style="font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="byokRemember" />
+          记住在本机浏览器（不勾选则关闭标签页自动清除）
+        </label>
+        <button type="button" class="btn btn-primary" id="runByokBtn">运行 1v1 诊断</button>
+      </div>
+      <div class="byok-output" id="byokOutput"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" style="display:none;">撤销</button>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: "🚩 报错岗位已截止 / Report Expired Job"
+description: "反馈某个岗位已关闭或链接失效，帮助社区保持零死链"
+title: "[报错已截止] 公司名 - 岗位名称"
+labels: ["expired-job", "freshness"]
+body:
+  - type: input
+    id: job_id
+    attributes:
+      label: 岗位 ID (Job ID)
+      placeholder: "由网页自动填入"
+  - type: input
+    id: apply_url
+    attributes:
+      label: 失效链接 (Apply URL)
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 失效原因说明
+      placeholder: "例如：官网显示已停止接收申请 / 页面 404 / 已过截止日"
+    validations:
+      required: true

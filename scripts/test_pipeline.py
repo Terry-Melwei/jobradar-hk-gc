@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Automated test suite & PII leak guard for JobRadar HK/GC."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+
+    HKT = ZoneInfo("Asia/Hong_Kong")
+except Exception:
+    HKT = timezone(timedelta(hours=8))
+
+ROOT = Path(__file__).resolve().parent.parent
+CANONICAL_JSON = ROOT / "data" / "jobs.json"
+WEB_JSON = ROOT / "web" / "data" / "jobs.json"
+README_PATH = ROOT / "README.md"
+
+REQUIRED_FIELDS = {
+    "id",
+    "company",
+    "company_tier",
+    "role_title",
+    "track",
+    "level",
+    "internship_type",
+    "location",
+    "locations",
+    "work_mode",
+    "eligible_grad_years",
+    "degree_levels",
+    "cantonese_requirement",
+    "visa_policy",
+    "skills_required",
+    "deadline",
+    "first_seen",
+    "last_verified",
+    "is_active",
+    "summary_what_you_do",
+    "company_overview",
+    "requirements_detail",
+    "referral_process",
+    "how_to_apply",
+    "apply_url",
+}
+
+import os
+
+GENERIC_LEAK_PATTERNS = [
+    (r"/Users/[A-Za-z0-9_.-]+/", "macOS local home path"),
+    (r"C:\\Users\\[A-Za-z0-9_.-]+\\", "Windows local home path"),
+]
+
+
+def test_feed_schema_and_parity() -> list[str]:
+    errors: list[str] = []
+    if not CANONICAL_JSON.exists():
+        return ["Missing data/jobs.json"]
+    if not WEB_JSON.exists():
+        return ["Missing web/data/jobs.json"]
+
+    raw_c = CANONICAL_JSON.read_text(encoding="utf-8")
+    raw_w = WEB_JSON.read_text(encoding="utf-8")
+    if raw_c != raw_w:
+        errors.append("data/jobs.json and web/data/jobs.json are out of sync!")
+
+    data = json.loads(raw_c)
+    jobs = data.get("jobs", [])
+    if len(jobs) < 20:
+        errors.append(f"Expected >= 20 active jobs in MVP feed, found {len(jobs)}")
+
+    today = datetime.now(HKT).strftime("%Y-%m-%d")
+    seen_ids: set[str] = set()
+    for idx, job in enumerate(jobs):
+        missing = REQUIRED_FIELDS - set(job.keys())
+        if missing:
+            errors.append(f"Job #{idx} ({job.get('id')}) missing fields: {sorted(missing)}")
+        jid = job.get("id", "")
+        if jid in seen_ids:
+            errors.append(f"Duplicate job id: {jid}")
+        seen_ids.add(jid)
+        url = job.get("apply_url", "")
+        if not isinstance(url, str) or not url.startswith("https://"):
+            errors.append(f"Job {jid} has invalid apply_url: {url}")
+        ddl = job.get("deadline_date")
+        if ddl and re.match(r"^\d{4}-\d{2}-\d{2}$", ddl) and ddl < today:
+            errors.append(f"Job {jid} has expired deadline_date {ddl} < {today} while marked active")
+
+    return errors
+
+
+def test_readme_parity() -> list[str]:
+    errors: list[str] = []
+    if not README_PATH.exists():
+        return ["Missing README.md"]
+    text = README_PATH.read_text(encoding="utf-8")
+    m = re.search(r"<!-- JOBS_TABLE_START -->(.*?)<!-- JOBS_TABLE_END -->", text, flags=re.S)
+    if not m:
+        return ["README.md missing JOBS_TABLE_START/END markers"]
+    rows = [ln for ln in m.group(1).splitlines() if ln.startswith("| **")]
+    active_count = len(json.loads(CANONICAL_JSON.read_text(encoding="utf-8")).get("jobs", []))
+    if len(rows) != active_count:
+        errors.append(f"README table has {len(rows)} rows, expected {active_count}")
+    return errors
+
+
+def test_zero_pii_leakage() -> list[str]:
+    errors: list[str] = []
+    extra_terms = [t.strip() for t in os.environ.get("EXTRA_PII_TERMS", "").split(",") if t.strip()]
+    scan_exts = {".json", ".md", ".html", ".css", ".js", ".mjs", ".py", ".yml", ".yaml", ".txt"}
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
+            continue
+        if path.suffix.lower() not in scan_exts:
+            continue
+        content = path.read_text(encoding="utf-8", errors="replace")
+        for pat, desc in GENERIC_LEAK_PATTERNS:
+            if re.search(pat, content):
+                errors.append(f"Leak detected in {path.relative_to(ROOT)}: matched {desc}")
+        for term in extra_terms:
+            if term.lower() in content.lower():
+                errors.append(f"Env PII term detected in {path.relative_to(ROOT)}")
+    return errors
+
+
+def main() -> int:
+    all_errors: list[str] = []
+    all_errors.extend(test_feed_schema_and_parity())
+    all_errors.extend(test_readme_parity())
+    all_errors.extend(test_zero_pii_leakage())
+
+    if all_errors:
+        print("PIPELINE TESTS FAILED:")
+        for e in all_errors:
+            print(f"  - {e}")
+        return 1
+
+    jobs_count = len(json.loads(CANONICAL_JSON.read_text(encoding="utf-8")).get("jobs", []))
+    print(f"ALL PIPELINE TESTS PASSED ({jobs_count} verified active jobs, README synced, 0 PII leaks).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
