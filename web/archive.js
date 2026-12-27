@@ -28,8 +28,14 @@ const RETENTION_DAYS = {
   never: null,
 };
 
-export function createSnapshotFromJob(job, status = 'applied', notes = '', appliedAtIso = null) {
+export function createSnapshotFromJob(job, status = 'applied', notes = '', appliedAtIso = null, userJdText = '') {
   const nowIso = appliedAtIso || new Date().toISOString();
+  const resolvedUserJd =
+    typeof userJdText === 'string' && userJdText.trim()
+      ? userJdText.trim()
+      : typeof job.user_jd_text === 'string'
+        ? job.user_jd_text.trim()
+        : '';
   return {
     id: job.id,
     company: job.company || '',
@@ -57,6 +63,7 @@ export function createSnapshotFromJob(job, status = 'applied', notes = '', appli
     requirements_detail: job.requirements_detail || '',
     referral_process: job.referral_process || '',
     how_to_apply: job.how_to_apply || '',
+    user_jd_text: resolvedUserJd,
     first_seen: job.first_seen || '',
     last_verified: job.last_verified || '',
     applied_at: nowIso,
@@ -66,21 +73,68 @@ export function createSnapshotFromJob(job, status = 'applied', notes = '', appli
   };
 }
 
-export function upsertArchiveEntry(archiveMap, job, status = 'applied', notes = '', nowIso = null) {
+export function upsertArchiveEntry(archiveMap, job, status = 'applied', notes = '', nowIso = null, userJdText = undefined) {
   const ts = nowIso || new Date().toISOString();
   const next = { ...(archiveMap || {}) };
   const existing = next[job.id];
   if (existing) {
+    const existingUserJd = String(existing.user_jd_text || existing.full_jd_text || '').trim();
+    const resolvedUserJd =
+      userJdText !== undefined && userJdText !== null ? String(userJdText).trim() : existingUserJd;
+    const { full_jd_text: _legacyFull, jd_source: _legacySrc, ...cleanExisting } = existing;
     next[job.id] = {
-      ...existing,
+      ...cleanExisting,
       status: status === 'in_progress' ? 'in_progress' : 'applied',
       notes: notes !== undefined && notes !== null ? String(notes) : existing.notes || '',
+      user_jd_text: resolvedUserJd,
       updated_at: ts,
     };
   } else {
-    next[job.id] = createSnapshotFromJob(job, status, notes, ts);
+    next[job.id] = createSnapshotFromJob(job, status, notes, ts, userJdText || '');
   }
   return next;
+}
+
+/**
+ * Saves or clears a user's locally pasted full JD for an archived job.
+ * Stored strictly inside browser localStorage — never uploaded to any server.
+ */
+export function setArchiveUserJd(archiveMap, jobId, jdText, nowIso = null) {
+  const next = { ...(archiveMap || {}) };
+  const existing = next[jobId];
+  if (!existing) return next;
+  const { full_jd_text: _legacyFull, jd_source: _legacySrc, ...cleanExisting } = existing;
+  next[jobId] = {
+    ...cleanExisting,
+    user_jd_text: String(jdText || '').trim(),
+    updated_at: nowIso || new Date().toISOString(),
+  };
+  return next;
+}
+
+/**
+ * Prioritizes the user's locally pasted full JD; if not pasted yet, gracefully
+ * falls back to objective structured facts & requirements in the requested language.
+ */
+export function getArchivedFullJd(entry, lang = 'zh') {
+  const pasted = String(entry?.user_jd_text || entry?.full_jd_text || '').trim();
+  if (pasted.length > 0) {
+    return { text: pasted, isUserSavedFullJd: true };
+  }
+  const details = formatJobDetails(entry || {}, lang);
+  const text =
+    lang === 'en'
+      ? [
+          `[Role Overview]\n${details.summary}`,
+          `[Organization & Track]\n${details.overview}`,
+          `[Eligibility & Requirements]\n${details.requirements}`,
+        ].join('\n\n')
+      : [
+          `【岗位核心内容】\n${details.summary}`,
+          `【公司与团队速览】\n${details.overview}`,
+          `【具体要求与门槛】\n${details.requirements}`,
+        ].join('\n\n');
+  return { text, isUserSavedFullJd: false };
 }
 
 export function computeArchiveExpiryDate(appliedAtIso, retention = '180d') {
@@ -132,6 +186,7 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
         'Applied Date',
         'Status',
         'Portal State',
+        'JD Coverage',
         'Company',
         'Role Title',
         'Industry',
@@ -139,7 +194,7 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
         'Location',
         'Deadline',
         'Key Skills',
-        'Job Description Summary',
+        'Full JD / Structured Brief',
         'Requirements',
         'Personal Notes',
         'Official Apply URL',
@@ -148,6 +203,7 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
         '投递日期',
         '推进状态',
         '官网在招状态',
+        'JD 完整度',
         '公司',
         '岗位名称',
         '所属行业',
@@ -155,7 +211,7 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
         '地点',
         '截止/机制',
         '核心技能',
-        '岗位职责 (JD)',
+        '完整 JD / 结构化要点',
         '任职要求与门槛',
         '个人备注',
         '原官网链接',
@@ -163,6 +219,7 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
 
   const rows = entries.map((e) => {
     const details = formatJobDetails(e, lang);
+    const jd = getArchivedFullJd(e, lang);
     const isLive = liveIdSet.has(e.id);
     const statusText = isEn
       ? e.status === 'in_progress'
@@ -174,15 +231,23 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
     const liveText = isEn
       ? isLive
         ? 'Still Open'
-        : 'Closed (JD Preserved)'
+        : 'Closed (Snapshot Saved)'
       : isLive
         ? '官网仍在招'
-        : '官网已下架（JD已保全）';
+        : '官网已下架（存档已保留）';
+    const coverageText = isEn
+      ? jd.isUserSavedFullJd
+        ? 'Full JD Saved Locally'
+        : 'Structured Brief Only'
+      : jd.isUserSavedFullJd
+        ? '已本机保全完整 JD'
+        : '仅含结构化要点';
 
     return [
       String(e.applied_at || '').slice(0, 10),
       statusText,
       liveText,
+      coverageText,
       formatCompany(e.company, lang),
       formatRoleTitle(e.role_title, lang),
       formatTrack(e.track, lang),
@@ -190,7 +255,7 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
       `${formatLocation(e.location, lang)} (${formatWorkMode(e.work_mode, lang)})`,
       e.deadline_date || (isEn ? 'Rolling' : e.deadline || '滚动招聘'),
       (e.skills_required || []).join(', '),
-      details.summary,
+      jd.text,
       details.requirements,
       e.notes || '',
       e.apply_url || '',
@@ -203,8 +268,8 @@ export function exportArchiveToCsv(entries, liveIdSet = new Set(), lang = 'zh') 
 }
 
 /**
- * Generates a clean, AI-ready Markdown knowledge base containing all archived
- * JDs & requirements, ideal for feeding directly into local AI assistants.
+ * Generates a clean, AI-ready Markdown knowledge base prioritizing user-pasted
+ * local JDs and gracefully falling back to structured role briefs.
  */
 export function exportArchiveToMarkdown(entries, liveIdSet = new Set(), lang = 'zh') {
   const isEn = lang === 'en';
@@ -213,18 +278,18 @@ export function exportArchiveToMarkdown(entries, liveIdSet = new Set(), lang = '
     ? [
         `# JobRadar HK/GC — Applied Job Archive (${dateStr})`,
         '',
-        `> Total archived applications: **${entries.length}**. Drop this file into your local AI assistant (Claude Code, Antigravity, Cursor, ChatGPT, or Obsidian) and ask it to retrieve any company's preserved JD for mock interview prep.`,
+        `> Total archived applications: **${entries.length}**. Drop this file into your local AI assistant (Claude Code, Antigravity, Cursor, ChatGPT, or Obsidian) for mock interview prep. Roles where you pasted the official JD locally include your full saved JD; others fall back to structured facts.`,
         '',
       ]
     : [
-        `# JobRadar HK/GC · 已投递岗位 JD 存档（${dateStr}）`,
+        `# JobRadar HK/GC · 已投递岗位本地存档（${dateStr}）`,
         '',
-        `> 共收录已投递岗位：**${entries.length}** 个。你可以直接把本 Markdown 文件拖给自己的本地 AI（Antigravity / Claude Code / Cursor / ChatGPT 等），面试前直接让它检索对应公司的完整 JD 与要求做模拟面试准备。`,
+        `> 共收录已投递岗位：**${entries.length}** 个。你可以直接把本 Markdown 文件拖给自己的本地 AI（Antigravity / Claude Code / Cursor / ChatGPT 等）做面试准备。你在本机粘贴保存过官网 JD 的岗位将优先输出完整原文，其余岗位自动回退为客观结构化要点。`,
         '',
       ];
 
   entries.forEach((e, idx) => {
-    const details = formatJobDetails(e, lang);
+    const jd = getArchivedFullJd(e, lang);
     const isLive = liveIdSet.has(e.id);
     const company = formatCompany(e.company, lang);
     const role = formatRoleTitle(e.role_title, lang);
@@ -237,23 +302,29 @@ export function exportArchiveToMarkdown(entries, liveIdSet = new Set(), lang = '
 
     if (isEn) {
       lines.push(`## ${idx + 1}. ${company} — ${role}`);
-      lines.push(`- **Applied Date**: ${appliedDate} | **Status**: ${e.status === 'in_progress' ? 'Interviewing' : 'Applied'} | **Portal State**: ${isLive ? 'Still Open' : 'Closed (Preserved Locally)'}`);
+      lines.push(
+        `- **Applied Date**: ${appliedDate} | **Status**: ${e.status === 'in_progress' ? 'Interviewing' : 'Applied'} | **Portal State**: ${isLive ? 'Still Open' : 'Closed (Snapshot Saved)'} | **JD Coverage**: ${jd.isUserSavedFullJd ? 'Full JD Saved Locally' : 'Structured Brief Only'}`
+      );
       lines.push(`- **Industry / Type**: ${track} | ${type} | ${loc} (${mode})`);
       lines.push(`- **Key Skills**: ${skills}`);
       lines.push(`- **Original Apply URL**: ${e.apply_url || '-'}`);
-      lines.push(`- **Job Description**: ${details.summary}`);
-      lines.push(`- **Requirements & Eligibility**:\n${details.requirements}`);
       if (e.notes) lines.push(`- **Personal Notes**: ${e.notes}`);
+      lines.push('');
+      lines.push(jd.isUserSavedFullJd ? '### User-Saved Full Job Description' : '### Structured Role Brief (No Full JD Pasted Yet)');
+      lines.push(jd.text);
       lines.push('');
     } else {
       lines.push(`## ${idx + 1}. ${company} — ${role}`);
-      lines.push(`- **投递日期**：${appliedDate} ｜ **状态**：${e.status === 'in_progress' ? '笔面试中' : '已申请'} ｜ **官网状态**：${isLive ? '官网仍在招' : '官网已下架（JD 已本地保全）'}`);
+      lines.push(
+        `- **投递日期**：${appliedDate} ｜ **状态**：${e.status === 'in_progress' ? '笔面试中' : '已申请'} ｜ **官网状态**：${isLive ? '官网仍在招' : '官网已下架（存档已保留）'} ｜ **JD 状态**：${jd.isUserSavedFullJd ? '已本机保全完整 JD' : '仅含结构化要点'}`
+      );
       lines.push(`- **行业 / 类型 / 地点**：${track} ｜ ${type} ｜ ${loc}（${mode}）`);
       lines.push(`- **核心技能关键词**：${skills}`);
       lines.push(`- **原官网链接**：${e.apply_url || '-'}`);
-      lines.push(`- **岗位职责 (JD)**：${details.summary}`);
-      lines.push(`- **任职要求与门槛**：\n${details.requirements}`);
       if (e.notes) lines.push(`- **个人备注**：${e.notes}`);
+      lines.push('');
+      lines.push(jd.isUserSavedFullJd ? '### 本机自存完整岗位 JD' : '### 客观结构化岗位要点（未粘贴官网全文）');
+      lines.push(jd.text);
       lines.push('');
     }
   });
@@ -263,10 +334,10 @@ export function exportArchiveToMarkdown(entries, liveIdSet = new Set(), lang = '
 
 /**
  * Formats a single archived job into a ready-to-paste interview prep prompt
- * for the user's own local AI assistant.
+ * prioritizing user's locally pasted full JD with graceful structured fallback.
  */
 export function formatSingleJobForAiPrep(entry, lang = 'zh') {
-  const details = formatJobDetails(entry, lang);
+  const jd = getArchivedFullJd(entry, lang);
   const company = formatCompany(entry.company, lang);
   const role = formatRoleTitle(entry.role_title, lang);
   const track = formatTrack(entry.track, lang);
@@ -275,32 +346,40 @@ export function formatSingleJobForAiPrep(entry, lang = 'zh') {
   const appliedDate = String(entry.applied_at || '').slice(0, 10);
 
   if (lang === 'en') {
+    const jdHeading = jd.isUserSavedFullJd
+      ? 'User-Saved Full Job Description:'
+      : 'Structured Role Brief & Requirements (No Full JD Pasted Yet):';
     return [
-      `I have an upcoming interview for the role below (applied on ${appliedDate}). Please help me prepare targeted behavioral, technical/case, and role-specific interview questions based strictly on this preserved Job Description and my resume:`,
+      `I have an upcoming interview for the role below (applied on ${appliedDate}). Please help me prepare targeted behavioral, technical/case, and role-specific interview questions based strictly on this role description and my resume:`,
       '',
       `Company: ${company}`,
       `Role: ${role}`,
       `Industry & Location: ${track} | ${loc}`,
       `Key Skills: ${skills}`,
-      `Job Description: ${details.summary}`,
-      `Requirements:\n${details.requirements}`,
       entry.notes ? `My Application Notes: ${entry.notes}` : '',
+      '',
+      jdHeading,
+      jd.text,
     ]
-      .filter(Boolean)
+      .filter((v, idx, arr) => v !== '' || (idx > 0 && arr[idx - 1] !== ''))
       .join('\n');
   }
 
+  const jdHeadingZh = jd.isUserSavedFullJd
+    ? '本机自存完整岗位 JD：'
+    : '客观结构化岗位要点与要求（未粘贴官网全文）：';
   return [
-    `我刚收到以下岗位的面试通知（投递于 ${appliedDate}）。请结合这份当时存档的岗位 JD、任职要求以及我的简历，帮我拆解高频面试考点、针对性追问和 30 秒自我介绍侧重点：`,
+    `我刚收到以下岗位的面试通知（投递于 ${appliedDate}）。请结合这份当时存档的岗位信息、要求以及我的简历，帮我拆解高频面试考点、针对性追问和 30 秒自我介绍侧重点：`,
     '',
     `公司：${company}`,
     `岗位：${role}`,
     `行业与地点：${track} ｜ ${loc}`,
     `核心技能要求：${skills}`,
-    `岗位职责 (JD)：${details.summary}`,
-    `任职要求与门槛：\n${details.requirements}`,
     entry.notes ? `我当时的投递备注：${entry.notes}` : '',
+    '',
+    jdHeadingZh,
+    jd.text,
   ]
-    .filter(Boolean)
+    .filter((v, idx, arr) => v !== '' || (idx > 0 && arr[idx - 1] !== ''))
     .join('\n');
 }

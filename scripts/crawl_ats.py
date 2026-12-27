@@ -116,6 +116,8 @@ def strip_html(raw: str) -> str:
     if not raw:
         return ""
     text = html.unescape(raw)
+    if "&lt;" in text or "&amp;" in text:
+        text = html.unescape(text)
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -276,27 +278,39 @@ def detect_risk_and_meta(title: str, content: str, locations: list[str], level: 
     }
 
 
-def make_neutral_summary(company: str, title: str, content: str, track: str, location_str: str) -> dict[str, str]:
-    clean = strip_html(content)
-    # Trim common boilerplate headers
-    clean = re.sub(r"^(?:about\s+us|who\s+we\s+are|company\s+overview|the\s+role)[:\s]+", "", clean, flags=re.I)
-    snippet = clean[:260].strip()
-    if len(clean) > 260:
-        snippet = snippet.rsplit(" ", 1)[0] + "..."
+def make_neutral_summary(
+    company: str,
+    title: str,
+    meta: dict[str, Any],
+    track: str,
+    location_str: str,
+    grad_years: list[int],
+) -> dict[str, str]:
+    """Synthesize strictly factual, objective metadata summaries (zero verbatim employer copy)."""
+    skills_str = " / ".join((meta.get("skills_required") or [])[:5])
+    work_mode = meta.get("work_mode") or "线下"
+    grad_str = "、".join(f"{y}届" for y in grad_years) if grad_years else "以官网届次口径为准"
+    cant_map = {"required": "要求粤语流利", "preferred": "粤语优先", "none": "不强制粤语"}
+    cant_str = cant_map.get(meta.get("cantonese_requirement", "none"), "不强制粤语")
+    gpa_str = f"GPA ≥ {meta['gpa_threshold']:.1f}" if isinstance(meta.get("gpa_threshold"), (int, float)) else "无显式 GPA 门槛"
+
     return {
         "summary_what_you_do": (
-            f"在 {company}（{location_str}）担任 {title}，聚焦「{track}」方向核心项目与分析支持。"
-            + (f" 官网摘要：{snippet}" if snippet and snippet.lower() != title.lower() else "")
+            f"{company}（{location_str} · {work_mode}）官方在招岗位：{title}，归属「{track}」赛道。"
+            + (f" 涉及关键词：{skills_str}。" if skills_str else "")
+            + " 完整职责与原文请直达官网查看。"
         ),
-        "company_overview": f"{company} 官方招聘系统（ATS）直连在招岗位，所属行业：{track}。",
+        "company_overview": f"{company} 公开招聘入口直连索引，所属行业：{track}（本站仅提取客观结构化要素，不托管原文）。",
         "requirements_detail": (
-            "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。"
+            f"结构化要素：面向 {grad_str}；{gpa_str}；英文流利、{cant_str}。"
+            + (f" 核心技能标签：{skills_str}。" if skills_str else "")
+            + " 具体资格与签证口径请以雇主官网最新页为准。"
         ),
         "referral_process": (
             f"建议在 LinkedIn 检索 {company} 在 {location_str} 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。"
         ),
         "how_to_apply": (
-            f"1) 点击「直达官网申请」进入 {company} 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。"
+            f"1) 点击「直达官网申请」进入 {company} 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。"
         ),
     }
 
@@ -339,11 +353,12 @@ def build_job_record(
 
     company = company_cfg["company"]
     track = classify_track(title, content_html, company_cfg.get("default_track", "科技/AI战略与商分"))
+    # Inspect text strictly in memory for objective fact extraction; never persist verbatim employer copy
     clean_text = strip_html(content_html)
     meta = detect_risk_and_meta(title, clean_text, locations, level)
     grad_years = detect_grad_years(title, clean_text, level)
     loc_display = " / ".join(locations[:2])
-    summaries = make_neutral_summary(company, title, clean_text, track, loc_display)
+    summaries = make_neutral_summary(company, title, meta, track, loc_display, grad_years)
 
     resume_dir_map = {
         "管理与战略咨询": "咨询/商业策略",
@@ -390,7 +405,7 @@ def build_job_record(
     }
 
 
-def fetch_greenhouse(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+def fetch_greenhouse(cfg: dict[str, Any], max_per_company: int = 4) -> list[dict[str, Any]]:
     token = cfg["board_token"]
     api_host = cfg.get("api_host", "boards-api.greenhouse.io")
     url = f"https://{api_host}/v1/boards/{urllib.parse.quote(token)}/jobs?content=true"
@@ -407,7 +422,7 @@ def fetch_greenhouse(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return results
 
 
-def fetch_lever(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+def fetch_lever(cfg: dict[str, Any], max_per_company: int = 4) -> list[dict[str, Any]]:
     slug = cfg["board_token"]
     url = f"https://api.lever.co/v0/postings/{urllib.parse.quote(slug)}?mode=json"
     data = http_get_json(url)
@@ -425,7 +440,7 @@ def fetch_lever(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return results
 
 
-def fetch_ashby(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+def fetch_ashby(cfg: dict[str, Any], max_per_company: int = 4) -> list[dict[str, Any]]:
     slug = cfg["board_token"]
     url = f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(slug)}"
     data = http_get_json(url)
@@ -446,12 +461,15 @@ def fetch_ashby(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return results
 
 
-def fetch_smartrecruiters(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+def fetch_smartrecruiters(cfg: dict[str, Any], max_per_company: int = 4) -> list[dict[str, Any]]:
+    """Lightweight public SmartRecruiters listing index only (no per-job detail scraping)."""
     slug = cfg["board_token"]
     queries = cfg.get("search_queries") or ["Hong Kong", "Shanghai", "Singapore"]
     seen_ids: set[str] = set()
     results: list[dict[str, Any]] = []
-    for q in queries:
+    for idx, q in enumerate(queries):
+        if idx > 0:
+            time.sleep(0.25)
         qs = urllib.parse.urlencode({"q": q, "limit": 40})
         url = f"https://api.smartrecruiters.com/v1/companies/{urllib.parse.quote(slug)}/postings?{qs}"
         data = http_get_json(url)
@@ -467,11 +485,13 @@ def fetch_smartrecruiters(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             rec = build_job_record(cfg, title, loc, apply_url, f"{title} {loc}", "ats_smartrecruiters")
             if rec:
                 results.append(rec)
-        time.sleep(0.25)
-    return results
+    return sort_company_jobs(results)[:max_per_company]
 
 
-def fetch_workday(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+def fetch_workday(cfg: dict[str, Any], max_per_company: int = 4) -> list[dict[str, Any]]:
+    """Public Workday index listing ONLY (zero single-job detail/jobDescription requests).
+    Immediately aborts on HTTP 429 / 403 / 503 or maintenance pages with zero retries.
+    """
     host = cfg["workday_host"]
     tenant = cfg["workday_tenant"]
     site = cfg["workday_site"]
@@ -489,6 +509,8 @@ def fetch_workday(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             "searchText": q,
         }
         data = http_post_json(endpoint, payload)
+        if not isinstance(data, dict) or "jobPostings" not in data:
+            raise RuntimeError("Workday maintenance or non-listing response — skipped politely")
         for item in data.get("jobPostings", []):
             ext_path = item.get("externalPath", "")
             if not ext_path or ext_path in seen_paths:
@@ -500,7 +522,7 @@ def fetch_workday(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             rec = build_job_record(cfg, title, loc, apply_url, f"{title} {loc}", "ats_workday")
             if rec:
                 results.append(rec)
-    return results
+    return sort_company_jobs(results)[:max_per_company]
 
 
 FETCHERS = {
@@ -512,13 +534,13 @@ FETCHERS = {
 }
 
 
-def crawl_company(cfg: dict[str, Any]) -> tuple[str, list[dict[str, Any]], str | None]:
+def crawl_company(cfg: dict[str, Any], max_per_company: int = 4) -> tuple[str, list[dict[str, Any]], str | None]:
     ats = cfg.get("ats", "curated")
     fn = FETCHERS.get(ats)
     if not fn:
         return cfg["company"], [], None
     try:
-        jobs = fn(cfg)
+        jobs = fn(cfg, max_per_company=max_per_company)
         return cfg["company"], jobs, None
     except Exception as exc:
         return cfg["company"], [], f"{type(exc).__name__}: {exc}"
@@ -575,24 +597,26 @@ def main() -> int:
             carried = prev_by_company.get(company, [])
             if carried:
                 for cj in carried:
-                    cj_copy = dict(cj)
+                    cj_copy = {k: v for k, v in cj.items() if k not in ("full_jd_text", "has_full_jd")}
+                    if "官网摘要：" in str(cj_copy.get("summary_what_you_do", "")):
+                        cj_copy["summary_what_you_do"] = str(cj_copy["summary_what_you_do"]).split("官网摘要：", 1)[0].strip()
                     cj_copy["stale_carryover"] = True
                     all_jobs.append(cj_copy)
-                print(f"[WARN] {company}: {err} (carried over {len(carried)} prior active jobs)", file=sys.stderr)
+                print(f"[SKIP] {company}: {err} (carried over {len(carried)} prior active jobs)", file=sys.stderr)
             else:
-                print(f"[WARN] {company}: {err}", file=sys.stderr)
+                print(f"[SKIP] {company}: {err}", file=sys.stderr)
         else:
             kept = sort_company_jobs(jobs)[: args.max_per_company]
             all_jobs.extend(kept)
             print(f"[OK] {company}: {len(kept)} matched (of {len(jobs)} filtered)")
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futs = [pool.submit(crawl_company, cfg) for cfg in other_cfgs]
+        futs = [pool.submit(crawl_company, cfg, args.max_per_company) for cfg in other_cfgs]
         for fut in as_completed(futs):
             record_result(*fut.result())
 
     for cfg in workday_cfgs:
-        record_result(*crawl_company(cfg))
+        record_result(*crawl_company(cfg, args.max_per_company))
         time.sleep(0.3)
 
     output = {

@@ -19,7 +19,11 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 CANONICAL_JSON = ROOT / "data" / "jobs.json"
 WEB_JSON = ROOT / "web" / "data" / "jobs.json"
+ATS_JSON = ROOT / "data" / "ats_crawled_jobs.json"
+CANONICAL_JDS_JSON = ROOT / "data" / "jds.json"
+WEB_JDS_JSON = ROOT / "web" / "data" / "jds.json"
 README_PATH = ROOT / "README.md"
+MAX_PUBLIC_TEXT_FIELD_LEN = 450
 
 REQUIRED_FIELDS = {
     "id",
@@ -128,9 +132,46 @@ def test_zero_pii_leakage() -> list[str]:
     return errors
 
 
+def test_zero_verbatim_jd_hosting() -> list[str]:
+    """Ensure public repository & web/ never host verbatim employer JD prose."""
+    errors: list[str] = []
+    if CANONICAL_JDS_JSON.exists():
+        errors.append("data/jds.json must not exist (zero public verbatim JD hosting)")
+    if WEB_JDS_JSON.exists():
+        errors.append("web/data/jds.json must not exist (zero public verbatim JD hosting)")
+
+    text_fields = (
+        "summary_what_you_do",
+        "company_overview",
+        "requirements_detail",
+        "referral_process",
+        "how_to_apply",
+    )
+    for label, path in (("data/jobs.json", CANONICAL_JSON), ("data/ats_crawled_jobs.json", ATS_JSON)):
+        if not path.exists():
+            continue
+        jobs = json.loads(path.read_text(encoding="utf-8")).get("jobs", [])
+        for job in jobs:
+            jid = job.get("id", "unknown")
+            if "full_jd_text" in job:
+                errors.append(f"{label} job {jid} must not contain 'full_jd_text'")
+            if "has_full_jd" in job:
+                errors.append(f"{label} job {jid} must not contain legacy 'has_full_jd'")
+            for fld in text_fields:
+                val = str(job.get(fld) or "")
+                if "官网摘要：" in val:
+                    errors.append(f"{label} job {jid}.{fld} contains copied verbatim snippet ('官网摘要：')")
+                if len(val) > MAX_PUBLIC_TEXT_FIELD_LEN:
+                    errors.append(
+                        f"{label} job {jid}.{fld} length {len(val)} exceeds {MAX_PUBLIC_TEXT_FIELD_LEN}-char concise objective cap"
+                    )
+    return errors
+
+
 def main() -> int:
     all_errors: list[str] = []
     all_errors.extend(test_feed_schema_and_parity())
+    all_errors.extend(test_zero_verbatim_jd_hosting())
     all_errors.extend(test_readme_parity())
     all_errors.extend(test_zero_pii_leakage())
 
@@ -141,7 +182,7 @@ def main() -> int:
         return 1
 
     jobs_count = len(json.loads(CANONICAL_JSON.read_text(encoding="utf-8")).get("jobs", []))
-    print(f"ALL PIPELINE TESTS PASSED ({jobs_count} verified active jobs, README synced, 0 PII leaks).")
+    print(f"ALL PIPELINE TESTS PASSED ({jobs_count} verified active jobs, 0 verbatim JDs hosted, README synced, 0 PII leaks).")
     return 0
 
 

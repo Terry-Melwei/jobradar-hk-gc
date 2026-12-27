@@ -7,6 +7,7 @@
 import { LANG_OPTIONS, hasSavedLang } from './i18n.js';
 
 const TOUR_STORAGE_KEY = 'jobradar_tour_done_v3';
+const ARCHIVE_TOUR_STORAGE_KEY = 'jobradar_archive_tour_done_v1';
 
 const TOUR_COPY = {
   zh: {
@@ -58,15 +59,15 @@ const TOUR_COPY = {
       },
       {
         selector: '[data-tour="first-card"]',
-        title: '第 3 步：两栏速读岗位 & 一键勾选管理',
-        body: '第一栏展示客观信息（行业、暑期/日常、地点、滚动或固定截止机制）；第二栏最左侧是你的专属匹配分，紧随其后列出匹配项与不匹配/门槛提示。',
-        actionTip: '操作建议：点「直达官网申请」投完后，顺手点「✅ 已申请」，系统会自动把完整 JD 收录进「已投存档」。',
+        title: '第 3 步：雷达看精简 & 投后收录存档',
+        body: '岗位雷达只展示客观结构化要素（行业、类型、地点、截止机制与匹配分/门槛提示），帮你极速筛选并直达官网。',
+        actionTip: '完整闭环：点「直达官网申请」投完后，顺手点「✅ 已申请」或「🎯 笔面试中」，岗位会自动收录进「已投存档」。',
       },
       {
         selector: '[data-tour="view-switcher"]',
-        title: '第 4 步：已投存档（防下架 JD 保险箱）',
-        body: '所有点过「已申请」的岗位都会自动保全完整 JD 与要求到「已投存档」（默认保留 6 个月，可改 1 年或手动删除）。几周后收到面试哪怕官网已下架，也能随时回查或一键导出 Markdown / CSV 喂给你自己的本地 AI 备面。',
-        actionTip: '操作建议：收到面试通知时，点顶部「已投存档」直接点「复制给 AI 备面」。',
+        title: '第 4 步：已投存档（合规边界 · 自贴完整 JD 防下架）',
+        body: '请注意：并非每个岗位都自带完整 JD（受部分企业官网数据保护与平台条款限制，本站严格合规不抓取全文）。投递时可顺手把官网 JD 粘贴进对应存档卡片，仅存本机浏览器，面试前一键复制或导出 Markdown / CSV 喂给本地 AI。',
+        actionTip: '操作建议：首次点进「已投存档」时会有 3 步专属指引，带你 10 秒上手自贴 JD 与 AI 备面导出。',
       },
       {
         selector: '[data-tour="toolbar"]',
@@ -125,15 +126,15 @@ const TOUR_COPY = {
       },
       {
         selector: '[data-tour="first-card"]',
-        title: 'Step 3: Two-Row Fast Scan & One-Click Tracking',
-        body: 'Row 1 shows objective facts (Industry, Type, Location, Fixed vs. Rolling deadline). Row 2 leads with your Match Score, followed by green matches and amber eligibility flags.',
-        actionTip: 'Tip: After applying on the official portal, click "✅ Applied" to auto-save the full JD into your Applied Archive.',
+        title: 'Step 3: Concise Radar Scan & Auto-Tracking',
+        body: 'Job Radar shows objective structured facts (Industry, Type, Location, Deadline, Match Score & eligibility flags) so you can scan quickly and jump straight to official portals.',
+        actionTip: 'Workflow: After applying on the official site, click "✅ Applied" or "🎯 Interviewing" to save the role into your Applied Archive.',
       },
       {
         selector: '[data-tour="view-switcher"]',
-        title: 'Step 4: Applied Archive (Protected JD Vault)',
-        body: 'Every role marked Applied is automatically snapshotted locally with its full JD & requirements (kept 6 months by default, configurable to 1 year or manual). Even if an employer closes the link before interviews, you can review it here or export Markdown/CSV for your local AI.',
-        actionTip: 'Tip: Open "Applied Archive" before interviews and click "Copy for AI Prep" on any role.',
+        title: 'Step 4: Applied Archive (Paste Full JD Locally · AI Prep)',
+        body: 'Note: Not every role includes a verbatim JD—we strictly respect employer data protection and website terms by not scraping full text. Paste the official JD into your archived card when applying (stored strictly in your local browser) so closed links never disrupt interview prep or local AI exports.',
+        actionTip: 'Tip: Your first visit to "Applied Archive" includes a quick 3-step guide covering local JD paste, retention, and AI export.',
       },
       {
         selector: '[data-tour="toolbar"]',
@@ -145,7 +146,65 @@ const TOUR_COPY = {
   },
 };
 
+const ARCHIVE_TOUR_COPY = {
+  zh: {
+    stepLabel: (i, total) => `已投存档指引 · ${i} / ${total}`,
+    skip: '跳过',
+    prev: '上一步',
+    next: '下一步 →',
+    finish: '知道了',
+    steps: [
+      {
+        selector: '[data-archive-tour="banner"]',
+        title: '合规边界 · 投递时顺手自贴完整 JD',
+        body: '并非每个岗位都自带完整 JD：受企业官网数据保护与平台条款限制，本站只收录客观结构化要素，不抓取和托管雇主原文。网申时顺手展开卡片，将官网 JD 粘贴到「本地完整 JD 备忘」保存即可防下架，数据仅存在你的本机浏览器。',
+        actionTip: '卡片状态：未粘贴时显示「仅含结构化要点 · 可自贴原文」，保存后自动变为「已本机保全完整 JD」。',
+      },
+      {
+        selector: '[data-archive-tour="controls"]',
+        title: '全文检索 & 按投递日自动清理',
+        body: '支持按公司、岗位、自贴 JD 原文关键词或个人备注秒搜；自动清理周期按「投递日期」起算（默认 6 个月，可切 1 年或永久保留），绝不会在网申截止后的面试期误删。',
+        actionTip: '随时也可点击卡片右侧「移出存档」手动删除（误删可立即点撤销恢复）。',
+      },
+      {
+        selector: '[data-archive-tour="exports"]',
+        title: '一键喂给本地 AI 备面 & 导出优先逻辑',
+        body: '点击卡片上的「📋 复制给 AI 备面」或这里的 Markdown / CSV 导出时，系统会优先带出你本机粘贴保存的完整 JD；若未粘贴，则自动优雅回退为结构化要点与要求，直接发给 Claude / Antigravity / Cursor / ChatGPT 即可开练。',
+        actionTip: '随时可点击上方「📖 存档操作指引」重新查看本说明。',
+      },
+    ],
+  },
+  en: {
+    stepLabel: (i, total) => `Archive Guide · ${i} / ${total}`,
+    skip: 'Skip',
+    prev: 'Back',
+    next: 'Next →',
+    finish: 'Got it',
+    steps: [
+      {
+        selector: '[data-archive-tour="banner"]',
+        title: 'Compliance Boundary · Paste Full JD Locally',
+        body: 'Not every listing includes a verbatim JD—to respect employer data protection and website terms, JobRadar indexes objective structured facts only. Expand any card and paste the official JD into "Local Full JD Vault" when applying; it stays strictly in your local browser.',
+        actionTip: 'Status badge: Automatically upgrades from "Structured Brief · Paste JD Locally" to "Full JD Saved Locally" once saved.',
+      },
+      {
+        selector: '[data-archive-tour="controls"]',
+        title: 'Search Pasted JDs & Application-Date Retention',
+        body: 'Search across company names, your locally pasted JDs, and personal notes. Auto-cleanup is measured strictly from your application date (6 months default, or switch to 1 year / manual only) so post-deadline interviews stay protected.',
+        actionTip: 'You can also remove any individual entry anytime—with instant Undo.',
+      },
+      {
+        selector: '[data-archive-tour="exports"]',
+        title: '1-Click Local AI Prep & Export Priority',
+        body: 'Clicking "📋 Copy for AI Prep" or exporting Markdown / CSV automatically prioritizes your locally saved full JD, and gracefully falls back to structured facts if none was pasted—ready for Claude, Antigravity, Cursor, or ChatGPT.',
+        actionTip: 'Click "📖 Archive Guide" above anytime to replay this walkthrough.',
+      },
+    ],
+  },
+};
+
 let currentIdx = 0;
+let activeTourMode = 'main'; // 'main' | 'archive'
 let activeEl = null;
 let overlayEl = null;
 let popoverEl = null;
@@ -280,13 +339,13 @@ function renderWelcome() {
 }
 
 function renderStep(idx) {
-  if (idx === 0) {
+  if (activeTourMode === 'main' && idx === 0) {
     renderWelcome();
     return;
   }
 
   const lang = getLangFn();
-  const copy = TOUR_COPY[lang] || TOUR_COPY.zh;
+  const copy = activeTourMode === 'archive' ? ARCHIVE_TOUR_COPY[lang] || ARCHIVE_TOUR_COPY.zh : TOUR_COPY[lang] || TOUR_COPY.zh;
   const steps = copy.steps;
   const step = steps[idx - 1];
   if (!step) {
@@ -311,6 +370,7 @@ function renderStep(idx) {
   target.classList.add('tour-spotlight');
 
   const isLast = idx === steps.length;
+  const disablePrev = activeTourMode === 'archive' && idx === 1;
 
   popoverEl.innerHTML = `
     <div class="tour-step-meta">
@@ -321,7 +381,7 @@ function renderStep(idx) {
     <p class="tour-body">${step.body}</p>
     <p class="tour-tip">${step.actionTip}</p>
     <div class="tour-actions">
-      <button type="button" class="btn btn-sm" id="tourPrevBtn">${copy.prev}</button>
+      <button type="button" class="btn btn-sm" id="tourPrevBtn" ${disablePrev ? 'disabled' : ''}>${copy.prev}</button>
       <button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${isLast ? copy.finish : copy.next}</button>
     </div>
   `;
@@ -331,7 +391,8 @@ function renderStep(idx) {
 
   document.getElementById('tourSkipBtn').addEventListener('click', endTour);
   document.getElementById('tourPrevBtn').addEventListener('click', () => {
-    if (currentIdx > 0) {
+    const minIdx = activeTourMode === 'archive' ? 1 : 0;
+    if (currentIdx > minIdx) {
       currentIdx -= 1;
       renderStep(currentIdx);
     }
@@ -368,6 +429,7 @@ export function configureTour({ getLang, onLanguageChange }) {
 
 export function startTour() {
   ensureElements();
+  activeTourMode = 'main';
   isOpen = true;
   currentIdx = 0;
   renderStep(0);
@@ -376,7 +438,19 @@ export function startTour() {
   window.addEventListener('scroll', handleResizeOrScroll, { passive: true });
 }
 
+export function startArchiveTour() {
+  ensureElements();
+  activeTourMode = 'archive';
+  isOpen = true;
+  currentIdx = 1;
+  renderStep(1);
+  window.addEventListener('keydown', handleKeydown);
+  window.addEventListener('resize', handleResizeOrScroll);
+  window.addEventListener('scroll', handleResizeOrScroll, { passive: true });
+}
+
 export function endTour() {
+  const finishedMode = activeTourMode;
   isOpen = false;
   clearHighlight();
   if (overlayEl) overlayEl.classList.add('hidden');
@@ -388,7 +462,11 @@ export function endTour() {
   window.removeEventListener('resize', handleResizeOrScroll);
   window.removeEventListener('scroll', handleResizeOrScroll);
   try {
-    localStorage.setItem(TOUR_STORAGE_KEY, '1');
+    if (finishedMode === 'archive') {
+      localStorage.setItem(ARCHIVE_TOUR_STORAGE_KEY, '1');
+    } else {
+      localStorage.setItem(TOUR_STORAGE_KEY, '1');
+    }
   } catch (_) {}
 }
 
@@ -399,4 +477,14 @@ export function maybeStartTourOnFirstVisit() {
   setTimeout(() => {
     startTour();
   }, 240);
+}
+
+export function maybeStartArchiveTourOnFirstVisit() {
+  if (isOpen) return;
+  try {
+    if (localStorage.getItem(ARCHIVE_TOUR_STORAGE_KEY) === '1') return;
+  } catch (_) {}
+  setTimeout(() => {
+    if (!isOpen) startArchiveTour();
+  }, 200);
 }

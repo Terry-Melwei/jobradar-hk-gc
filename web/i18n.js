@@ -194,8 +194,9 @@ export const UI_TEXT = {
       '提示：该岗位使用 Workday 系统，每周六下午（香港时间约 13:00–18:00）常有例行维护导致短暂打不开，非链接失效，稍后刷新即可。',
     fallbackLink: '企业官网主入口备用 ↗',
     footer1:
-      '<strong>公益与免责声明</strong>：JobRadar HK/GC 为免费、MIT 开源的非商业求职工具——无付费墙、无广告、无赞助打赏，不收集个人简历与账号数据，申请进度与备注仅保存在你的本机浏览器。',
-    footer2: '所有岗位直连企业官方或公开校招入口，请以雇主官网最新截止时间及签证/资格口径为准。',
+      '<strong>公益与合规声明</strong>：JobRadar HK/GC 为免费、MIT 开源的非商业求职索引工具——无付费墙、无广告、无赞助打赏，不托管雇主受版权保护的完整 JD 文案，不收集个人简历与账号数据，申请进度、自贴 JD 与备注仅保存在你的本机浏览器。',
+    footer2:
+      '所有岗位直连企业官方或公开校招入口，请以雇主官网最新截止时间及签证/资格口径为准。若任何雇主不希望被收录，请通过 GitHub Issue 或联系维护者，我们将在 24 小时内移除并加入永久排除名单。',
     byokTitle: 'AI 深度诊断 (BYOK · 可选)',
     byokClose: '关闭',
     byokRun: '运行 1v1 诊断',
@@ -223,9 +224,26 @@ export const UI_TEXT = {
     toastLangSwitched: '已切换为：简中为主，辅以英文',
     navRadar: '岗位雷达',
     navArchive: (n) => `已投存档 (${n})`,
-    archiveBannerTitle: '已投递岗位 JD 存档（防下架保险箱）',
+    archiveBannerTitle: '已投递岗位本地存档（防下架备忘箱）',
     archiveBannerDesc:
-      '只要你在岗位雷达点击「✅ 已申请」或「🎯 笔面试中」，系统就会自动在本地浏览器保全该岗位的完整 JD、要求与技能关键词。几周后收到面试通知时，哪怕官网链接已经关闭下架，也可以随时回来翻看，或一键导出 Markdown / CSV 发给你自己的本地 AI 做面试准备。',
+      '合规说明：并非每一个岗位都自带完整官网 JD——受企业官网数据保护与平台条款限制，本站仅收录客观结构化要素与直达链接，不抓取和托管雇主原文。点击「✅ 已申请」或「🎯 笔面试中」后，建议顺手将官网 JD 复制粘贴到对应卡片中（仅保存在你的本机浏览器），日后即便官网下架也能随时回查，并在「复制给 AI 备面」及导出 Markdown / CSV 时自动带出。',
+    archiveGuideBtn: '📖 存档操作指引',
+    archiveFullJdBadge: '已本机保全完整 JD',
+    archiveStructuredJdBadge: '仅含结构化要点 · 可自贴原文',
+    archiveDetailStructuredTitle: '1. 结构化客观要素速览',
+    archiveDetailUserJdTitle: '2. 本地完整 JD 备忘（可从官网粘贴，仅存本机浏览器）',
+    archiveUserJdNotice:
+      '受部分企业官网数据保护与访问限制影响，本站不抓取其完整 JD 原文；如需防止日后下架，建议投递时顺手从官网复制粘贴到此处，仅保存在你的本机浏览器。',
+    archiveUserJdPlaceholder:
+      '网申时可顺手将官网完整 JD 职责与要求粘贴在此处，点击「保存 JD」后将仅保存在本机浏览器，并在「复制给 AI 备面」及导出 Markdown / CSV 时优先带出...',
+    archiveSaveJdBtn: '保存 JD',
+    archiveJdSavedCount: (n) =>
+      n > 0
+        ? `已本机保存 ${n} 字（仅存本机浏览器，导出与 AI 备面优先使用）`
+        : '尚未粘贴官网原文（当前导出将自动使用上方结构化要点）',
+    archiveToastJdSaved: '已在本机浏览器保存完整 JD（导出与 AI 备面将自动优先使用）',
+    archiveToastJdCleared: '已清空该岗位的自贴 JD，已切换回结构化要点',
+    archiveDetailNotesTitle: '3. 个人备注（仅保存在本机浏览器）',
     archiveRetentionLabel: '自动清理周期',
     retentionOpts: {
       '180d': '投递满 6 个月自动清理（默认）',
@@ -239,15 +257,15 @@ export const UI_TEXT = {
     archiveExportCsv: '📊 导出 Excel (CSV)',
     archiveExportJson: '💾 备份存档 (JSON)',
     archiveEmptyTitle: '已投存档还是空的',
-    archiveEmptySub: '在「岗位雷达」点击任意岗位的「✅ 已申请」后，其完整 JD 与要求就会自动收录到这里，不受日后官网下架影响。',
-    archiveClosedBadge: '官网已下架 · JD 已本地保全',
+    archiveEmptySub: '在「岗位雷达」点击任意岗位的「✅ 已申请」后，其结构化要点会自动收录到这里；你也可以顺手粘贴官网完整 JD 仅存于本机浏览器。',
+    archiveClosedBadge: '官网已下架 · 存档已保留',
     archiveOpenBadge: '官网仍在招',
     archiveAppliedOn: (d) => `投递于 ${d}`,
     archiveKeepUntil: (d) => (d ? `自动保留至 ${d}` : '永久保留（仅手动删除）'),
     archiveCopyAi: '📋 复制给 AI 备面',
     archiveRemove: '移出存档',
     archivePortalLink: '原官网链接 ↗',
-    archiveToastAdded: (lbl) => `已保存为「${lbl}」并自动收录完整 JD 至已投存档`,
+    archiveToastAdded: (lbl) => `已保存为「${lbl}」并收录至已投存档（可在存档中自贴官网完整 JD）`,
     archiveToastCopiedAi: '已复制完整 JD 与备面提示词，可直接粘贴给你的本地 AI',
     archiveToastRemoved: '已从已投存档中移除（可点右侧撤销）',
     archiveToastPruned: (n) => `已按保留周期自动清理 ${n} 条超期旧存档`,
@@ -390,9 +408,9 @@ export const UI_TEXT = {
       'Note: Workday portals run weekly maintenance every Saturday afternoon (~13:00–18:00 HKT). If you see a maintenance page, the link is still valid—please retry later.',
     fallbackLink: 'Official Careers Home ↗',
     footer1:
-      '<strong>Open-Source & Non-Commercial Notice</strong>: JobRadar HK/GC is a 100% free, MIT-licensed public-good tool with zero paywalls, zero ads, and zero donations. Your resume, progress, and notes stay strictly in your local browser.',
+      '<strong>Open-Source, Non-Commercial & Copyright Notice</strong>: JobRadar HK/GC is a 100% free, MIT-licensed non-commercial job index with zero paywalls, zero ads, and zero donations. We do not host copyrighted verbatim employer JDs or collect personal data—your progress, pasted JDs, and notes stay strictly in your local browser.',
     footer2:
-      'All links point directly to official employer or campus portals. Always verify final deadlines and visa/NOL eligibility on the employer site.',
+      'All links point directly to official employer portals; always verify deadlines and visa/NOL rules on the employer site. Employers wishing to opt out may open a GitHub Issue or contact maintainers for removal and permanent exclusion within 24 hours.',
     byokTitle: 'AI 1-on-1 Diagnosis (BYOK · Optional)',
     byokClose: 'Close',
     byokRun: 'Run 1-on-1 Review',
@@ -422,9 +440,26 @@ export const UI_TEXT = {
     toastLangSwitched: 'Switched to English',
     navRadar: 'Job Radar',
     navArchive: (n) => `Applied Archive (${n})`,
-    archiveBannerTitle: 'Applied Job JD Vault (Protected Against Closed Links)',
+    archiveBannerTitle: 'Applied Job Local Archive (Protected Against Closed Links)',
     archiveBannerDesc:
-      'Whenever you click "✅ Applied" or "🎯 Interviewing", we automatically save a complete local snapshot of the job description, requirements, and skills in your browser. Weeks later when an interview invite arrives—even if the official posting is gone—you can review it here or export Markdown / CSV for your own local AI.',
+      'Compliance Note: Not every listing comes with a full verbatim JD—to respect employer data protection and website terms, JobRadar indexes objective structured facts and direct official links only. After clicking "✅ Applied" or "🎯 Interviewing", you can paste the official JD into each archived card (stored strictly in your local browser) so closed links never disrupt interview prep, and it will be prioritized in "Copy for AI Prep" and Markdown / CSV exports.',
+    archiveGuideBtn: '📖 Archive Guide',
+    archiveFullJdBadge: 'Full JD Saved Locally',
+    archiveStructuredJdBadge: 'Structured Brief · Paste JD Locally',
+    archiveDetailStructuredTitle: '1. Structured Role Snapshot',
+    archiveDetailUserJdTitle: '2. Local Full JD Vault (Paste from Official Portal · Stored Locally Only)',
+    archiveUserJdNotice:
+      'To respect employer data protection and website terms, JobRadar does not scrape verbatim job descriptions. To protect against future link takedowns, paste the official JD here when applying—it stays strictly in your local browser.',
+    archiveUserJdPlaceholder:
+      'Paste the official job description & requirements here when applying. Click "Save JD" to store it strictly in your local browser—it will be automatically prioritized in "Copy for AI Prep" and Markdown / CSV exports...',
+    archiveSaveJdBtn: 'Save JD',
+    archiveJdSavedCount: (n) =>
+      n > 0
+        ? `Saved locally (${n} chars · browser only, prioritized in AI prep & exports)`
+        : 'No full JD pasted yet (exports fall back to structured brief above)',
+    archiveToastJdSaved: 'Full JD saved locally in your browser (prioritized in AI prep & exports)',
+    archiveToastJdCleared: 'Cleared local JD; reverted to structured brief',
+    archiveDetailNotesTitle: '3. Personal Notes (Stored Locally Only)',
     archiveRetentionLabel: 'Auto-Clean Policy',
     retentionOpts: {
       '180d': 'Auto-clean 6 months after applying (Default)',
@@ -438,15 +473,15 @@ export const UI_TEXT = {
     archiveExportCsv: '📊 Export CSV',
     archiveExportJson: '💾 Backup JSON',
     archiveEmptyTitle: 'Your Applied Archive is empty',
-    archiveEmptySub: 'Click "✅ Applied" on any role in Job Radar to automatically preserve its full JD and requirements locally here.',
-    archiveClosedBadge: 'Listing Closed · JD Preserved',
+    archiveEmptySub: 'Click "✅ Applied" on any role in Job Radar to record its structured brief here; you can also paste the full official JD strictly into your local browser.',
+    archiveClosedBadge: 'Listing Closed · Snapshot Saved',
     archiveOpenBadge: 'Still Open',
     archiveAppliedOn: (d) => `Applied ${d}`,
     archiveKeepUntil: (d) => (d ? `Auto-kept until ${d}` : 'Kept forever (manual delete)'),
     archiveCopyAi: '📋 Copy for AI Prep',
     archiveRemove: 'Remove',
     archivePortalLink: 'Original Link ↗',
-    archiveToastAdded: (lbl) => `Saved as "${lbl}" & archived full JD locally`,
+    archiveToastAdded: (lbl) => `Saved as "${lbl}" & added to Applied Archive (paste full JD locally anytime)`,
     archiveToastCopiedAi: 'Copied full JD + interview prep prompt for your local AI',
     archiveToastRemoved: 'Removed from Applied Archive (click Undo to restore)',
     archiveToastPruned: (n) => `Auto-cleaned ${n} expired archive entries per retention setting`,
@@ -595,18 +630,9 @@ export function formatJobDetails(job, lang = 'zh') {
     .map((d) => (d === 'undergrad' ? 'Undergraduate' : d === 'master' ? "Master's / MBA" : 'PhD'))
     .join(' / ');
 
-  // Extract genuine English ATS snippet if present in summary_what_you_do
-  let enSnippet = '';
-  const m = String(job.summary_what_you_do || '').match(/(?:官网摘要|官方 JD 摘要)：\s*(.+)$/);
-  if (m && !/[\u4e00-\u9fff]/.test(m[1])) {
-    enSnippet = m[1].trim();
-  }
+  const summary = `${company} is hiring for ${role} in ${loc} (${mode}) within ${track}. Key focus skills: ${skills}. View full official details on the employer portal.`;
 
-  const summary = enSnippet
-    ? `${company} (${loc}, ${mode}) — ${enSnippet}`
-    : `${company} is hiring for ${role} in ${loc} (${mode}) within ${track}. Core focus areas & skills: ${skills}.`;
-
-  const overview = `${company} — Verified official opening in ${track} (${loc}). Sourced directly from the employer's official ATS / careers portal.`;
+  const overview = `${company} — Direct official opening index in ${track} (${loc}). Objective structured metadata only; full text lives on the employer portal.`;
 
   const visaMap = {
     open_or_nol_ok: 'Open to eligible candidates / HK NOL supported (confirm on portal)',

@@ -24,7 +24,7 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-26T15:49:38+08:00` ｜ 当前已核验在招岗位：**59** 个
+> 最后自动更新（HKT）：`2026-12-27T12:39:12+08:00` ｜ 当前已核验在招岗位：**60** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
@@ -74,6 +74,7 @@
 | **Point72（顶级多策略对冲基金）** | 2027 Asia Summer Internship - Investment Services (Hong Kong / Singapore) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/point72/jobs/8931689002) |
 | **Qube Research & Technologies (QRT)** | 2027 – Internship, Data Scientist | 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002) |
 | **Schonfeld Strategic Advisors** | 2027 Core Operations Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8346893) |
+| **Schonfeld Strategic Advisors** | 2027 Enterprise Data Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8356741) |
 | **Stripe** | Financial Data Analyst Intern, Technical Operations | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://stripe.com/jobs/search?gh_jid=8186442) |
 | **Virtu Financial** | 2027 Internship - Quantitative Researcher (PhD) | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/7617953002) |
 | **Virtu Financial** | 2027 Internship - Quantitative Trading | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/5208637002) |
@@ -111,7 +112,13 @@
 
 ---
 
-## 🛡️ 公益合规与免责声明
+## 🛡️ 公益合规、版权边界与雇主退出声明 / Compliance & Employer Opt-Out
 
 - **非商业公益性质**：本项目以 MIT 协议完全开源，**永久免费，不设付费墙、不投放广告、不接受商业赞助或打赏、不收集用户简历或个人账号数据**。
-- **信息准确性**：所有岗位均指向企业官方或公开校招入口，并定期进行自动化探活与截止日校验；但企业可能随时提前关闭滚动招聘，具体申请资格、签证政策（含香港非本地生 NOL 适用性）请一律以雇主官网及高校就业中心最新口径为准。
+- **零版权风险与零限流边界**：
+  - 本站仅作为直连企业官方网申页的**公开求职索引**，仅对官方公开 Job Board API（Greenhouse / Lever / Ashby / SmartRecruiters）做轻量礼貌索引，**不抓取 Workday 等站点的单岗详情原文，不在公开仓库或静态网页中托管和分发雇主受版权保护的完整 JD 原文逐字稿**；遇 HTTP 429、维护页或反爬保护立即跳过，绝不重试绕过。
+  - 若求职者希望在面试前保留完整 JD 防止日后官网下架，可在网页「已投存档」中手动粘贴并保存——该内容**仅存储在用户自己的本机浏览器（`localStorage`）中**，绝不上传至任何服务器。
+- **雇主退出机制（24 小时移除）**：若任何雇主或机构不希望其公开招聘链接被本项目收录，请随时通过 **[GitHub Issue](https://github.com/Terry-Melwei/jobradar-hk-gc/issues/new)** 或联系维护者告知，我们将在 **24 小时内**移除相关链接并加入永久排除名单。
+- **信息准确性**：所有岗位均指向企业官方或公开校招入口，具体申请资格、截止时间及签证政策（含香港非本地生 NOL 适用性）请一律以雇主官网最新口径为准。
+
+> **English Notice**: JobRadar HK/GC is a 100% free, MIT-licensed, non-commercial job index linking directly to official employer portals. We do **not** scrape or host copyrighted verbatim employer job descriptions; only objective structured facts are indexed in this public repository. Any employer wishing to opt out may open a GitHub Issue or contact the maintainer for removal and permanent exclusion within **24 hours**.

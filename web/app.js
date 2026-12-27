@@ -9,7 +9,13 @@ import {
 } from './matcher.js';
 import { extractResumeProfile, formatAutoFilledLabels, parseResumeFile } from './resume-parser.js';
 import { getPresets, loadByokConfig, runByokDiagnosis, saveByokConfig } from './byok.js';
-import { configureTour, maybeStartTourOnFirstVisit, startTour } from './tour.js';
+import {
+  configureTour,
+  maybeStartArchiveTourOnFirstVisit,
+  maybeStartTourOnFirstVisit,
+  startArchiveTour,
+  startTour,
+} from './tour.js';
 import {
   formatCompany,
   formatJobDetails,
@@ -32,7 +38,9 @@ import {
   exportArchiveToCsv,
   exportArchiveToMarkdown,
   formatSingleJobForAiPrep,
+  getArchivedFullJd,
   pruneExpiredArchive,
+  setArchiveUserJd,
   upsertArchiveEntry,
 } from './archive.js';
 
@@ -250,6 +258,7 @@ function applyStaticTranslations() {
   updateArchiveNavBadge();
   document.getElementById('archiveBannerTitle').textContent = t.archiveBannerTitle;
   document.getElementById('archiveBannerDesc').textContent = t.archiveBannerDesc;
+  document.getElementById('startArchiveTourBtn').textContent = t.archiveGuideBtn;
   document.getElementById('archiveSearchInput').placeholder = t.archiveSearchPlaceholder;
   document.getElementById('archiveRetentionLabel').textContent = t.archiveRetentionLabel;
   document.getElementById('archiveRetentionHint').textContent = t.archiveRetentionHint;
@@ -324,6 +333,7 @@ function switchMainView(view) {
   document.getElementById('archiveView').classList.toggle('hidden', state.activeView !== 'archive');
   if (state.activeView === 'archive') {
     renderArchiveView();
+    maybeStartArchiveTourOnFirstVisit();
   }
 }
 
@@ -367,7 +377,7 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
   const t = getText(state.lang);
   let finalToast = toastLabel;
 
-  // Auto-capture immutable JD snapshot whenever user marks Applied or Interviewing
+  // Auto-capture structured snapshot whenever user marks Applied or Interviewing
   if (patch.status === 'applied' || patch.status === 'in_progress') {
     const job = (state.feed?.jobs || []).find((j) => j.id === jobId) || state.archive[jobId];
     if (job) {
@@ -869,6 +879,8 @@ function getSortedArchiveEntries() {
           item.location,
           item.summary_what_you_do,
           item.requirements_detail,
+          item.user_jd_text,
+          item.full_jd_text,
           item.notes,
           ...(item.skills_required || []),
         ]
@@ -913,6 +925,7 @@ function renderArchiveView() {
       const isLive = liveIdSet.has(entry.id);
       const url = safeUrl(entry.apply_url);
       const copy = formatJobDetails(entry, lang);
+      const jd = getArchivedFullJd(entry, lang);
       const companyDisp = formatCompany(entry.company, lang);
       const roleDisp = formatRoleTitle(entry.role_title, lang);
       const trackDisp = formatTrack(entry.track, lang);
@@ -922,6 +935,12 @@ function renderArchiveView() {
       const appliedDate = String(entry.applied_at || '').slice(0, 10);
       const keepUntil = computeArchiveExpiryDate(entry.applied_at, state.archiveSettings.retention);
 
+      const jdSourceBadge = jd.isUserSavedFullJd
+        ? `<span class="badge-full-jd">${escapeHtml(t.archiveFullJdBadge)}</span>`
+        : `<span class="badge-structured-jd">${escapeHtml(t.archiveStructuredJdBadge)}</span>`;
+
+      const savedUserJd = String(entry.user_jd_text || entry.full_jd_text || '').trim();
+
       const portalBadge = isLive
         ? `<span class="badge-live">${escapeHtml(t.archiveOpenBadge)}</span>`
         : `<span class="badge-preserved">${escapeHtml(t.archiveClosedBadge)}</span>`;
@@ -929,6 +948,10 @@ function renderArchiveView() {
       const statusBadge = `<span class="active-status-tag st-${escapeHtml(entry.status)}">${escapeHtml(
         t.activeStatusLabels[entry.status] || t.activeStatusLabels.applied
       )}</span>`;
+
+      const skillsPills = (entry.skills_required || [])
+        .map((s) => `<span class="pill-match">${escapeHtml(s)}</span>`)
+        .join('');
 
       return `
         <article class="job-card archive-card" data-archive-id="${escapeHtml(entry.id)}">
@@ -938,6 +961,7 @@ function renderArchiveView() {
               <span class="role-title">${escapeHtml(roleDisp)}</span>
             </div>
             <div class="archive-badges">
+              ${jdSourceBadge}
               ${portalBadge}
               ${statusBadge}
             </div>
@@ -971,20 +995,22 @@ function renderArchiveView() {
           </div>
 
           <div class="details-panel ${isOpen ? 'open' : ''}">
-            <div class="detail-box">
-              <h4>${escapeHtml(t.detailHeaders[0])}</h4>
-              <p>${escapeHtml(copy.summary)}</p>
-            </div>
-            <div class="detail-box">
-              <h4>${escapeHtml(t.detailHeaders[1])}</h4>
-              <p>${escapeHtml(copy.overview)}</p>
+            <div class="detail-box full-span">
+              <h4>${escapeHtml(t.archiveDetailStructuredTitle)}</h4>
+              ${skillsPills ? `<div class="match-row" style="margin:0 0 8px;">${skillsPills}</div>` : ''}
+              <p>${escapeHtml(copy.summary)}\n\n${escapeHtml(copy.requirements)}</p>
             </div>
             <div class="detail-box full-span">
-              <h4>${escapeHtml(t.detailHeaders[2])}</h4>
-              <p>${escapeHtml(copy.requirements)}</p>
+              <h4>${escapeHtml(t.archiveDetailUserJdTitle)}</h4>
+              <p class="archive-jd-notice">${escapeHtml(t.archiveUserJdNotice)}</p>
+              <textarea class="jd-paste-area" data-arch-role="user-jd" rows="7" placeholder="${escapeHtml(t.archiveUserJdPlaceholder)}">${escapeHtml(savedUserJd)}</textarea>
+              <div class="notes-footer">
+                <span>${escapeHtml(t.archiveJdSavedCount(savedUserJd.length))}</span>
+                <button type="button" class="btn btn-sm btn-primary" data-arch-action="save-jd">${escapeHtml(t.archiveSaveJdBtn)}</button>
+              </div>
             </div>
             <div class="detail-box full-span">
-              <h4>${escapeHtml(t.detailHeaders[5].replace(/^6\./, '4.'))}</h4>
+              <h4>${escapeHtml(t.archiveDetailNotesTitle)}</h4>
               <textarea class="notes-area" data-arch-role="notes" placeholder="${escapeHtml(t.notesPlaceholder)}">${escapeHtml(entry.notes || '')}</textarea>
               <div class="notes-footer">
                 <span>${escapeHtml(t.archiveAppliedOn(appliedDate))}</span>
@@ -1047,6 +1073,20 @@ function attachArchiveCardListeners(list) {
       else state.archiveExpandedIds.add(id);
       renderArchiveView();
     });
+
+    const jdArea = card.querySelector('[data-arch-role="user-jd"]');
+    const saveUserJd = (forceToast = false) => {
+      const prevJd = String(entry.user_jd_text || entry.full_jd_text || '').trim();
+      const nextJd = String(jdArea.value || '').trim();
+      if (!forceToast && nextJd === prevJd) return;
+      state.archive = setArchiveUserJd(state.archive, id, nextJd);
+      saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+      state.archiveExpandedIds.add(id);
+      renderArchiveView();
+      showToast(nextJd ? t.archiveToastJdSaved : t.archiveToastJdCleared);
+    };
+    jdArea.addEventListener('blur', () => saveUserJd(false));
+    card.querySelector('[data-arch-action="save-jd"]').addEventListener('click', () => saveUserJd(true));
 
     const notesArea = card.querySelector('[data-arch-role="notes"]');
     const saveNotes = () => {
@@ -1192,6 +1232,10 @@ function bindGlobalEvents() {
   document.getElementById('startTourBtn').addEventListener('click', () => {
     if (state.activeView !== 'radar') switchMainView('radar');
     startTour();
+  });
+  document.getElementById('startArchiveTourBtn').addEventListener('click', () => {
+    if (state.activeView !== 'archive') switchMainView('archive');
+    startArchiveTour();
   });
 
   // In-page Contribute Modal

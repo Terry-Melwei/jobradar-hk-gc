@@ -129,7 +129,8 @@ def main() -> int:
     seen_keys: set[str] = set()
     seen_reqs: set[str] = set()
 
-    # Curated takes priority over raw ATS for richer Chinese 6-module descriptions
+    # Curated takes priority over raw ATS for richer structured metadata.
+    # Defensively strip any verbatim JD fields so public JSON contains objective facts only.
     for job in curated + ats:
         u = norm_url(job.get("apply_url", ""))
         k = norm_key(job)
@@ -140,11 +141,13 @@ def main() -> int:
         seen_keys.add(k)
         if rq:
             seen_reqs.add(rq)
-        if is_expired(job, today_str):
-            expired_archive.append(job)
+
+        clean_job = {key: val for key, val in job.items() if key not in ("full_jd_text", "has_full_jd")}
+        if is_expired(clean_job, today_str):
+            expired_archive.append(clean_job)
         else:
-            job["is_active"] = True
-            merged.append(job)
+            clean_job["is_active"] = True
+            merged.append(clean_job)
 
     # Sort: upcoming fixed deadline first, then base_quality_score desc, then company
     def sort_key(j: dict[str, Any]) -> tuple[int, str, int, str]:
@@ -176,7 +179,10 @@ def main() -> int:
         out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     update_readme(merged, generated_at)
-    print(f"Built canonical feed: {len(merged)} active jobs across {companies_count} companies ({len(expired_archive)} archived).")
+    print(
+        f"Built canonical feed: {len(merged)} active jobs across {companies_count} companies "
+        f"(objective structured facts only, {len(expired_archive)} expired archived)."
+    )
     return 0
 
 
