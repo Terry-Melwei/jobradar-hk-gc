@@ -24,7 +24,7 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-26T15:49:38+08:00` ｜ 当前已核验在招岗位：**59** 个
+> 最后自动更新（HKT）：`2026-12-27T12:44:33+08:00` ｜ 当前已核验在招岗位：**59** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
@@ -48,7 +48,6 @@
 | **Deloitte China（德勤中国）** | 2027 Graduate Program (Consulting / Tax / Audit) | 管理与战略咨询 | 应届全职 | 香港/内地 | 滚动招满即止 | [Apply](https://www.deloitte.com/cn/en/careers/explore-your-fit/students/graduate-program.html) |
 | **Jane Street** | Strategy and Product Internship, Hong Kong (May–August 2027) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://www.janestreet.com/join-jane-street/position/8630713002/) |
 | **Jane Street** | Sales and Trading Internship, Hong Kong (May–August 2027) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://www.janestreet.com/join-jane-street/position/8630687002/) |
-| **L'Oréal（欧莱雅）** | Singapore Management Trainee 2027 (SeedZ MT Programme) | 跨国企业管培/商分/财务 | 应届全职 | 新加坡/APAC | 滚动审核（预计 2027 年 1 月中旬 AC） | [Apply](https://careers.loreal.com/en/job/singapore/singapore-management-trainee-2027/3456/47253891392) |
 | **Man Group（英仕曼集团）** | Quant Research Analyst Intern | 买方投研与一级市场 | 日常实习 | 上海 | 滚动招满即止 | [Apply](https://job-boards.eu.greenhouse.io/mangroup/jobs/4982410101) |
 | **Marshall Wace** | Quant Developer Intern - Hong Kong 2027 | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002) |
 | **Millennium（千禧年基金）** | 2027 Marketing and Communications Intern, Hong Kong | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://campusjobs.mlp.com/careers/job/755959495059) |
@@ -74,6 +73,7 @@
 | **Point72（顶级多策略对冲基金）** | 2027 Asia Summer Internship - Investment Services (Hong Kong / Singapore) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/point72/jobs/8931689002) |
 | **Qube Research & Technologies (QRT)** | 2027 – Internship, Data Scientist | 买方投研与一级市场 | 日常实习 | 香港 / 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002) |
 | **Schonfeld Strategic Advisors** | 2027 Core Operations Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8346893) |
+| **Schonfeld Strategic Advisors** | 2027 Enterprise Data Intern | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/schonfeld/jobs/8356741) |
 | **Stripe** | Financial Data Analyst Intern, Technical Operations | 科技/AI战略与商分 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://stripe.com/jobs/search?gh_jid=8186442) |
 | **Virtu Financial** | 2027 Internship - Quantitative Researcher (PhD) | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/7617953002) |
 | **Virtu Financial** | 2027 Internship - Quantitative Trading | 买方投研与一级市场 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/5208637002) |

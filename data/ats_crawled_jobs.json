@@ -1,9 +1,14 @@
 {
   "schema_version": 2,
-  "crawled_at": "2026-12-26T15:20:43+08:00",
-  "companies_attempted": 26,
-  "companies_failed": 0,
-  "errors": [],
+  "crawled_at": "2026-12-27T12:44:21+08:00",
+  "companies_attempted": 27,
+  "companies_failed": 1,
+  "errors": [
+    {
+      "company": "Oliver Wyman / MMC",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    }
+  ],
   "jobs": [
     {
       "id": "marshall-wace__investment-and-trading-intern__item__intern_daily",
@@ -37,8 +42,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -51,7 +56,9 @@
       "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002",
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "marshall-wace__technology-intern-hong-kong-2027__item__intern_daily",
@@ -84,8 +91,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -98,7 +105,9 @@
       "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002",
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "marshall-wace__technology-intern-2027-singapore__apac__intern_daily",
@@ -131,8 +140,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -145,341 +154,9 @@
       "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002",
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002"
-      ]
-    },
-    {
-      "id": "virtu-financial__2027-internship-quantitative-resea__apac__intern_daily",
-      "company": "Virtu Financial",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 Internship - Quantitative Researcher (PhD)",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "新加坡/APAC",
-      "locations": [
-        "新加坡/APAC"
       ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027,
-        2028
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "unknown",
-      "skills_required": [
-        "Python",
-        "Data Analysis"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Virtu Financial（新加坡/APAC）担任 2027 Internship - Quantitative Researcher (PhD)，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is an industry-leading financial technology firm that operates both proprietary trading and client-facing businesses in the global financial marketplace. Our cutting edge, proprietary technology is core to everything we do. We trade in over 35...",
-      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/7617953002",
-      "source_urls": [
-        "https://job-boards.greenhouse.io/virtu/jobs/7617953002"
-      ]
-    },
-    {
-      "id": "virtu-financial__2027-internship-quantitative-tradi__apac__intern_daily",
-      "company": "Virtu Financial",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 Internship - Quantitative Trading",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "新加坡/APAC",
-      "locations": [
-        "新加坡/APAC"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027,
-        2028
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "unknown",
-      "skills_required": [
-        "Python",
-        "SQL",
-        "Fixed Income"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Virtu Financial（新加坡/APAC）担任 2027 Internship - Quantitative Trading，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is an industry-leading financial technology firm that operates both proprietary trading and client-facing businesses in the global financial marketplace. Our cutting edge, proprietary technology is core to everything we do. We trade in over 35...",
-      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/5208637002",
-      "source_urls": [
-        "https://job-boards.greenhouse.io/virtu/jobs/5208637002"
-      ]
-    },
-    {
-      "id": "virtu-financial__virtu-execution-services-ves-elect__item__junior",
-      "company": "Virtu Financial",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage",
-      "track": "买方投研与一级市场",
-      "level": "junior",
-      "internship_type": "社招Junior",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Consulting"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Virtu Financial（香港）担任 Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is a leading financial firm that leverages cutting edge technology to deliver liquidity to the global markets and innovative, transparent trading solutions to our clients. As a market maker, Virtu provides deep liquidity that helps to create more...",
-      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/7098757002",
-      "source_urls": [
-        "https://job-boards.greenhouse.io/virtu/jobs/7098757002"
-      ]
-    },
-    {
-      "id": "virtu-financial__electronic-trading-support-special__apac__junior",
-      "company": "Virtu Financial",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Electronic Trading Support Specialist",
-      "track": "买方投研与一级市场",
-      "level": "junior",
-      "internship_type": "社招Junior",
-      "location": "新加坡/APAC",
-      "locations": [
-        "新加坡/APAC"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "unknown",
-      "skills_required": [
-        "Python",
-        "SQL",
-        "Equity Research"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Virtu Financial（新加坡/APAC）担任 Electronic Trading Support Specialist ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is a leading financial firm that leverages cutting-edge technology to deliver liquidity to the global markets and innovative, transparent trading solutions to our clients. As a market maker, Virtu provides deep liquidity that helps to create more...",
-      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/4929955002",
-      "source_urls": [
-        "https://job-boards.greenhouse.io/virtu/jobs/4929955002"
-      ]
-    },
-    {
-      "id": "jane-street__korea-trading-controls-specialist__item__junior",
-      "company": "Jane Street",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Korea Trading Controls Specialist",
-      "track": "买方投研与一级市场",
-      "level": "junior",
-      "internship_type": "社招Junior",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "Business Analysis",
-        "English"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Jane Street（香港）担任 Korea Trading Controls Specialist，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the Position We are looking for a Korea-focused Trading Controls Specialist to join our Hong Kong team. This person will focus on interpretation, design, and implementation of pre- and post-trade controls, whilst working with various internal teams to...",
-      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002",
-      "source_urls": [
-        "https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002"
-      ]
-    },
-    {
-      "id": "jane-street__sales-and-trading__item__junior",
-      "company": "Jane Street",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Sales and Trading",
-      "track": "买方投研与一级市场",
-      "level": "junior",
-      "internship_type": "社招Junior",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2028
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "Business Analysis",
-        "English"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Jane Street（香港）担任 Sales and Trading，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the position Our goal is to give you a real sense of what it's like to work at Jane Street full time while also providing a truly unparalleled educational experience. As an intern, you are paired with full-time employees who act as mentors,...",
-      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8630687002?gh_jid=8630687002",
-      "source_urls": [
-        "https://www.janestreet.com/join-jane-street/apply/8630687002?gh_jid=8630687002"
-      ]
-    },
-    {
-      "id": "jane-street__strategy-and-product__item__junior",
-      "company": "Jane Street",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Strategy and Product",
-      "track": "买方投研与一级市场",
-      "level": "junior",
-      "internship_type": "社招Junior",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2028
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Strategy"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Jane Street（香港）担任 Strategy and Product，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the Position SPs are versatile generalists who take a deeply analytical and strategic approach to solving Jane Street’s most pressing problems. They move across groups as firm priorities evolve, developing a holistic view of our business and driving...",
-      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002",
-      "source_urls": [
-        "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002"
-      ]
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "schonfeld-strategic__2027-equity-middle-office-intern__item__intern_daily",
@@ -516,8 +193,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -530,7 +207,9 @@
       "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346895",
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8346895"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "schonfeld-strategic__2027-systematic-coo-intern__item__intern_daily",
@@ -567,8 +246,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -581,7 +260,9 @@
       "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8244307",
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8244307"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "schonfeld-strategic__2027-core-operations-intern__apac__intern_daily",
@@ -619,8 +300,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -633,7 +314,516 @@
       "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346893",
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8346893"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "schonfeld-strategic__2027-enterprise-data-intern__apac__intern_daily",
+      "company": "Schonfeld Strategic Advisors",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Enterprise Data Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "Strategy",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Enterprise Data Intern，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：We are excited to offer an opportunity for exceptional individuals to join the internship program at Schonfeld. You’ll spend ten weeks with an experienced software engineering team within the Schonfeld Technology division where you will be immersed in the...",
+      "company_overview": "Schonfeld Strategic Advisors 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Schonfeld Strategic Advisors 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Schonfeld Strategic Advisors 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8356741",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/schonfeld/jobs/8356741"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "virtu-financial__2027-internship-quantitative-resea__apac__intern_daily",
+      "company": "Virtu Financial",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Internship - Quantitative Researcher (PhD)",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "Data Analysis"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Virtu Financial（新加坡/APAC）担任 2027 Internship - Quantitative Researcher (PhD)，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is an industry-leading financial technology firm that operates both proprietary trading and client-facing businesses in the global financial marketplace. Our cutting edge, proprietary technology is core to everything we do. We trade in over 35...",
+      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/7617953002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/virtu/jobs/7617953002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "virtu-financial__2027-internship-quantitative-tradi__apac__intern_daily",
+      "company": "Virtu Financial",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Internship - Quantitative Trading",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "SQL",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Virtu Financial（新加坡/APAC）担任 2027 Internship - Quantitative Trading，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is an industry-leading financial technology firm that operates both proprietary trading and client-facing businesses in the global financial marketplace. Our cutting edge, proprietary technology is core to everything we do. We trade in over 35...",
+      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/5208637002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/virtu/jobs/5208637002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "virtu-financial__virtu-execution-services-ves-elect__item__junior",
+      "company": "Virtu Financial",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Consulting"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Virtu Financial（香港）担任 Virtu Execution Services (“VES”): Electronic Trading Sales, Coverage ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is a leading financial firm that leverages cutting edge technology to deliver liquidity to the global markets and innovative, transparent trading solutions to our clients. As a market maker, Virtu provides deep liquidity that helps to create more...",
+      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/7098757002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/virtu/jobs/7098757002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "virtu-financial__electronic-trading-support-special__apac__junior",
+      "company": "Virtu Financial",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Electronic Trading Support Specialist",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "SQL",
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Virtu Financial（新加坡/APAC）担任 Electronic Trading Support Specialist ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Virtu is a leading financial firm that leverages cutting-edge technology to deliver liquidity to the global markets and innovative, transparent trading solutions to our clients. As a market maker, Virtu provides deep liquidity that helps to create more...",
+      "company_overview": "Virtu Financial 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Virtu Financial 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Virtu Financial 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/4929955002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/virtu/jobs/4929955002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "jane-street__korea-trading-controls-specialist__item__junior",
+      "company": "Jane Street",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Korea Trading Controls Specialist",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Jane Street（香港）担任 Korea Trading Controls Specialist，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the Position We are looking for a Korea-focused Trading Controls Specialist to join our Hong Kong team. This person will focus on interpretation, design, and implementation of pre- and post-trade controls, whilst working with various internal teams to...",
+      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002",
+      "source_urls": [
+        "https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "jane-street__sales-and-trading__item__junior",
+      "company": "Jane Street",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Sales and Trading",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Jane Street（香港）担任 Sales and Trading，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the position Our goal is to give you a real sense of what it's like to work at Jane Street full time while also providing a truly unparalleled educational experience. As an intern, you are paired with full-time employees who act as mentors,...",
+      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8630687002?gh_jid=8630687002",
+      "source_urls": [
+        "https://www.janestreet.com/join-jane-street/apply/8630687002?gh_jid=8630687002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "jane-street__strategy-and-product__item__junior",
+      "company": "Jane Street",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Strategy and Product",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Strategy"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Jane Street（香港）担任 Strategy and Product，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：About the Position SPs are versatile generalists who take a deeply analytical and strategic approach to solving Jane Street’s most pressing problems. They move across groups as firm priorities evolve, developing a holistic view of our business and driving...",
+      "company_overview": "Jane Street 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Jane Street 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Jane Street 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002",
+      "source_urls": [
+        "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "qube-research-techno__2027-internship-or-graduate-quanti__item__intern_daily",
+      "company": "Qube Research & Technologies (QRT)",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 – Internship or Graduate, Quantitative Research and Trading",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 上海",
+      "locations": [
+        "香港",
+        "上海",
+        "北京",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "AI Workflow"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 上海）担任 2027 – Internship or Graduate, Quantitative Research and Trading ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Penultimate or final-year students completing a bachelor’s, master’s or PhD degree Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across...",
+      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 上海 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "qube-research-techno__2027-internship-data-scientist__item__intern_daily",
+      "company": "Qube Research & Technologies (QRT)",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 – Internship, Data Scientist",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "Accounting",
+        "Strategy",
+        "Data Analysis",
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [
+        "⚠️ 偏好或要求硕士/博士高年级学历"
+      ],
+      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Scientist，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Final-year students working towards a Bachelor's, Master's or PhD Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset...",
+      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__2027-asia-summer-internship-invest__item__intern_summer",
@@ -671,8 +861,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -685,7 +875,9 @@
       "apply_url": "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002",
       "source_urls": [
         "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__2027-mi-data-research-ai-intern-ap__item__intern_daily",
@@ -721,8 +913,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -735,7 +927,9 @@
       "apply_url": "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002",
       "source_urls": [
         "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__2027-trader-intern-12-week-program__item__intern_daily",
@@ -770,8 +964,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -784,7 +978,9 @@
       "apply_url": "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002",
       "source_urls": [
         "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__corporate-access-intern__item__intern_daily",
@@ -817,128 +1013,26 @@
         "Business Analysis",
         "English"
       ],
-      "resume_direction": "数据/AI商业",
+      "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
       "risk_flags": [],
-      "summary_what_you_do": "在 Point72（香港）担任 Corporate Access Intern，聚焦「科技/AI战略与商分」方向核心项目与分析支持。 官网摘要：A Career with Point72’s Corporate Access Team Point72’s Corporate Access team is responsible for ensuring investment teams have the highest quality corporate access offering and services in support of their efforts to generate superior, risk-adjusted...",
-      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属行业：科技/AI战略与商分。",
+      "summary_what_you_do": "在 Point72（香港）担任 Corporate Access Intern，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：A Career with Point72’s Corporate Access Team Point72’s Corporate Access team is responsible for ensuring investment teams have the highest quality corporate access offering and services in support of their efforts to generate superior, risk-adjusted...",
+      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
       "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
       "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
       "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
       "apply_url": "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002",
       "source_urls": [
         "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002"
-      ]
-    },
-    {
-      "id": "qube-research-techno__2027-internship-or-graduate-quanti__item__intern_daily",
-      "company": "Qube Research & Technologies (QRT)",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 – Internship or Graduate, Quantitative Research and Trading",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "香港 / 上海",
-      "locations": [
-        "香港",
-        "上海",
-        "北京",
-        "新加坡/APAC"
       ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Python",
-        "AI Workflow"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 上海）担任 2027 – Internship or Graduate, Quantitative Research and Trading ，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Penultimate or final-year students completing a bachelor’s, master’s or PhD degree Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across...",
-      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 上海 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002",
-      "source_urls": [
-        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002"
-      ]
-    },
-    {
-      "id": "qube-research-techno__2027-internship-data-scientist__item__intern_daily",
-      "company": "Qube Research & Technologies (QRT)",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 – Internship, Data Scientist",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "香港 / 新加坡/APAC",
-      "locations": [
-        "香港",
-        "新加坡/APAC"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Python",
-        "Accounting",
-        "Strategy",
-        "Data Analysis",
-        "Equity Research"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [
-        "⚠️ 偏好或要求硕士/博士高年级学历"
-      ],
-      "summary_what_you_do": "在 Qube Research & Technologies (QRT)（香港 / 新加坡/APAC）担任 2027 – Internship, Data Scientist，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：Programme duration: 3–6 months, starting in 2027 Who qualifies: Final-year students working towards a Bachelor's, Master's or PhD Qube Research & Technologies (QRT) is a global quantitative and systematic investment manager operating across liquid asset...",
-      "company_overview": "Qube Research & Technologies (QRT) 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 Qube Research & Technologies (QRT) 在 香港 / 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Qube Research & Technologies (QRT) 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002",
-      "source_urls": [
-        "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002"
-      ]
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "imc-trading__quantitative-trader-equities-live__item__junior",
@@ -972,8 +1066,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -986,7 +1080,9 @@
       "apply_url": "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101",
       "source_urls": [
         "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "stripe__financial-data-analyst-intern-tech__apac__intern_daily",
@@ -1023,8 +1119,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -1037,7 +1133,9 @@
       "apply_url": "https://stripe.com/jobs/search?gh_jid=8186442",
       "source_urls": [
         "https://stripe.com/jobs/search?gh_jid=8186442"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "anthropic__finance-strategy-deal-strategy-apa__apac__junior",
@@ -1071,8 +1169,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -1085,7 +1183,60 @@
       "apply_url": "https://job-boards.greenhouse.io/anthropic/jobs/5448886008",
       "source_urls": [
         "https://job-boards.greenhouse.io/anthropic/jobs/5448886008"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "aecom__aecom-2027-hong-kong-graduate-prog__item__grad",
+      "company": "AECOM",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "AECOM 2027 Hong Kong Graduate Program",
+      "track": "跨国企业管培/商分/财务",
+      "level": "grad",
+      "internship_type": "应届全职",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "综合管培",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_smartrecruiters",
+      "base_quality_score": 82,
+      "risk_flags": [],
+      "summary_what_you_do": "在 AECOM（香港）担任 AECOM 2027 Hong Kong Graduate Program ，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：AECOM 2027 Hong Kong Graduate Program Hong Kong hk",
+      "company_overview": "AECOM 官方招聘系统（ATS）直连在招岗位，所属行业：跨国企业管培/商分/财务。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 AECOM 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 AECOM 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://jobs.smartrecruiters.com/AECOM2/744000167355679",
+      "source_urls": [
+        "https://jobs.smartrecruiters.com/AECOM2/744000167355679"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__business-finance-analyst-intern__apac__intern_daily",
@@ -1122,8 +1273,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1136,7 +1287,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000161421439",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000161421439"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__commercial-intern-regional__apac__intern_daily",
@@ -1173,8 +1326,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1187,7 +1340,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000157401419",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000157401419"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__creative-content-intern__apac__intern_daily",
@@ -1224,8 +1379,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1238,7 +1393,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000153442141",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000153442141"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__data-analytics-project-management__apac__intern_daily",
@@ -1273,8 +1430,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1287,56 +1444,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000151759079",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000151759079"
-      ]
-    },
-    {
-      "id": "aecom__aecom-2027-hong-kong-graduate-prog__item__grad",
-      "company": "AECOM",
-      "company_tier": "Tier 2 优质精品",
-      "role_title": "AECOM 2027 Hong Kong Graduate Program",
-      "track": "跨国企业管培/商分/财务",
-      "level": "grad",
-      "internship_type": "应届全职",
-      "location": "香港",
-      "locations": [
-        "香港"
       ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "all",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "Business Analysis",
-        "English"
-      ],
-      "resume_direction": "综合管培",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "ats_smartrecruiters",
-      "base_quality_score": 82,
-      "risk_flags": [],
-      "summary_what_you_do": "在 AECOM（香港）担任 AECOM 2027 Hong Kong Graduate Program ，聚焦「跨国企业管培/商分/财务」方向核心项目与分析支持。 官网摘要：AECOM 2027 Hong Kong Graduate Program Hong Kong hk",
-      "company_overview": "AECOM 官方招聘系统（ATS）直连在招岗位，所属行业：跨国企业管培/商分/财务。",
-      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
-      "referral_process": "建议在 LinkedIn 检索 AECOM 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 AECOM 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
-      "apply_url": "https://jobs.smartrecruiters.com/AECOM2/744000167355679",
-      "source_urls": [
-        "https://jobs.smartrecruiters.com/AECOM2/744000167355679"
-      ]
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "mizuho-securities-as__2027-summer-internship-program-deb__item__intern_summer",
@@ -1371,8 +1481,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1385,7 +1495,9 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "mizuho-securities-as__2027-summer-internship-program-equ__item__intern_summer",
@@ -1418,8 +1530,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1432,7 +1544,9 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "mizuho-securities-as__2027-summer-internship-program-equ__item__intern_summer",
@@ -1467,8 +1581,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1481,7 +1595,9 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "mizuho-securities-as__2027-summer-internship-program-ris__item__intern_summer",
@@ -1516,8 +1632,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1530,7 +1646,9 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "kearney__2027-kearney-summer-analyst__apac__intern_summer",
@@ -1565,8 +1683,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1579,7 +1697,9 @@
       "apply_url": "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635",
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "kearney__2027-kearney-summer-associate__apac__intern_summer",
@@ -1614,8 +1734,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1628,7 +1748,9 @@
       "apply_url": "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Associate_JR100659",
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Associate_JR100659"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "kearney__2027-business-analyst-general-prac__item__grad",
@@ -1663,8 +1785,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1677,7 +1799,9 @@
       "apply_url": "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745",
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "fti-consulting__intern-risk-investigations__apac__intern_daily",
@@ -1714,8 +1838,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1728,7 +1852,9 @@
       "apply_url": "https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1",
       "source_urls": [
         "https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     }
   ]
 }

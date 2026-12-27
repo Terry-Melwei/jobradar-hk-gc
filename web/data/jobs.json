@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T15:49:38+08:00",
+  "generated_at": "2026-12-27T12:44:33+08:00",
   "timezone": "Asia/Hong_Kong",
   "coverage_scope": "HK + Greater China (SZ/SH/BJ) | Business, Finance, Consulting, Tech/AI Strategy & MNC MT",
   "stats": {
     "total_active": 59,
-    "total_expired_archived": 0,
-    "companies_count": 36,
+    "total_expired_archived": 1,
+    "companies_count": 35,
     "tracks": {
       "管理与战略咨询": 9,
       "科技/AI战略与商分": 10,
-      "跨国企业管培/商分/财务": 10,
+      "跨国企业管培/商分/财务": 9,
       "投行与资本市场": 8,
-      "买方投研与一级市场": 22
+      "买方投研与一级市场": 23
     }
   },
   "jobs": [
@@ -74,7 +74,8 @@
         "https://www.mckinsey.com/careers/students",
         "https://www.wondercv.com/xiaozhao/mckinsey-2027-summer-business-analyst-intern-23861-50c7c6/"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "network_warn",
+      "last_http_status": null
     },
     {
       "id": "google__business-intern-2027__cn__intern_summer__2027",
@@ -115,7 +116,7 @@
       "deadline": "2026-12-31（滚动审核）",
       "deadline_date": "2026-12-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 95,
@@ -133,7 +134,8 @@
         "https://hk.prosple.com/graduate-employers/google-china/jobs-internships/business-intern-1",
         "https://www.google.com/about/careers/applications/jobs/results/132296786214560454-business-intern-2027-english"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Google（谷歌）",
@@ -178,14 +180,15 @@
       "id": "google__mba-intern-2027-shanghai__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://www.google.com/about/careers/applications/jobs/results/122745878459884230-mba-intern-2027"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Shell（壳牌中国）",
@@ -242,7 +245,8 @@
       "source_urls": [
         "https://shell.wd3.myworkdayjobs.com/en-US/ShellCareers/job/Shell-Graduate-Programme-2027---China_R205121"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "maintenance_skip",
+      "last_http_status": 429
     },
     {
       "company": "Bank of America（美国银行）",
@@ -289,14 +293,15 @@
       "id": "bank-of-america__global-investment-banking-summer__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://careers.bankofamerica.com/en-us/students/job-detail/14364/global-investment-banking-summer-analyst-2027-singapore-singapore-singapore"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "swire__summer-internship-2027__hk-cn__intern_summer__2027",
@@ -337,7 +342,7 @@
       "deadline": "2027-01-31（2026-12-28 开启至 2027-01-31 23:59 HKT）",
       "deadline_date": "2027-01-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 95,
@@ -354,7 +359,8 @@
         "https://careers.swire.com/en/careers/swire-summer-internship-programme",
         "https://leadership.swire.com/en/summer-internship.html"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "scb__syndicate-portfolio-mgmt-2027__hk__intern_summer__2027",
@@ -392,7 +398,7 @@
       "deadline": "2027-01-31",
       "deadline_date": "2027-01-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 90,
@@ -408,7 +414,8 @@
       "source_urls": [
         "https://jobs.standardchartered.com/job/Central-Syndicate-&-Portfolio-Management-Intern-Hong-Kong-2027/59124-en_GB"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "scb__markets-intern-2027__hk__intern_summer__2027",
@@ -447,7 +454,7 @@
       "deadline": "2027-01-31",
       "deadline_date": "2027-01-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 90,
@@ -463,7 +470,8 @@
       "source_urls": [
         "https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Louis Vuitton (LVMH)",
@@ -509,14 +517,15 @@
       "id": "louis-vuitton-lvmh__horizons-program-retail-manageme__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://www.lvmh.com/en/join-us/our-job-offers/LVM34779"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "HSBC（汇丰银行）",
@@ -563,14 +572,15 @@
       "id": "hsbc__hsbc-student-work-placement-2027__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://apply.careers.hsbc.com/emergingtalent/job/Central-HSBC-Student-Work-Placement-2027-Hong/1380281757/"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "bytedance-byteplus__strategy-intern-2027__hk__intern_summer__2027",
@@ -610,7 +620,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 94,
@@ -626,7 +636,8 @@
       "source_urls": [
         "https://joinbytedance.com/search/7665661991717800245"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__2027-mi-data-ai__apac__intern_summer__2027",
@@ -665,7 +676,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 94,
@@ -681,7 +692,8 @@
       "source_urls": [
         "https://job-boards.greenhouse.io/point72/jobs/8899753002"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Accenture（埃森哲香港）",
@@ -728,14 +740,15 @@
       "id": "accenture__2027-campus-recruitment-consulti__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://www.accenture.com/hk-en/careers/life-at-accenture/internships-careers"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Anthropic",
@@ -783,14 +796,15 @@
       "id": "anthropic__finance-strategy-deal-strategy-a__junior__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://job-boards.greenhouse.io/anthropic/jobs/5448886008"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "BNP Paribas（法国巴黎银行）",
@@ -844,7 +858,8 @@
       "source_urls": [
         "https://group.bnpparibas/en/careers/job-offer/2027-apac-long-internship-programme-global-markets-hong-kong"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "protected_skip",
+      "last_http_status": 403
     },
     {
       "company": "ByteDance（字节跳动）",
@@ -892,14 +907,15 @@
       "id": "bytedance__global-business-solutions-bytein__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://jobs.bytedance.com/campus/position/7680565406628710661/detail"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "ByteDance（字节跳动）",
@@ -945,14 +961,15 @@
       "id": "bytedance__consumer-financing-product-manag__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://jobs.bytedance.com/en/position/7668615648356927797/detail"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Deloitte China（德勤中国）",
@@ -1002,14 +1019,15 @@
       "id": "deloitte-china__2027-graduate-program-consulting__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://www.deloitte.com/cn/en/careers/explore-your-fit/students/graduate-program.html"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Jane Street",
@@ -1055,14 +1073,15 @@
       "id": "jane-street__strategy-and-product-internship__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://www.janestreet.com/join-jane-street/position/8630713002/"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Jane Street",
@@ -1107,68 +1126,15 @@
       "id": "jane-street__sales-and-trading-internship-hon__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://www.janestreet.com/join-jane-street/position/8630687002/"
       ],
-      "verify_status": "date_only_ok"
-    },
-    {
-      "company": "L'Oréal（欧莱雅）",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Singapore Management Trainee 2027 (SeedZ MT Programme)",
-      "track": "跨国企业管培/商分/财务",
-      "level": "grad",
-      "internship_type": "应届全职",
-      "location": "新加坡/APAC",
-      "locations": [
-        "新加坡/APAC"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2026,
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "unknown",
-      "skills_required": [
-        "Strategy",
-        "Go-To-Market",
-        "Data Analysis",
-        "Leadership"
-      ],
-      "resume_direction": "综合管培",
-      "deadline": "滚动审核（预计 2027 年 1 月中旬 AC）",
-      "deadline_date": null,
-      "risk_flags": [
-        "⚠️ 评估中心（AC）预计于 2027 年 1 月中旬举行，申请窗口极短；需确认新加坡工作准证（EP）支持政策"
-      ],
-      "summary_what_you_do": "加入欧莱雅新加坡 12–18 个月 SeedZ 管理培训生项目（2027 年 7 月入职），跨职能轮岗覆盖数字营销、电商、商业销售、消费者洞察与供应链，承担明确绩效目标的实战项目。",
-      "company_overview": "欧莱雅（L'Oréal）是全球第一大美妆与个人护理跨国集团，新加坡为其东南亚及亚太商业创新中心。",
-      "requirements_detail": "2027 届应届毕业生或毕业 3 年以内职场新人；具备出色的商业敏锐度、数据分析能力与领导潜质；参与过 L'Oréal Brandstorm 商赛或欧莱雅实习者极具优势。",
-      "referral_process": "建议在简历和面试中突出快消/美妆商业洞察、电商增长数据或创新项目落地经历，并尽早完成网申以赶上 1 月中旬 AC。",
-      "how_to_apply": "通过 L'Oréal Careers 官网（Ref: 262504）提交英文简历并完成线上筛选。",
-      "apply_url": "https://careers.loreal.com/en/job/singapore/singapore-management-trainee-2027/3456/47253891392",
-      "id": "l-or-al__singapore-management-trainee-202__grad__2027",
-      "school_tier_preference": "target_preferred",
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
-      "source_type": "curated_verified",
-      "base_quality_score": 92,
-      "source_urls": [
-        "https://careers.loreal.com/en/job/singapore/singapore-management-trainee-2027/3456/47253891392"
-      ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Man Group（英仕曼集团）",
@@ -1215,14 +1181,15 @@
       "id": "man-group__quant-research-analyst-intern__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://job-boards.eu.greenhouse.io/mangroup/jobs/4982410101"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Marshall Wace",
@@ -1268,14 +1235,15 @@
       "id": "marshall-wace__quant-developer-intern-hong-kong__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Millennium（千禧年基金）",
@@ -1322,14 +1290,15 @@
       "id": "millennium__2027-marketing-and-communication__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://campusjobs.mlp.com/careers/job/755959495059"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "mizuho__2027-summer-ecm-cf__hk__intern_summer__2027",
@@ -1370,7 +1339,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 92,
@@ -1388,7 +1357,8 @@
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/external/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "PIMCO（品浩）",
@@ -1445,7 +1415,8 @@
       "source_urls": [
         "https://pimco.wd1.myworkdayjobs.com/en-US/pimco-careers/job/Singapore/XMLNAME-2027-Summer-Internship---Account-Analyst--APAC_R106818-1"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "maintenance_skip",
+      "last_http_status": 429
     },
     {
       "company": "PwC Singapore",
@@ -1499,7 +1470,8 @@
       "source_urls": [
         "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Singapore/Consulting---Finance-Transformation-Mid-Year-Internship--May-to-July-2027-_778968WD"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "maintenance_skip",
+      "last_http_status": 429
     },
     {
       "company": "PwC Singapore",
@@ -1552,7 +1524,8 @@
       "source_urls": [
         "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Campus_Careers/job/Consulting---Commercial-and-Service-Excellence-Off-Cycle-Internship--July-to-December-2027-_779254WD"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "maintenance_skip",
+      "last_http_status": 429
     },
     {
       "company": "Qube Research & Technologies (QRT)",
@@ -1602,14 +1575,15 @@
       "id": "qube-research-tech__2027-internship-or-graduate-quan__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Schonfeld Strategic Advisors",
@@ -1656,14 +1630,15 @@
       "id": "schonfeld-strategi__2027-equity-middle-office-intern__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8346895"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Shopee",
@@ -1711,14 +1686,15 @@
       "id": "shopee__business-analyst-intern-regional__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://careers.shopee.co.th/job-detail/J02200182/1"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "schonfeld__2027-systematic-coo-intern__hk__intern_summer__2027",
@@ -1758,7 +1734,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 91,
@@ -1775,7 +1751,8 @@
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8244307"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "imc-trading__quantitative-trader-equities-live__item__junior",
@@ -1809,8 +1786,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -1823,7 +1800,9 @@
       "apply_url": "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101",
       "source_urls": [
         "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "jane-street__korea-trading-controls-specialist__item__junior",
@@ -1856,8 +1835,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -1870,7 +1849,9 @@
       "apply_url": "https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002",
       "source_urls": [
         "https://www.janestreet.com/join-jane-street/apply/8549353002?gh_jid=8549353002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__business-finance-analyst-intern__apac__intern_daily",
@@ -1907,8 +1888,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1921,7 +1902,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000161421439",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000161421439"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__commercial-intern-regional__apac__intern_daily",
@@ -1958,8 +1941,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1972,7 +1955,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000157401419",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000157401419"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__creative-content-intern__apac__intern_daily",
@@ -2009,8 +1994,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -2023,7 +2008,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000153442141",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000153442141"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "lvmh__data-analytics-project-management__apac__intern_daily",
@@ -2058,8 +2045,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -2072,7 +2059,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/LVMH2/744000151759079",
       "source_urls": [
         "https://jobs.smartrecruiters.com/LVMH2/744000151759079"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "marshall-wace__investment-and-trading-intern__item__intern_daily",
@@ -2106,8 +2095,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2120,7 +2109,9 @@
       "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002",
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8950313002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "marshall-wace__technology-intern-hong-kong-2027__item__intern_daily",
@@ -2153,8 +2144,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2167,7 +2158,9 @@
       "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002",
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608328002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "marshall-wace__technology-intern-2027-singapore__apac__intern_daily",
@@ -2200,8 +2193,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2214,7 +2207,9 @@
       "apply_url": "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002",
       "source_urls": [
         "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8608327002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__2027-trader-intern-12-week-program__item__intern_daily",
@@ -2249,8 +2244,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2263,7 +2258,9 @@
       "apply_url": "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002",
       "source_urls": [
         "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__corporate-access-intern__item__intern_daily",
@@ -2296,24 +2293,26 @@
         "Business Analysis",
         "English"
       ],
-      "resume_direction": "数据/AI商业",
+      "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
       "risk_flags": [],
-      "summary_what_you_do": "在 Point72（香港）担任 Corporate Access Intern，聚焦「科技/AI战略与商分」方向核心项目与分析支持。 官网摘要：A Career with Point72’s Corporate Access Team Point72’s Corporate Access team is responsible for ensuring investment teams have the highest quality corporate access offering and services in support of their efforts to generate superior, risk-adjusted...",
-      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属行业：科技/AI战略与商分。",
+      "summary_what_you_do": "在 Point72（香港）担任 Corporate Access Intern，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：A Career with Point72’s Corporate Access Team Point72’s Corporate Access team is responsible for ensuring investment teams have the highest quality corporate access offering and services in support of their efforts to generate superior, risk-adjusted...",
+      "company_overview": "Point72 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
       "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
       "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
       "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
       "apply_url": "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002",
       "source_urls": [
         "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "point72__2027-asia-summer-inv-services__hk__intern_summer__2027",
@@ -2352,7 +2351,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2368,7 +2367,8 @@
       "source_urls": [
         "https://job-boards.greenhouse.io/point72/jobs/8931689002"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "qube-research-techno__2027-internship-data-scientist__item__intern_daily",
@@ -2405,8 +2405,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2421,7 +2421,9 @@
       "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002",
       "source_urls": [
         "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "schonfeld-strategic__2027-core-operations-intern__apac__intern_daily",
@@ -2459,8 +2461,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2473,7 +2475,60 @@
       "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346893",
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8346893"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "schonfeld-strategic__2027-enterprise-data-intern__apac__intern_daily",
+      "company": "Schonfeld Strategic Advisors",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Enterprise Data Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "新加坡/APAC",
+      "locations": [
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "unknown",
+      "skills_required": [
+        "Python",
+        "Strategy",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "在 Schonfeld Strategic Advisors（新加坡/APAC）担任 2027 Enterprise Data Intern，聚焦「买方投研与一级市场」方向核心项目与分析支持。 官网摘要：We are excited to offer an opportunity for exceptional individuals to join the internship program at Schonfeld. You’ll spend ten weeks with an experienced software engineering team within the Schonfeld Technology division where you will be immersed in the...",
+      "company_overview": "Schonfeld Strategic Advisors 官方招聘系统（ATS）直连在招岗位，所属行业：买方投研与一级市场。",
+      "requirements_detail": "核心任职资格以官网 JD 为准（已自动提取学历/语言/技能标签参与上方匹配打分）；建议点击直达官网核对最新要求。",
+      "referral_process": "建议在 LinkedIn 检索 Schonfeld Strategic Advisors 在 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Schonfeld Strategic Advisors 官方招聘页；2) 上传对应方向简历并完成在线步骤；3) 投递后在看板勾选「✅ 已申请」记录进度。",
+      "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8356741",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/schonfeld/jobs/8356741"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "stripe__financial-data-analyst-intern-tech__apac__intern_daily",
@@ -2510,8 +2565,8 @@
       "resume_direction": "数据/AI商业",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2524,7 +2579,9 @@
       "apply_url": "https://stripe.com/jobs/search?gh_jid=8186442",
       "source_urls": [
         "https://stripe.com/jobs/search?gh_jid=8186442"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "virtu-financial__2027-internship-quantitative-resea__apac__intern_daily",
@@ -2559,8 +2616,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2573,7 +2630,9 @@
       "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/7617953002",
       "source_urls": [
         "https://job-boards.greenhouse.io/virtu/jobs/7617953002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "virtu-financial__2027-internship-quantitative-tradi__apac__intern_daily",
@@ -2609,8 +2668,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2623,7 +2682,9 @@
       "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/5208637002",
       "source_urls": [
         "https://job-boards.greenhouse.io/virtu/jobs/5208637002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "virtu-financial__virtu-execution-services-ves-elect__item__junior",
@@ -2654,8 +2715,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2668,7 +2729,9 @@
       "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/7098757002",
       "source_urls": [
         "https://job-boards.greenhouse.io/virtu/jobs/7098757002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "virtu-financial__electronic-trading-support-special__apac__junior",
@@ -2701,8 +2764,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -2715,7 +2778,9 @@
       "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/4929955002",
       "source_urls": [
         "https://job-boards.greenhouse.io/virtu/jobs/4929955002"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Mizuho Securities Asia（瑞穗证券亚洲）",
@@ -2762,14 +2827,15 @@
       "id": "mizuho-securities__2027-summer-internship-program-d__intern_summer__2027",
       "school_tier_preference": "all",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 86,
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "company": "Mizuho Securities Asia（瑞穗证券亚洲）",
@@ -2815,14 +2881,15 @@
       "id": "mizuho-securities__2027-summer-internship-program-e__intern_summer__2027",
       "school_tier_preference": "all",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 86,
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508"
       ],
-      "verify_status": "date_only_ok"
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "aecom__aecom-2027-hong-kong-graduate-prog__item__grad",
@@ -2857,8 +2924,8 @@
       "resume_direction": "综合管培",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 82,
@@ -2871,7 +2938,9 @@
       "apply_url": "https://jobs.smartrecruiters.com/AECOM2/744000167355679",
       "source_urls": [
         "https://jobs.smartrecruiters.com/AECOM2/744000167355679"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "fti-consulting__intern-risk-investigations__apac__intern_daily",
@@ -2908,8 +2977,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -2922,7 +2991,9 @@
       "apply_url": "https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1",
       "source_urls": [
         "https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "kearney__2027-kearney-summer-analyst__apac__intern_summer",
@@ -2957,8 +3028,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -2971,7 +3042,9 @@
       "apply_url": "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635",
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "kearney__2027-kearney-summer-associate__apac__intern_summer",
@@ -3006,8 +3079,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -3020,7 +3093,9 @@
       "apply_url": "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Associate_JR100659",
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Associate_JR100659"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "kearney__2027-business-analyst-general-prac__item__grad",
@@ -3055,8 +3130,8 @@
       "resume_direction": "咨询/商业策略",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -3069,7 +3144,9 @@
       "apply_url": "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745",
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     },
     {
       "id": "mizuho-securities-as__2027-summer-internship-program-ris__item__intern_summer",
@@ -3104,8 +3181,8 @@
       "resume_direction": "金融/投行/投研",
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
-      "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -3118,7 +3195,9 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Risk-Management--Market-Risk----Hong-Kong_JR100507"
-      ]
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
     }
   ]
 }
