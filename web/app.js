@@ -24,6 +24,17 @@ import {
   loadSavedLang,
   saveLang,
 } from './i18n.js';
+import {
+  ARCHIVE_SETTINGS_KEY,
+  ARCHIVE_STORAGE_KEY,
+  DEFAULT_ARCHIVE_SETTINGS,
+  computeArchiveExpiryDate,
+  exportArchiveToCsv,
+  exportArchiveToMarkdown,
+  formatSingleJobForAiPrep,
+  pruneExpiredArchive,
+  upsertArchiveEntry,
+} from './archive.js';
 
 const REPO_SLUG = 'Terry-Melwei/jobradar-hk-gc';
 
@@ -37,13 +48,17 @@ const TAB_KEYS = ['pending', 'urgent', 'starred', 'applied', 'in_progress', 'dro
 
 const state = {
   lang: loadSavedLang(),
+  activeView: 'radar',
   feed: null,
   profile: loadJson(STORAGE_KEYS.profile, DEFAULT_PROFILE),
   userState: loadJson(STORAGE_KEYS.userState, {}),
+  archive: loadJson(ARCHIVE_STORAGE_KEY, {}),
+  archiveSettings: loadJson(ARCHIVE_SETTINGS_KEY, DEFAULT_ARCHIVE_SETTINGS),
   resumeData: loadJson(STORAGE_KEYS.resume, null),
   activeMode: 'wizard',
   activeTab: 'pending',
   expandedIds: new Set(),
+  archiveExpandedIds: new Set(),
   onlyProfileMatch: false,
   byokJobId: null,
   toastTimer: null,
@@ -230,6 +245,30 @@ function applyStaticTranslations() {
   document.getElementById('exportJsonBtn').textContent = t.exportJson;
   document.getElementById('importJsonBtn').textContent = t.importJson;
 
+  // View Switcher & Applied Archive
+  document.getElementById('viewRadarBtn').textContent = t.navRadar;
+  updateArchiveNavBadge();
+  document.getElementById('archiveBannerTitle').textContent = t.archiveBannerTitle;
+  document.getElementById('archiveBannerDesc').textContent = t.archiveBannerDesc;
+  document.getElementById('archiveSearchInput').placeholder = t.archiveSearchPlaceholder;
+  document.getElementById('archiveRetentionLabel').textContent = t.archiveRetentionLabel;
+  document.getElementById('archiveRetentionHint').textContent = t.archiveRetentionHint;
+  setSelectOptions('archiveRetentionSelect', t.retentionOpts);
+  document.getElementById('archiveRetentionSelect').value = state.archiveSettings.retention || '180d';
+
+  const archStatusSel = document.getElementById('archiveStatusFilter');
+  const curArchSt = archStatusSel.value || 'all';
+  archStatusSel.innerHTML = [
+    `<option value="all">${escapeHtml(t.archiveStatusAll)}</option>`,
+    `<option value="applied">${escapeHtml(t.activeStatusLabels.applied)}</option>`,
+    `<option value="in_progress">${escapeHtml(t.activeStatusLabels.in_progress)}</option>`,
+  ].join('');
+  archStatusSel.value = curArchSt;
+
+  document.getElementById('archiveExportMdBtn').textContent = t.archiveExportMd;
+  document.getElementById('archiveExportCsvBtn').textContent = t.archiveExportCsv;
+  document.getElementById('archiveExportJsonBtn').textContent = t.archiveExportJson;
+
   // Footer
   const footerDivs = document.querySelectorAll('footer > div');
   if (footerDivs[0]) footerDivs[0].innerHTML = t.footer1;
@@ -264,8 +303,55 @@ function setAppLanguage(newLang, showNotice = false) {
   applyStaticTranslations();
   renderProfilePanel();
   renderDashboard();
+  if (state.activeView === 'archive') renderArchiveView();
   if (showNotice) {
     showToast(getText(state.lang).toastLangSwitched);
+  }
+}
+
+function updateArchiveNavBadge() {
+  const btn = document.getElementById('viewArchiveBtn');
+  if (btn) {
+    btn.textContent = getText(state.lang).navArchive(Object.keys(state.archive || {}).length);
+  }
+}
+
+function switchMainView(view) {
+  state.activeView = view === 'archive' ? 'archive' : 'radar';
+  document.getElementById('viewRadarBtn').classList.toggle('active', state.activeView === 'radar');
+  document.getElementById('viewArchiveBtn').classList.toggle('active', state.activeView === 'archive');
+  document.getElementById('radarView').classList.toggle('hidden', state.activeView !== 'radar');
+  document.getElementById('archiveView').classList.toggle('hidden', state.activeView !== 'archive');
+  if (state.activeView === 'archive') {
+    renderArchiveView();
+  }
+}
+
+function backfillAndPruneArchive() {
+  const jobsById = new Map((state.feed?.jobs || []).map((j) => [j.id, j]));
+  let changed = false;
+
+  for (const [jobId, u] of Object.entries(state.userState || {})) {
+    if ((u.status === 'applied' || u.status === 'in_progress') && !state.archive[jobId]) {
+      const job = jobsById.get(jobId);
+      if (job) {
+        state.archive = upsertArchiveEntry(state.archive, job, u.status, u.notes || '', u.updatedAt || null);
+        changed = true;
+      }
+    }
+  }
+
+  const { kept, removedCount } = pruneExpiredArchive(state.archive, state.archiveSettings.retention);
+  if (removedCount > 0) {
+    state.archive = kept;
+    changed = true;
+  }
+  if (changed) {
+    saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+  }
+  updateArchiveNavBadge();
+  if (removedCount > 0) {
+    showToast(getText(state.lang).archiveToastPruned(removedCount));
   }
 }
 
@@ -277,9 +363,32 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
     updatedAt: new Date().toISOString(),
   };
   saveJson(STORAGE_KEYS.userState, state.userState);
-  renderDashboard();
 
   const t = getText(state.lang);
+  let finalToast = toastLabel;
+
+  // Auto-capture immutable JD snapshot whenever user marks Applied or Interviewing
+  if (patch.status === 'applied' || patch.status === 'in_progress') {
+    const job = (state.feed?.jobs || []).find((j) => j.id === jobId) || state.archive[jobId];
+    if (job) {
+      state.archive = upsertArchiveEntry(state.archive, job, patch.status, state.userState[jobId].notes || '');
+      saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+      finalToast = t.archiveToastAdded(t.activeStatusLabels[patch.status]);
+    }
+  } else if (patch.notes !== undefined && state.archive[jobId]) {
+    state.archive = upsertArchiveEntry(
+      state.archive,
+      state.archive[jobId],
+      state.archive[jobId].status,
+      patch.notes
+    );
+    saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+  }
+
+  updateArchiveNavBadge();
+  renderDashboard();
+  if (state.activeView === 'archive') renderArchiveView();
+
   const undoFn =
     prevStatus && patch.status && prevStatus !== patch.status
       ? () =>
@@ -289,7 +398,7 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
             t.toastSavedStatus(t.activeStatusLabels[prevStatus] || t.tabLabels.pending)
           )
       : null;
-  showToast(toastLabel, undoFn);
+  showToast(finalToast, undoFn);
 }
 
 function renderScheduleStrip() {
@@ -734,6 +843,8 @@ function exportBackupJson() {
     lang: state.lang,
     profile: state.profile,
     userState: state.userState,
+    archive: state.archive,
+    archiveSettings: state.archiveSettings,
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -741,7 +852,227 @@ function exportBackupJson() {
   a.download = `jobradar-backup-${todayHktStr()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast(state.lang === 'en' ? 'Exported local progress JSON backup' : '已导出本地进度备份 JSON');
+  showToast(state.lang === 'en' ? 'Exported local progress & archive JSON backup' : '已导出本地进度与已投存档 JSON 备份');
+}
+
+function getSortedArchiveEntries() {
+  const q = (document.getElementById('archiveSearchInput')?.value || '').trim().toLowerCase();
+  const statusFilter = document.getElementById('archiveStatusFilter')?.value || 'all';
+  return Object.values(state.archive || {})
+    .filter((item) => {
+      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+      if (q) {
+        const hay = [
+          item.company,
+          item.role_title,
+          item.track,
+          item.location,
+          item.summary_what_you_do,
+          item.requirements_detail,
+          item.notes,
+          ...(item.skills_required || []),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => String(b.applied_at || '').localeCompare(String(a.applied_at || '')));
+}
+
+function renderArchiveView() {
+  const list = document.getElementById('archiveList');
+  const countEl = document.getElementById('archiveCount');
+  if (!list || !countEl) return;
+
+  const lang = state.lang;
+  const t = getText(lang);
+  const allEntries = Object.values(state.archive || {});
+  const entries = getSortedArchiveEntries();
+  const liveIdSet = new Set((state.feed?.jobs || []).map((j) => j.id));
+
+  countEl.textContent =
+    lang === 'en'
+      ? `Showing ${entries.length} archived roles (${allEntries.length} total saved locally)`
+      : `当前显示 ${entries.length} 个已投存档（本机共保全 ${allEntries.length} 份完整 JD）`;
+
+  if (entries.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <h3>${escapeHtml(t.archiveEmptyTitle)}</h3>
+        <p>${escapeHtml(t.archiveEmptySub)}</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = entries
+    .map((entry) => {
+      const isOpen = state.archiveExpandedIds.has(entry.id);
+      const isLive = liveIdSet.has(entry.id);
+      const url = safeUrl(entry.apply_url);
+      const copy = formatJobDetails(entry, lang);
+      const companyDisp = formatCompany(entry.company, lang);
+      const roleDisp = formatRoleTitle(entry.role_title, lang);
+      const trackDisp = formatTrack(entry.track, lang);
+      const typeDisp = formatJobType(entry, lang);
+      const locDisp = formatLocation(entry.location, lang);
+      const modeDisp = formatWorkMode(entry.work_mode, lang);
+      const appliedDate = String(entry.applied_at || '').slice(0, 10);
+      const keepUntil = computeArchiveExpiryDate(entry.applied_at, state.archiveSettings.retention);
+
+      const portalBadge = isLive
+        ? `<span class="badge-live">${escapeHtml(t.archiveOpenBadge)}</span>`
+        : `<span class="badge-preserved">${escapeHtml(t.archiveClosedBadge)}</span>`;
+
+      const statusBadge = `<span class="active-status-tag st-${escapeHtml(entry.status)}">${escapeHtml(
+        t.activeStatusLabels[entry.status] || t.activeStatusLabels.applied
+      )}</span>`;
+
+      return `
+        <article class="job-card archive-card" data-archive-id="${escapeHtml(entry.id)}">
+          <div class="job-header">
+            <div class="job-title-row">
+              <span class="company-name">${escapeHtml(companyDisp)}</span>
+              <span class="role-title">${escapeHtml(roleDisp)}</span>
+            </div>
+            <div class="archive-badges">
+              ${portalBadge}
+              ${statusBadge}
+            </div>
+          </div>
+
+          <div class="facts-row">
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factIndustry)}</span><span class="fact-val">${escapeHtml(trackDisp)}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factType)}</span><span class="fact-val">${escapeHtml(typeDisp)}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.factLocation)}</span><span class="fact-val">${escapeHtml(locDisp)}${modeDisp ? ' · ' + escapeHtml(modeDisp) : ''}</span></span>
+            <span class="fact-item"><span class="fact-val">${escapeHtml(t.archiveAppliedOn(appliedDate))}</span></span>
+            <span class="fact-item"><span class="fact-label">${escapeHtml(t.archiveKeepUntil(keepUntil))}</span></span>
+          </div>
+
+          <p class="summary-preview">${escapeHtml(copy.summary)}</p>
+
+          <div class="action-bar">
+            <div class="status-buttons">
+              <button type="button" class="status-btn ${entry.status === 'applied' ? 'active-applied' : ''}" data-arch-action="status" data-status="applied">${escapeHtml(t.btnApplied)}</button>
+              <button type="button" class="status-btn ${entry.status === 'in_progress' ? 'active-in_progress' : ''}" data-arch-action="status" data-status="in_progress">${escapeHtml(t.btnProgress)}</button>
+              <button type="button" class="btn btn-sm btn-outline-blue" data-arch-action="copy-ai">${escapeHtml(t.archiveCopyAi)}</button>
+            </div>
+            <div class="utility-buttons">
+              ${
+                url
+                  ? `<a class="btn btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.archivePortalLink)}</a>`
+                  : ''
+              }
+              <button type="button" class="btn btn-sm btn-ghost" data-arch-action="remove">${escapeHtml(t.archiveRemove)}</button>
+              <button type="button" class="btn btn-sm" data-arch-action="toggle">${escapeHtml(isOpen ? t.btnCollapse : t.btnExpand)}</button>
+            </div>
+          </div>
+
+          <div class="details-panel ${isOpen ? 'open' : ''}">
+            <div class="detail-box">
+              <h4>${escapeHtml(t.detailHeaders[0])}</h4>
+              <p>${escapeHtml(copy.summary)}</p>
+            </div>
+            <div class="detail-box">
+              <h4>${escapeHtml(t.detailHeaders[1])}</h4>
+              <p>${escapeHtml(copy.overview)}</p>
+            </div>
+            <div class="detail-box full-span">
+              <h4>${escapeHtml(t.detailHeaders[2])}</h4>
+              <p>${escapeHtml(copy.requirements)}</p>
+            </div>
+            <div class="detail-box full-span">
+              <h4>${escapeHtml(t.detailHeaders[5].replace(/^6\./, '4.'))}</h4>
+              <textarea class="notes-area" data-arch-role="notes" placeholder="${escapeHtml(t.notesPlaceholder)}">${escapeHtml(entry.notes || '')}</textarea>
+              <div class="notes-footer">
+                <span>${escapeHtml(t.archiveAppliedOn(appliedDate))}</span>
+                <button type="button" class="btn btn-sm" data-arch-action="save-notes">${escapeHtml(t.saveNotes)}</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  attachArchiveCardListeners(list);
+}
+
+function attachArchiveCardListeners(list) {
+  const t = getText(state.lang);
+
+  list.querySelectorAll('.archive-card').forEach((card) => {
+    const id = card.dataset.archiveId;
+    const entry = state.archive[id];
+    if (!entry) return;
+
+    card.querySelectorAll('[data-arch-action="status"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.status;
+        if (entry.status === target) return;
+        const prevStatus = entry.status;
+        updateJobUserState(id, { status: target }, t.toastSavedStatus(t.activeStatusLabels[target]), prevStatus);
+      });
+    });
+
+    card.querySelector('[data-arch-action="copy-ai"]').addEventListener('click', async () => {
+      const promptText = formatSingleJobForAiPrep(entry, state.lang);
+      try {
+        await navigator.clipboard.writeText(promptText);
+        showToast(t.archiveToastCopiedAi);
+      } catch (_) {
+        window.prompt('Copy:', promptText);
+      }
+    });
+
+    card.querySelector('[data-arch-action="remove"]').addEventListener('click', () => {
+      const backup = structuredClone(entry);
+      delete state.archive[id];
+      state.archiveExpandedIds.delete(id);
+      saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+      updateArchiveNavBadge();
+      renderArchiveView();
+      showToast(t.archiveToastRemoved, () => {
+        state.archive[id] = backup;
+        saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+        updateArchiveNavBadge();
+        renderArchiveView();
+      });
+    });
+
+    card.querySelector('[data-arch-action="toggle"]').addEventListener('click', () => {
+      if (state.archiveExpandedIds.has(id)) state.archiveExpandedIds.delete(id);
+      else state.archiveExpandedIds.add(id);
+      renderArchiveView();
+    });
+
+    const notesArea = card.querySelector('[data-arch-role="notes"]');
+    const saveNotes = () => {
+      if (notesArea.value !== (entry.notes || '')) {
+        state.archive[id].notes = notesArea.value;
+        state.archive[id].updated_at = new Date().toISOString();
+        saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+        if (state.userState[id]) {
+          state.userState[id].notes = notesArea.value;
+          saveJson(STORAGE_KEYS.userState, state.userState);
+        }
+        showToast(t.toastNotesSaved);
+      }
+    };
+    notesArea.addEventListener('blur', saveNotes);
+    card.querySelector('[data-arch-action="save-notes"]').addEventListener('click', saveNotes);
+  });
+}
+
+function downloadTextFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 function exportCsv() {
@@ -803,12 +1134,65 @@ function bindGlobalEvents() {
     btn.addEventListener('click', () => setAppLanguage(btn.dataset.langBtn, true));
   });
 
+  // Primary 2-view switcher (Job Radar | Applied Archive)
+  document.getElementById('viewRadarBtn').addEventListener('click', () => switchMainView('radar'));
+  document.getElementById('viewArchiveBtn').addEventListener('click', () => switchMainView('archive'));
+
+  // Applied Archive controls & Export Triad
+  document.getElementById('archiveSearchInput').addEventListener('input', () => renderArchiveView());
+  document.getElementById('archiveStatusFilter').addEventListener('change', () => renderArchiveView());
+  document.getElementById('archiveRetentionSelect').addEventListener('change', (e) => {
+    state.archiveSettings.retention = e.target.value;
+    saveJson(ARCHIVE_SETTINGS_KEY, state.archiveSettings);
+    const { kept, removedCount } = pruneExpiredArchive(state.archive, state.archiveSettings.retention);
+    if (removedCount > 0) {
+      state.archive = kept;
+      saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+      updateArchiveNavBadge();
+      showToast(getText(state.lang).archiveToastPruned(removedCount));
+    }
+    renderArchiveView();
+  });
+
+  document.getElementById('archiveExportMdBtn').addEventListener('click', () => {
+    const entries = getSortedArchiveEntries();
+    const liveIdSet = new Set((state.feed?.jobs || []).map((j) => j.id));
+    const md = exportArchiveToMarkdown(entries, liveIdSet, state.lang);
+    downloadTextFile(md, `jobradar-applied-archive-${todayHktStr()}.md`, 'text/markdown;charset=utf-8');
+    showToast(getText(state.lang).archiveToastExportMd);
+  });
+
+  document.getElementById('archiveExportCsvBtn').addEventListener('click', () => {
+    const entries = getSortedArchiveEntries();
+    const liveIdSet = new Set((state.feed?.jobs || []).map((j) => j.id));
+    const csv = exportArchiveToCsv(entries, liveIdSet, state.lang);
+    downloadTextFile(csv, `jobradar-applied-archive-${todayHktStr()}.csv`, 'text/csv;charset=utf-8');
+    showToast(state.lang === 'en' ? 'Exported Applied Archive CSV' : '已导出已投存档 Excel (CSV)');
+  });
+
+  document.getElementById('archiveExportJsonBtn').addEventListener('click', () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      archiveSettings: state.archiveSettings,
+      archive: state.archive,
+    };
+    downloadTextFile(
+      JSON.stringify(payload, null, 2),
+      `jobradar-applied-archive-${todayHktStr()}.json`,
+      'application/json'
+    );
+    showToast(state.lang === 'en' ? 'Exported Applied Archive JSON backup' : '已导出已投存档 JSON 备份');
+  });
+
   // Onboarding Tour
   configureTour({
     getLang: () => state.lang,
     onLanguageChange: (lang) => setAppLanguage(lang, false),
   });
-  document.getElementById('startTourBtn').addEventListener('click', startTour);
+  document.getElementById('startTourBtn').addEventListener('click', () => {
+    if (state.activeView !== 'radar') switchMainView('radar');
+    startTour();
+  });
 
   // In-page Contribute Modal
   const contribModal = document.getElementById('contributeModal');
@@ -975,9 +1359,19 @@ function bindGlobalEvents() {
         state.userState = data.userState;
         saveJson(STORAGE_KEYS.userState, state.userState);
       }
+      if (data.archive && typeof data.archive === 'object') {
+        state.archive = { ...state.archive, ...data.archive };
+        saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+      }
+      if (data.archiveSettings && typeof data.archiveSettings === 'object') {
+        state.archiveSettings = { ...DEFAULT_ARCHIVE_SETTINGS, ...data.archiveSettings };
+        saveJson(ARCHIVE_SETTINGS_KEY, state.archiveSettings);
+      }
+      updateArchiveNavBadge();
       renderProfilePanel();
       renderDashboard(true);
-      showToast(state.lang === 'en' ? 'Restored local backup' : '已成功恢复本地进度备份');
+      if (state.activeView === 'archive') renderArchiveView();
+      showToast(state.lang === 'en' ? 'Restored local backup' : '已成功恢复本地进度与存档备份');
     } catch (_) {
       showToast(state.lang === 'en' ? 'Invalid backup file' : '备份文件格式无效');
     }
@@ -1035,6 +1429,7 @@ async function init() {
     const resp = await fetch('./data/jobs.json', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     state.feed = await resp.json();
+    backfillAndPruneArchive();
     renderDashboard();
     maybeStartTourOnFirstVisit();
   } catch (err) {

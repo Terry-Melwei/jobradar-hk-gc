@@ -32,6 +32,13 @@
       <div class="schedule-strip" id="scheduleStrip" data-tour="schedule">正在加载更新状态...</div>
     </header>
 
+    <!-- Primary 2-View Switcher (Job Radar | Applied Archive Vault) -->
+    <nav class="view-switcher" data-tour="view-switcher" aria-label="Main Navigation">
+      <button type="button" class="view-tab active" id="viewRadarBtn" data-view="radar">岗位雷达</button>
+      <button type="button" class="view-tab" id="viewArchiveBtn" data-view="archive">已投存档 (0)</button>
+    </nav>
+
+    <div id="radarView">
     <!-- Dual-Mode Personalization Panel -->
     <section class="panel" data-tour="profile" aria-label="个性化求职画像与本地简历匹配">
       <div class="panel-header">
@@ -201,6 +208,55 @@
     </div>
 
     <main class="job-list" id="jobList"></main>
+    </div>
+
+    <!-- Applied Job Snapshot Archive Vault -->
+    <section id="archiveView" class="hidden" aria-label="已投递岗位 JD 存档">
+      <div class="archive-banner">
+        <h2 id="archiveBannerTitle">已投递岗位 JD 存档（防下架保险箱）</h2>
+        <p id="archiveBannerDesc">
+          只要你在岗位雷达点击「✅ 已申请」或「🎯 笔面试中」，系统就会自动在本地浏览器保全该岗位的完整 JD、要求与技能关键词。几周后收到面试通知时，哪怕官网链接已经关闭下架，也可以随时回来翻看，或一键导出 Markdown / CSV 发给你自己的本地 AI 做面试准备。
+        </p>
+      </div>
+
+      <div class="panel archive-controls-panel">
+        <div class="archive-controls">
+          <div class="field">
+            <label for="archiveSearchInput" class="sr-only">Search</label>
+            <input id="archiveSearchInput" type="search" placeholder="搜索已投公司、岗位、JD 关键词或备注..." />
+          </div>
+          <div class="field">
+            <select id="archiveStatusFilter" aria-label="Archive Status Filter">
+              <option value="all">全部存档状态</option>
+              <option value="applied">✅ 已申请</option>
+              <option value="in_progress">🎯 笔面试中</option>
+            </select>
+          </div>
+          <div class="field archive-retention-field">
+            <label for="archiveRetentionSelect" id="archiveRetentionLabel">自动清理周期</label>
+            <select id="archiveRetentionSelect">
+              <option value="180d">投递满 6 个月自动清理（默认）</option>
+              <option value="365d">投递满 1 年自动清理</option>
+              <option value="never">仅手动清理（永久保留）</option>
+            </select>
+          </div>
+        </div>
+        <p class="archive-retention-hint" id="archiveRetentionHint">
+          按投递日期起算（非网申截止日），确保截止后数周内的面试期都能查到完整 JD。
+        </p>
+      </div>
+
+      <div class="toolbar-row archive-toolbar">
+        <span id="archiveCount"></span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="archiveExportMdBtn">📝 导出 Markdown (给本地 AI)</button>
+          <button type="button" class="btn btn-sm" id="archiveExportCsvBtn">📊 导出 Excel (CSV)</button>
+          <button type="button" class="btn btn-sm" id="archiveExportJsonBtn">💾 备份存档 (JSON)</button>
+        </div>
+      </div>
+
+      <div class="job-list" id="archiveList"></div>
+    </section>
 
     <footer>
       <div>

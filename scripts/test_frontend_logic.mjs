@@ -11,6 +11,14 @@ import {
 } from '../web/matcher.js';
 import { extractResumeProfile, formatAutoFilledLabels } from '../web/resume-parser.js';
 import { formatCompany, formatJobDetails, formatRoleTitle, formatTrack } from '../web/i18n.js';
+import {
+  computeArchiveExpiryDate,
+  exportArchiveToCsv,
+  exportArchiveToMarkdown,
+  formatSingleJobForAiPrep,
+  pruneExpiredArchive,
+  upsertArchiveEntry,
+} from '../web/archive.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const jobsPath = path.join(__dirname, '..', 'web', 'data', 'jobs.json');
@@ -113,6 +121,57 @@ for (const j of jobs) {
   }
 }
 
+// 6. Test Applied Job Snapshot Archive (capture, survival after delist, applied_at pruning, CSV/MD/AI exports)
+let archiveMap = {};
+const sampleJob = jobs[0];
+const pastDeadlineJob = {
+  ...jobs[1],
+  id: 'delisted-test-job',
+  deadline_date: '2026-01-01', // Deadline passed long ago, but applied recently
+};
+archiveMap = upsertArchiveEntry(archiveMap, sampleJob, 'applied', 'Referred by alumni', '2026-05-01T10:00:00.000Z');
+archiveMap = upsertArchiveEntry(archiveMap, pastDeadlineJob, 'in_progress', 'Round 1 next week', '2026-12-01T10:00:00.000Z');
+assert.equal(Object.keys(archiveMap).length, 2);
+assert.equal(archiveMap[sampleJob.id].summary_what_you_do, sampleJob.summary_what_you_do);
+assert.equal(computeArchiveExpiryDate('2026-12-01T10:00:00.000Z', '180d'), '2027-05-30');
+assert.equal(computeArchiveExpiryDate('2026-12-01T10:00:00.000Z', 'never'), null);
+
+// Pruning anchored on applied_at (NOT deadline_date):
+// On 2026-12-26: sampleJob (applied 2026-05-01 = 239 days ago) pruned under 180d, kept under 365d & never.
+// pastDeadlineJob (deadline 2026-01-01, applied 2026-12-01 = 25 days ago) MUST be kept under 180d!
+const nowRef = new Date('2026-12-26T12:00:00.000Z');
+const pruned180 = pruneExpiredArchive(archiveMap, '180d', nowRef);
+assert.equal(pruned180.removedCount, 1);
+assert.ok(!pruned180.kept[sampleJob.id], '239-day-old application should prune under 180d');
+assert.ok(pruned180.kept['delisted-test-job'], 'Recent application with passed deadline must survive 180d pruning');
+
+const pruned365 = pruneExpiredArchive(archiveMap, '365d', nowRef);
+assert.equal(pruned365.removedCount, 0);
+assert.equal(Object.keys(pruned365.kept).length, 2);
+
+const prunedNever = pruneExpiredArchive(archiveMap, 'never', nowRef);
+assert.equal(prunedNever.removedCount, 0);
+
+// Exports (CSV, Markdown, Single-job AI Prep) in both zh & en (0 CJK leaks in en)
+const liveSet = new Set([sampleJob.id]);
+const archEntries = Object.values(archiveMap);
+const csvZh = exportArchiveToCsv(archEntries, liveSet, 'zh');
+const csvEn = exportArchiveToCsv(archEntries, liveSet, 'en');
+assert.ok(csvZh.startsWith('\ufeff') && csvZh.includes('官网已下架'));
+assert.ok(csvEn.startsWith('\ufeff') && csvEn.includes('Closed (JD Preserved)'));
+assert.ok(!/[\u4e00-\u9fff]/.test(csvEn), 'EN archive CSV must have zero CJK');
+
+const mdZh = exportArchiveToMarkdown(archEntries, liveSet, 'zh');
+const mdEn = exportArchiveToMarkdown(archEntries, liveSet, 'en');
+assert.ok(mdZh.includes('已投递岗位 JD 存档') && mdZh.includes('官网已下架'));
+assert.ok(mdEn.includes('Applied Job Archive') && mdEn.includes('Closed (Preserved Locally)'));
+assert.ok(!/[\u4e00-\u9fff]/.test(mdEn), 'EN archive Markdown must have zero CJK');
+
+const aiPromptZh = formatSingleJobForAiPrep(archiveMap[sampleJob.id], 'zh');
+const aiPromptEn = formatSingleJobForAiPrep(archiveMap[sampleJob.id], 'en');
+assert.ok(aiPromptZh.includes('面试通知') && aiPromptZh.includes('Referred by alumni'));
+assert.ok(aiPromptEn.includes('upcoming interview') && !/[\u4e00-\u9fff]/.test(aiPromptEn));
+
 console.log(
-  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${scopedConsulting.length} consulting-only scoped, ${parsed.skills.length} resume skills, 0 CJK leaks in EN mode).`
+  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${scopedConsulting.length} consulting-only scoped, ${parsed.skills.length} resume skills, archive vault verified, 0 CJK leaks in EN mode).`
 );
