@@ -24,11 +24,10 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-27T12:39:12+08:00` ｜ 当前已核验在招岗位：**60** 个
+> 最后自动更新（HKT）：`2026-12-28T13:10:17+08:00` ｜ 当前已核验在招岗位：**58** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
-| **McKinsey & Company（麦肯锡）** | 2027 Summer Business Analyst Intern（暑期商业分析师实习生） | 管理与战略咨询 | 2027暑期 | 香港/内地 | 2026-12-27 | [Apply](https://www.mckinsey.com/careers/students) |
 | **Google（谷歌中国）** | Business Intern (May 2027, 10–12 Weeks) | 科技/AI战略与商分 | 2027暑期 | 上海/北京/深圳 | 2026-12-31 | [Apply](https://hk.prosple.com/graduate-employers/google-china/jobs-internships/business-intern-1) |
 | **Google（谷歌）** | MBA Intern, 2027 (Shanghai) | 科技/AI战略与商分 | 2027暑期 | 上海 | 2026-12-31 | [Apply](https://www.google.com/about/careers/applications/jobs/results/122745878459884230-mba-intern-2027) |
 | **Shell（壳牌中国）** | Shell Graduate Programme 2027 - China | 跨国企业管培/商分/财务 | 应届全职 | 北京/上海 | 2026-12-31 | [Apply](https://shell.wd3.myworkdayjobs.com/en-US/ShellCareers/job/Shell-Graduate-Programme-2027---China_R205121) |
@@ -48,7 +47,6 @@
 | **Deloitte China（德勤中国）** | 2027 Graduate Program (Consulting / Tax / Audit) | 管理与战略咨询 | 应届全职 | 香港/内地 | 滚动招满即止 | [Apply](https://www.deloitte.com/cn/en/careers/explore-your-fit/students/graduate-program.html) |
 | **Jane Street** | Strategy and Product Internship, Hong Kong (May–August 2027) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://www.janestreet.com/join-jane-street/position/8630713002/) |
 | **Jane Street** | Sales and Trading Internship, Hong Kong (May–August 2027) | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://www.janestreet.com/join-jane-street/position/8630687002/) |
-| **L'Oréal（欧莱雅）** | Singapore Management Trainee 2027 (SeedZ MT Programme) | 跨国企业管培/商分/财务 | 应届全职 | 新加坡/APAC | 滚动审核（预计 2027 年 1 月中旬 AC） | [Apply](https://careers.loreal.com/en/job/singapore/singapore-management-trainee-2027/3456/47253891392) |
 | **Man Group（英仕曼集团）** | Quant Research Analyst Intern | 买方投研与一级市场 | 日常实习 | 上海 | 滚动招满即止 | [Apply](https://job-boards.eu.greenhouse.io/mangroup/jobs/4982410101) |
 | **Marshall Wace** | Quant Developer Intern - Hong Kong 2027 | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8857614002) |
 | **Millennium（千禧年基金）** | 2027 Marketing and Communications Intern, Hong Kong | 买方投研与一级市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://campusjobs.mlp.com/careers/job/755959495059) |
