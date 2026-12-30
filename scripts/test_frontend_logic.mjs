@@ -24,6 +24,7 @@ import {
   upsertArchiveEntry,
 } from '../web/archive.js';
 import { buildDeadlineIcs, buildShareUrl, parseDeepLinkParams } from '../web/ics.js';
+import { CURRENT_APP_VERSION, LATEST_RELEASE } from '../web/changelog.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const jobsPath = path.join(__dirname, '..', 'web', 'data', 'jobs.json');
@@ -252,6 +253,22 @@ const parsedLink = parseDeepLinkParams(`?job=${encodeURIComponent(fixedDdlJob.id
 assert.equal(parsedLink.jobId, fixedDdlJob.id);
 assert.equal(parsedLink.loc, '香港');
 
+// 9. Test Versioned What's New Release Changelog (0 CJK leaks in EN mode)
+assert.ok(typeof CURRENT_APP_VERSION === 'string' && CURRENT_APP_VERSION.length > 0);
+assert.ok(LATEST_RELEASE.zh.highlights.length >= 3 && LATEST_RELEASE.en.highlights.length >= 3);
+assert.ok(LATEST_RELEASE.zh.tourSteps.length >= 3 && LATEST_RELEASE.en.tourSteps.length >= 3);
+for (const text of [
+  LATEST_RELEASE.en.badgeLabel,
+  LATEST_RELEASE.en.title,
+  LATEST_RELEASE.en.subtitle,
+  LATEST_RELEASE.en.closeBtn,
+  LATEST_RELEASE.en.tourBtn,
+  ...LATEST_RELEASE.en.highlights.flatMap((h) => [h.tag, h.heading, h.desc]),
+  ...LATEST_RELEASE.en.tourSteps.flatMap((s) => [s.title, s.body, s.actionTip]),
+]) {
+  assert.ok(!/[\u4e00-\u9fff]/.test(text), `CJK leak in EN changelog: ${text}`);
+}
+
 console.log(
-  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${sgCount} opt-in SG roles, 0 public verbatim JDs, local paste-JD, honest eligibility, .ics & deep-links verified, ${parsed.skills.length} resume skills, 0 CJK leaks in EN mode).`
+  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${sgCount} opt-in SG roles, 0 public verbatim JDs, local paste-JD, honest eligibility, .ics, deep-links & What's New verified, ${parsed.skills.length} resume skills, 0 CJK leaks in EN mode).`
 );

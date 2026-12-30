@@ -21,6 +21,10 @@
   --blue-soft: #eff6ff;
   --blue-border: #bfdbfe;
 
+  --guide: #3730a3;
+  --guide-soft: #eef2ff;
+  --guide-border: #c7d2fe;
+
   --sage: #0f766e;
   --sage-soft: #f0fdfa;
   --sage-border: #99f6e4;
@@ -147,6 +151,8 @@ body {
 .btn-primary:hover { background: var(--navy-hover); border-color: var(--navy-hover); color: #fff; }
 .btn-outline-blue { border-color: var(--blue-border); color: var(--blue); background: var(--blue-soft); }
 .btn-outline-blue:hover { border-color: var(--blue); background: #dbeafe; }
+.btn-guide { border-color: var(--guide-border); color: var(--guide); background: var(--guide-soft); }
+.btn-guide:hover { border-color: #818cf8; background: #e0e7ff; color: var(--guide); }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
 .btn-ghost:hover { background: var(--slate-soft); color: var(--ink); }
 .btn-sm { padding: 5px 10px; font-size: 12.5px; }
@@ -804,9 +810,9 @@ body {
   gap: 8px;
 }
 
-/* MBB Editorial Welcome & Positioning Card */
+/* MBB Editorial Welcome & What's New Card */
 .tour-welcome-card {
-  width: min(560px, calc(100vw - 24px)) !important;
+  width: min(600px, calc(100vw - 24px)) !important;
   max-height: 88vh;
   overflow-y: auto;
   padding: 24px 26px 22px;
@@ -822,7 +828,7 @@ body {
 }
 
 .welcome-kicker {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--blue);
@@ -832,29 +838,29 @@ body {
 .welcome-title {
   margin: 0 0 4px;
   font-family: Georgia, "Times New Roman", "PingFang SC", serif;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--navy);
 }
 
 .welcome-sub {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 
 .welcome-points {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
 .welcome-point {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 11px 13px;
+  padding: 12px 14px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -862,29 +868,31 @@ body {
 
 .welcome-num {
   flex: 0 0 auto;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 13px;
+  min-width: 38px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+  font-size: 12px;
   font-weight: 700;
   color: var(--navy);
   background: var(--blue-soft);
   border: 1px solid var(--blue-border);
   border-radius: 4px;
-  padding: 1px 6px;
-  margin-top: 1px;
+  padding: 2px 7px;
+  margin-top: 2px;
 }
 
 .welcome-point strong {
   display: block;
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--ink);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .welcome-point p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .welcome-actions {
@@ -1578,40 +1586,20 @@ footer {
 }
 
 .welcome-section-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin: 0 0 8px;
-}
-
-.welcome-update-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 11px 13px;
-  margin-bottom: 18px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.welcome-update-item {
   font-size: 12.5px;
-  color: var(--ink-secondary);
-  line-height: 1.5;
-}
-
-.welcome-update-item strong {
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--navy);
+  margin: 14px 0 8px;
 }
 
-.tour-finish-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
+@keyframes tourNudge {
+  0%, 100% { box-shadow: var(--shadow-lg); }
+  50% { box-shadow: 0 0 0 3px var(--blue), var(--shadow-lg); }
+}
+
+.tour-popover-nudge {
+  animation: tourNudge 0.3s ease;
 }
 
 .job-card.deeplink-focus {

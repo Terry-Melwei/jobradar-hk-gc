@@ -5,6 +5,11 @@
  */
 
 import { LANG_OPTIONS, hasSavedLang } from './i18n.js';
+import {
+  LATEST_RELEASE,
+  hasSeenCurrentRelease,
+  markCurrentReleaseSeen,
+} from './changelog.js';
 
 const TOUR_STORAGE_KEY = 'jobradar_tour_done_v3';
 const ARCHIVE_TOUR_STORAGE_KEY = 'jobradar_archive_tour_done_v1';
@@ -36,11 +41,13 @@ const TOUR_COPY = {
       ],
       updateRules: [
         {
-          heading: '已接入企业官网 · 每日 08:00 (HKT) 自动更新：',
+          badge: '每日',
+          heading: '已接入企业官网 · 每日 08:00 (HKT) 自动更新',
           desc: '每天早上自动巡检已直连的企业官方招聘系统，新岗自动上线、已关闭或过期链接自动下架。',
         },
         {
-          heading: '新增头部机构与非标官网 · 每周巡检 & 双周扩容：',
+          badge: '每周',
+          heading: '新增头部机构与非标官网 · 每周巡检 & 双周扩容',
           desc: '每周检查接口健康度并持续排查新开放的头部公司官网接口；双周人工核验补充 MBB、外资投行、太古、科技大厂等非标准系统新岗。',
         },
       ],
@@ -49,9 +56,7 @@ const TOUR_COPY = {
     skip: '跳过',
     prev: '上一步',
     next: '下一步 →',
-    finish: '开始使用',
-    finishWizardBtn: '配置 6 维画像开始 →',
-    finishResumeBtn: '📄 本地解析简历开始 →',
+    finish: '开始你的求职之旅 →',
     steps: [
       {
         selector: '[data-tour="schedule"]',
@@ -93,7 +98,7 @@ const TOUR_COPY = {
         selector: '[data-tour="profile"]',
         title: '准备出发：配置画像或本地解析简历',
         body: '指引已完成！现在回到顶部个人画像区——你可以先勾选 6 维背景条件，或者直接切换到「本地解析简历」拖入/粘贴简历，开启你的高效求职之旅。',
-        actionTip: '提示：简历仅在浏览器内存中解析，绝不上传至任何服务器。',
+        actionTip: '点击下方按钮即可直接在这里开始设置，简历仅在浏览器本地解析，绝不上传。',
         isProfileHandoff: true,
       },
     ],
@@ -124,11 +129,13 @@ const TOUR_COPY = {
       ],
       updateRules: [
         {
-          heading: 'Connected Employer Portals · Daily 08:00 HKT:',
+          badge: 'Daily',
+          heading: 'Connected Employer Portals · Daily 08:00 HKT',
           desc: 'Already-connected official ATS boards are checked automatically every morning to publish new openings and remove closed links.',
         },
         {
-          heading: 'New Employers & Curated Portals · Weekly & Biweekly:',
+          badge: 'Weekly',
+          heading: 'New Employers & Curated Portals · Weekly & Biweekly',
           desc: 'Weekly health & new-interface patrols expand our connected company list, alongside biweekly manual verification of non-ATS flagship firms (MBB, BB banks, Swire, major tech).',
         },
       ],
@@ -137,9 +144,7 @@ const TOUR_COPY = {
     skip: 'Skip',
     prev: 'Back',
     next: 'Next →',
-    finish: 'Get Started',
-    finishWizardBtn: 'Set 6-Field Profile →',
-    finishResumeBtn: '📄 Parse Local Resume →',
+    finish: 'Start Your Journey →',
     steps: [
       {
         selector: '[data-tour="schedule"]',
@@ -180,8 +185,8 @@ const TOUR_COPY = {
       {
         selector: '[data-tour="profile"]',
         title: 'Ready to Start: Set Profile or Parse Local Resume',
-        body: 'You are all set! Right here in the Profile Panel, pick your 6-field background or load your local resume to personalize matches and start your JobRadar journey.',
-        actionTip: 'Privacy: Your resume is parsed strictly inside browser memory and never leaves your device.',
+        body: 'You are all set! Right here in the Profile Panel, set your 6-field background or switch to Local Resume Parser to personalize matches and start your JobRadar journey.',
+        actionTip: 'Click below to start right here—your resume is parsed strictly in-browser and never leaves your device.',
         isProfileHandoff: true,
       },
     ],
@@ -246,7 +251,7 @@ const ARCHIVE_TOUR_COPY = {
 };
 
 let currentIdx = 0;
-let activeTourMode = 'main'; // 'main' | 'archive'
+let activeTourMode = 'main'; // 'main' | 'archive' | 'whatsnew'
 let activeEl = null;
 let overlayEl = null;
 let popoverEl = null;
@@ -255,11 +260,23 @@ let getLangFn = () => 'zh';
 let onLangChangeFn = () => {};
 let onTourFinishToProfileFn = null;
 
+function nudgePopover() {
+  if (!popoverEl) return;
+  popoverEl.classList.remove('tour-popover-nudge');
+  void popoverEl.offsetWidth;
+  popoverEl.classList.add('tour-popover-nudge');
+  setTimeout(() => popoverEl?.classList.remove('tour-popover-nudge'), 320);
+}
+
 function ensureElements() {
   if (!overlayEl) {
     overlayEl = document.createElement('div');
     overlayEl.className = 'tour-backdrop hidden';
-    overlayEl.addEventListener('click', endTour);
+    // Never dismiss tour on accidental grey backdrop click — gently nudge popover instead
+    overlayEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nudgePopover();
+    });
     document.body.appendChild(overlayEl);
   }
   if (!popoverEl) {
@@ -343,8 +360,12 @@ function renderWelcome() {
   const updateRulesHtml = (w.updateRules || [])
     .map(
       (r) => `
-      <div class="welcome-update-item">
-        <strong>${r.heading}</strong>${r.desc}
+      <div class="welcome-point">
+        <span class="welcome-num">${r.badge}</span>
+        <div>
+          <strong>${r.heading}</strong>
+          <p>${r.desc}</p>
+        </div>
       </div>
     `
     )
@@ -369,7 +390,7 @@ function renderWelcome() {
     <div class="welcome-points">${pointsHtml}</div>
 
     <div class="welcome-section-label">${w.sec2Label}</div>
-    <div class="welcome-update-box">${updateRulesHtml}</div>
+    <div class="welcome-points">${updateRulesHtml}</div>
 
     <div class="welcome-actions">
       <button type="button" class="btn" id="welcomeDismissBtn">${w.dismiss}</button>
@@ -395,15 +416,79 @@ function renderWelcome() {
   });
 }
 
+function renderWhatsNewCard() {
+  clearHighlight();
+  const lang = getLangFn();
+  const rel = LATEST_RELEASE[lang] || LATEST_RELEASE.zh;
+
+  popoverEl.classList.add('tour-welcome-card');
+  popoverEl.style.width = '';
+  popoverEl.style.top = '50%';
+  popoverEl.style.left = '50%';
+  popoverEl.style.transform = 'translate(-50%, -50%)';
+
+  const itemsHtml = rel.highlights
+    .map(
+      (h) => `
+      <div class="welcome-point">
+        <span class="welcome-num">${h.tag}</span>
+        <div>
+          <strong>${h.heading}</strong>
+          <p>${h.desc}</p>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  popoverEl.innerHTML = `
+    <div class="welcome-header">
+      <div>
+        <div class="welcome-kicker">${rel.badgeLabel}</div>
+        <h3 class="welcome-title">${rel.title}</h3>
+        <p class="welcome-sub">${rel.subtitle}</p>
+      </div>
+      <button type="button" class="tour-skip" id="tourSkipBtn" aria-label="${rel.closeBtn}">${rel.closeBtn}</button>
+    </div>
+
+    <div class="welcome-points">${itemsHtml}</div>
+
+    <div class="welcome-actions">
+      <button type="button" class="btn" id="whatsNewDismissBtn">${rel.closeBtn}</button>
+      <button type="button" class="btn btn-primary" id="whatsNewTourBtn">${rel.tourBtn}</button>
+    </div>
+  `;
+
+  popoverEl.classList.remove('hidden');
+  overlayEl.classList.remove('hidden');
+
+  document.getElementById('tourSkipBtn').addEventListener('click', endTour);
+  document.getElementById('whatsNewDismissBtn').addEventListener('click', endTour);
+  document.getElementById('whatsNewTourBtn').addEventListener('click', () => {
+    markCurrentReleaseSeen();
+    currentIdx = 1;
+    renderStep(1);
+  });
+}
+
 function renderStep(idx) {
   if (activeTourMode === 'main' && idx === 0) {
     renderWelcome();
     return;
   }
+  if (activeTourMode === 'whatsnew' && idx === 0) {
+    renderWhatsNewCard();
+    return;
+  }
 
   const lang = getLangFn();
-  const copy = activeTourMode === 'archive' ? ARCHIVE_TOUR_COPY[lang] || ARCHIVE_TOUR_COPY.zh : TOUR_COPY[lang] || TOUR_COPY.zh;
-  const steps = copy.steps;
+  const copy =
+    activeTourMode === 'archive'
+      ? ARCHIVE_TOUR_COPY[lang] || ARCHIVE_TOUR_COPY.zh
+      : activeTourMode === 'whatsnew'
+        ? LATEST_RELEASE[lang] || LATEST_RELEASE.zh
+        : TOUR_COPY[lang] || TOUR_COPY.zh;
+  const steps = activeTourMode === 'whatsnew' ? copy.tourSteps : copy.steps;
   const step = steps[idx - 1];
   if (!step) {
     endTour();
@@ -430,15 +515,6 @@ function renderStep(idx) {
   const disablePrev = activeTourMode === 'archive' && idx === 1;
   const isProfileHandoff = Boolean(step.isProfileHandoff);
 
-  const rightActionHtml = isProfileHandoff
-    ? `
-      <div class="tour-finish-actions">
-        <button type="button" class="btn btn-sm" id="tourFinishWizardBtn">${copy.finishWizardBtn}</button>
-        <button type="button" class="btn btn-sm btn-primary" id="tourFinishResumeBtn">${copy.finishResumeBtn}</button>
-      </div>
-    `
-    : `<button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${isLast ? copy.finish : copy.next}</button>`;
-
   popoverEl.innerHTML = `
     <div class="tour-step-meta">
       <span>${copy.stepLabel(idx, steps.length)}</span>
@@ -449,7 +525,7 @@ function renderStep(idx) {
     <p class="tour-tip">${step.actionTip}</p>
     <div class="tour-actions">
       <button type="button" class="btn btn-sm" id="tourPrevBtn" ${disablePrev ? 'disabled' : ''}>${copy.prev}</button>
-      ${rightActionHtml}
+      <button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${isLast ? copy.finish : copy.next}</button>
     </div>
   `;
 
@@ -464,25 +540,17 @@ function renderStep(idx) {
       renderStep(currentIdx);
     }
   });
-  if (isProfileHandoff) {
-    document.getElementById('tourFinishWizardBtn').addEventListener('click', () => {
+  document.getElementById('tourNextBtn').addEventListener('click', () => {
+    if (isLast) {
       endTour();
-      if (onTourFinishToProfileFn) onTourFinishToProfileFn('wizard');
-    });
-    document.getElementById('tourFinishResumeBtn').addEventListener('click', () => {
-      endTour();
-      if (onTourFinishToProfileFn) onTourFinishToProfileFn('resume');
-    });
-  } else {
-    document.getElementById('tourNextBtn').addEventListener('click', () => {
-      if (isLast) {
-        endTour();
-      } else {
-        currentIdx += 1;
-        renderStep(currentIdx);
+      if (isProfileHandoff && onTourFinishToProfileFn) {
+        onTourFinishToProfileFn();
       }
-    });
-  }
+    } else {
+      currentIdx += 1;
+      renderStep(currentIdx);
+    }
+  });
 
   positionPopover(target);
   setTimeout(() => {
@@ -528,6 +596,17 @@ export function startArchiveTour() {
   window.addEventListener('scroll', handleResizeOrScroll, { passive: true });
 }
 
+export function openWhatsNewModal() {
+  ensureElements();
+  activeTourMode = 'whatsnew';
+  isOpen = true;
+  currentIdx = 0;
+  renderStep(0);
+  window.addEventListener('keydown', handleKeydown);
+  window.addEventListener('resize', handleResizeOrScroll);
+  window.addEventListener('scroll', handleResizeOrScroll, { passive: true });
+}
+
 export function endTour() {
   const finishedMode = activeTourMode;
   isOpen = false;
@@ -543,19 +622,34 @@ export function endTour() {
   try {
     if (finishedMode === 'archive') {
       localStorage.setItem(ARCHIVE_TOUR_STORAGE_KEY, '1');
+    } else if (finishedMode === 'whatsnew') {
+      markCurrentReleaseSeen();
     } else {
       localStorage.setItem(TOUR_STORAGE_KEY, '1');
+      markCurrentReleaseSeen();
     }
   } catch (_) {}
 }
 
 export function maybeStartTourOnFirstVisit() {
+  let doneMain = false;
   try {
-    if (hasSavedLang() && localStorage.getItem(TOUR_STORAGE_KEY) === '1') return;
+    doneMain = hasSavedLang() && localStorage.getItem(TOUR_STORAGE_KEY) === '1';
   } catch (_) {}
-  setTimeout(() => {
-    startTour();
-  }, 240);
+
+  if (!doneMain) {
+    setTimeout(() => {
+      startTour();
+    }, 240);
+    return;
+  }
+
+  // Returning visitor after a new release -> show What's New floating modal once
+  if (!hasSeenCurrentRelease()) {
+    setTimeout(() => {
+      if (!isOpen) openWhatsNewModal();
+    }, 260);
+  }
 }
 
 export function maybeStartArchiveTourOnFirstVisit() {

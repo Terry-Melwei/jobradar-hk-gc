@@ -15,6 +15,7 @@ import {
   configureTour,
   maybeStartArchiveTourOnFirstVisit,
   maybeStartTourOnFirstVisit,
+  openWhatsNewModal,
   startArchiveTour,
   startTour,
 } from './tour.js';
@@ -256,6 +257,7 @@ function applyStaticTranslations() {
   document.getElementById('startTourBtn').textContent = t.quickTour;
   document.getElementById('openContributeBtn').textContent = t.contributeBtn;
   document.getElementById('moreMenuBtn').textContent = t.moreMenuBtn;
+  document.getElementById('openWhatsNewBtn').textContent = t.whatsNewMenuEntry;
   document.getElementById('exportCsvBtn').textContent = t.exportCsv;
   document.getElementById('exportJsonBtn').textContent = t.exportJson;
   document.getElementById('importJsonBtn').textContent = t.importJson;
@@ -1421,6 +1423,12 @@ function bindGlobalEvents() {
     moreBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   });
 
+  document.getElementById('openWhatsNewBtn').addEventListener('click', () => {
+    closeAllMenus();
+    if (state.activeView !== 'radar') switchMainView('radar');
+    openWhatsNewModal();
+  });
+
   document.getElementById('openByokSettingsBtn').addEventListener('click', () => {
     closeAllMenus();
     openByokModal();
@@ -1521,15 +1529,11 @@ function bindGlobalEvents() {
   configureTour({
     getLang: () => state.lang,
     onLanguageChange: (lang) => setAppLanguage(lang, false),
-    onTourFinishToProfile: (mode) => {
+    onTourFinishToProfile: () => {
       if (state.activeView !== 'radar') switchMainView('radar');
-      setProfileDrawerOpen(true, mode === 'resume' ? 'resume' : 'wizard');
+      setProfileDrawerOpen(true);
       const panel = document.querySelector('[data-tour="profile"]');
       if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => {
-        const focusTarget = document.getElementById(mode === 'resume' ? 'resumePaste' : 'schoolTier');
-        if (focusTarget) focusTarget.focus();
-      }, 280);
     },
   });
   document.getElementById('startTourBtn').addEventListener('click', () => {

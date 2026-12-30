@@ -23,11 +23,13 @@
             <button type="button" class="lang-switch-btn active" data-lang-btn="zh">简中为主，辅以英文</button>
             <button type="button" class="lang-switch-btn" data-lang-btn="en">English</button>
           </div>
-          <button type="button" class="btn btn-sm" id="startTourBtn">📖 新手引导</button>
+          <button type="button" class="btn btn-sm btn-guide" id="startTourBtn">📖 新手引导</button>
           <button type="button" class="btn btn-sm" id="openContributeBtn">共建 / 反馈</button>
           <div class="more-menu-wrap" id="moreMenuWrap">
             <button type="button" class="btn btn-sm" id="moreMenuBtn" aria-haspopup="true" aria-expanded="false">更多 ▾</button>
             <div class="more-menu-dropdown hidden" id="moreMenuDropdown" role="menu">
+              <button type="button" class="more-menu-item" id="openWhatsNewBtn" role="menuitem">✨ 更新日志</button>
+              <div class="more-menu-divider"></div>
               <button type="button" class="more-menu-item" id="exportCsvBtn" role="menuitem">导出 Excel (CSV)</button>
               <button type="button" class="more-menu-item" id="exportJsonBtn" role="menuitem">导出进度备份</button>
               <button type="button" class="more-menu-item" id="importJsonBtn" role="menuitem">导入备份</button>
@@ -208,7 +210,7 @@
       <div class="archive-banner" data-archive-tour="banner">
         <div class="archive-banner-top">
           <h2 id="archiveBannerTitle">已投递岗位本地存档（防下架备忘箱）</h2>
-          <button type="button" class="btn btn-sm" id="startArchiveTourBtn">📖 存档操作指引</button>
+          <button type="button" class="btn btn-sm btn-guide" id="startArchiveTourBtn">📖 存档操作指引</button>
         </div>
         <p id="archiveBannerDesc">
           合规说明：并非每一个岗位都自带完整官网 JD——受企业官网数据保护与平台条款限制，本站仅收录客观结构化要素与直达链接，不抓取和托管雇主原文。点击「✅ 已申请」或「🎯 笔面试中」后，建议顺手将官网 JD 复制粘贴到对应卡片中（仅保存在你的本机浏览器），日后即便官网下架也能随时回查，并在「复制给 AI 备面」及导出 Markdown / CSV 时自动带出。
