@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  ALL_LEVELS,
   DEFAULT_PROFILE,
   computeDynamicRisks,
+  countLocationCandidates,
   filterAndSortJobs,
   getProfileScopedJobs,
   scoreJob,
@@ -21,6 +23,7 @@ import {
   setArchiveUserJd,
   upsertArchiveEntry,
 } from '../web/archive.js';
+import { buildDeadlineIcs, buildShareUrl, parseDeepLinkParams } from '../web/ics.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const jobsPath = path.join(__dirname, '..', 'web', 'data', 'jobs.json');
@@ -207,6 +210,48 @@ assert.ok(aiPromptFallbackEn.includes('Structured Role Brief') && !/[\u4e00-\u9f
 const clearedMap = setArchiveUserJd(archiveMap, sampleJobA.id, '   ');
 assert.equal(getArchivedFullJd(clearedMap[sampleJobA.id], 'en').isUserSavedFullJd, false);
 
+// 8. Test UX Overhaul: HK + Mainland default scope, Singapore (+N) counter, honest eligibility vs resume match, sorting, .ics & deep-link
+assert.ok(!DEFAULT_PROFILE.locations.includes('新加坡/APAC'), 'Default locations must focus on HK + Mainland Tier-1 only');
+assert.ok(!ALL_LEVELS.some((l) => l.key === 'senior'), 'Empty senior level must be removed from ALL_LEVELS');
+const sgCount = countLocationCandidates(jobs, DEFAULT_PROFILE, '新加坡/APAC');
+assert.ok(sgCount > 0, `Expected >0 opt-in Singapore/APAC roles, got ${sgCount}`);
+
+// Without resume: honest eligibility badge & zero redundant 赛道匹配/地点契合 pills
+const noResumeScored = scoreJob(jobs[0], DEFAULT_PROFILE, null, '2026-12-30', 'zh');
+assert.equal(noResumeScored.hasResume, false);
+assert.ok(['strong', 'caution', 'stretch'].includes(noResumeScored.eligibilityTier));
+assert.ok(!noResumeScored.matchedItems.includes('赛道匹配') && !noResumeScored.matchedItems.includes('地点契合'));
+
+const noResumeEn = scoreJob(cantoneseJob, personaNol, null, '2026-12-30', 'en');
+assert.equal(noResumeEn.eligibilityTier, 'stretch');
+assert.ok(!/[\u4e00-\u9fff]/.test(noResumeEn.eligibilityLabel));
+
+// With resume: hasResume=true and matched skills shown
+const withResumeScored = scoreJob(cantoneseJob, personaNol, parsed, '2026-12-30', 'en');
+assert.equal(withResumeScored.hasResume, true);
+
+// Sorting modes ('deadline', 'newest', 'match')
+const byDeadline = filterAndSortJobs(jobs, { activeTab: 'all', sortBy: 'deadline' }, DEFAULT_PROFILE, null, {}, '2026-12-30', 'zh');
+assert.ok(byDeadline.length > 0);
+const byNewest = filterAndSortJobs(jobs, { activeTab: 'all', sortBy: 'newest' }, DEFAULT_PROFILE, null, {}, '2026-12-30', 'zh');
+assert.equal(byNewest.length, byDeadline.length);
+
+// .ics Calendar generator & Deep-link helpers
+const fixedDdlJob = jobs.find((j) => /^\d{4}-\d{2}-\d{2}$/.test(String(j.deadline_date || '')));
+const rollingJob = jobs.find((j) => !j.deadline_date);
+assert.ok(fixedDdlJob, 'Expected at least 1 fixed-deadline job');
+const icsZh = buildDeadlineIcs(fixedDdlJob, 'zh');
+const icsEn = buildDeadlineIcs(fixedDdlJob, 'en');
+assert.ok(icsZh && icsZh.includes('BEGIN:VCALENDAR') && icsZh.includes('BEGIN:VALARM') && icsZh.includes('END:VCALENDAR'));
+assert.ok(icsEn && icsEn.includes('[Deadline]') && !/[\u4e00-\u9fff]/.test(icsEn), 'EN .ics must have zero CJK');
+if (rollingJob) assert.equal(buildDeadlineIcs(rollingJob, 'zh'), null, 'Rolling job must return null for .ics');
+
+const shareLink = buildShareUrl('https://jobradar-hk-gc.terry162450.workers.dev/?old=1#hash', fixedDdlJob.id);
+assert.ok(shareLink.includes(`?job=${encodeURIComponent(fixedDdlJob.id)}`) && !shareLink.includes('old=1'));
+const parsedLink = parseDeepLinkParams(`?job=${encodeURIComponent(fixedDdlJob.id)}&loc=%E9%A6%99%E6%B8%AF`);
+assert.equal(parsedLink.jobId, fixedDdlJob.id);
+assert.equal(parsedLink.loc, '香港');
+
 console.log(
-  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, 0 public verbatim JDs, local paste-JD priority & fallback verified, ${parsed.skills.length} resume skills, 0 CJK leaks in EN mode).`
+  `ALL FRONTEND LOGIC TESTS PASSED (${jobs.length} total jobs, ${sgCount} opt-in SG roles, 0 public verbatim JDs, local paste-JD, honest eligibility, .ics & deep-links verified, ${parsed.skills.length} resume skills, 0 CJK leaks in EN mode).`
 );

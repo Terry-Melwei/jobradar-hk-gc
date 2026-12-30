@@ -24,190 +24,187 @@
             <button type="button" class="lang-switch-btn" data-lang-btn="en">English</button>
           </div>
           <button type="button" class="btn btn-sm btn-outline-blue" id="startTourBtn">📖 新手引导</button>
-          <button type="button" class="btn btn-sm" id="openContributeBtn">共建 / 反馈岗位</button>
-          <a class="btn btn-sm btn-ghost" id="skillBtn" href="#" target="_blank" rel="noopener noreferrer">AI Skill</a>
-          <a class="btn btn-sm btn-ghost" id="githubRepoBtn" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" class="btn btn-sm" id="openContributeBtn">共建 / 反馈</button>
+          <div class="more-menu-wrap" id="moreMenuWrap">
+            <button type="button" class="btn btn-sm" id="moreMenuBtn" aria-haspopup="true" aria-expanded="false">更多 ▾</button>
+            <div class="more-menu-dropdown hidden" id="moreMenuDropdown" role="menu">
+              <button type="button" class="more-menu-item" id="exportCsvBtn" role="menuitem">导出 Excel (CSV)</button>
+              <button type="button" class="more-menu-item" id="exportJsonBtn" role="menuitem">导出进度备份</button>
+              <button type="button" class="more-menu-item" id="importJsonBtn" role="menuitem">导入备份</button>
+              <div class="more-menu-divider"></div>
+              <button type="button" class="more-menu-item" id="openByokSettingsBtn" role="menuitem">🤖 AI 深度诊断 (BYOK)</button>
+              <div class="more-menu-divider"></div>
+              <a class="more-menu-item" id="skillBtn" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">AI Agent Skill ↗</a>
+              <a class="more-menu-item" id="githubRepoBtn" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">GitHub ↗</a>
+            </div>
+            <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+          </div>
         </div>
       </div>
       <div class="schedule-strip" id="scheduleStrip" data-tour="schedule">正在加载更新状态...</div>
     </header>
 
-    <!-- Primary 2-View Switcher (Job Radar | Applied Archive Vault) -->
+    <!-- Primary 2-View Switcher (Sticky on Mobile) -->
     <nav class="view-switcher" data-tour="view-switcher" aria-label="Main Navigation">
       <button type="button" class="view-tab active" id="viewRadarBtn" data-view="radar">岗位雷达</button>
       <button type="button" class="view-tab" id="viewArchiveBtn" data-view="archive">已投存档 (0)</button>
     </nav>
 
     <div id="radarView">
-    <!-- Dual-Mode Personalization Panel -->
-    <section class="panel" data-tour="profile" aria-label="个性化求职画像与本地简历匹配">
-      <div class="panel-header">
-        <div class="panel-title-wrap">
-          <h2 class="panel-title">个人求职匹配</h2>
-          <span class="live-scope-pill" id="liveScopePill">匹配中...</span>
-          <div class="mode-tabs" role="tablist">
-            <button type="button" class="mode-tab active" data-mode="wizard" role="tab">免简历 · 6 维勾选</button>
-            <button type="button" class="mode-tab" data-mode="resume" role="tab">本地解析简历</button>
+      <!-- Collapsed-by-Default 1-Line Profile Bar + Drawer -->
+      <section class="panel profile-panel" data-tour="profile" aria-label="Personal Match Profile">
+        <div class="profile-bar">
+          <div class="profile-bar-info">
+            <span class="profile-summary-text" id="profileSummaryText">当前画像：加载中...</span>
+            <span class="live-scope-pill" id="liveScopePill">筛选中...</span>
           </div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="btn btn-sm btn-ghost" id="resetProfileBtn">重置条件</button>
-          <button type="button" class="btn btn-sm btn-ghost" id="toggleProfileBtn">收起 ▴</button>
-        </div>
-      </div>
-
-      <div id="profileBody">
-        <!-- Tab 1: 6-Dimension Wizard -->
-        <div id="wizardPane" class="profile-grid">
-          <div class="field">
-            <label for="schoolTier">1. 院校背景档次</label>
-            <select id="schoolTier">
-              <option value="hk_top3">香港前三 / 港五高校</option>
-              <option value="overseas_top50">海外名校 (QS/USNews Top 50)</option>
-              <option value="c9_985">内地 C9 / 985 高校</option>
-              <option value="211_fin">内地 211 / 财经政法强校</option>
-              <option value="other">其他本科 / 硕士院校</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="degreeLevel">2. 当前学历</label>
-            <select id="degreeLevel">
-              <option value="undergrad">本科在读 (Undergrad)</option>
-              <option value="master">硕士 / MBA 在读</option>
-              <option value="phd">博士在读 (PhD)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="gradYear">3. 预计毕业年份</label>
-            <select id="gradYear">
-              <option value="2026">2026 届</option>
-              <option value="2027">2027 届</option>
-              <option value="2028">2028 届</option>
-              <option value="2029">2029 届及以后</option>
-              <option value="working">已毕业 / 在职</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="cantoneseLevel">粤语水平</label>
-            <select id="cantoneseLevel">
-              <option value="basic">基础 / 不会粤语</option>
-              <option value="fluent">粤语流利 / 母语</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="gpaBand">GPA 区间</label>
-            <select id="gpaBand">
-              <option value="high">GPA ≥ 3.5 / 4.0（或 2:1+）</option>
-              <option value="mid">GPA 3.2 – 3.5</option>
-              <option value="low">GPA &lt; 3.2 或暂不填写</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="visaStatus">香港工作资格 / 签证</label>
-            <select id="visaStatus">
-              <option value="hk_nol">非本地生学生签（持 HK NOL）</option>
-              <option value="hk_pr">香港本地生 / 永居 / IANG</option>
-              <option value="cn_only">仅内地 / 需签证赞助</option>
-              <option value="hk_local_only">仅香港本地工作（不考虑内地）</option>
-            </select>
-          </div>
-
-          <div class="field full">
-            <label>4. 目标岗位类型（多选，实时联动下方统计与列表）</label>
-            <div class="chip-group" id="levelChips"></div>
-          </div>
-
-          <div class="field full">
-            <label>5. 目标行业 / 赛道（多选，实时联动下方统计与列表）</label>
-            <div class="chip-group" id="trackChips"></div>
-          </div>
-
-          <div class="field full">
-            <label>6. 意向城市与办公地（多选，实时联动下方统计与列表）</label>
-            <div class="chip-group" id="locationChips"></div>
+          <div class="profile-bar-actions">
+            <button type="button" class="btn btn-sm" id="toggleProfileBtn">编辑画像 ▾</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" id="quickResumeBtn">📄 本地解析简历</button>
           </div>
         </div>
 
-        <!-- Tab 2: Client-Side Resume Parser -->
-        <div id="resumePane" class="hidden">
-          <div class="privacy-banner">
-            简历仅在你的浏览器内存中解析提取关键词，绝不上传至任何服务器。
+        <div id="profileBody" class="profile-drawer hidden">
+          <div class="profile-drawer-header">
+            <div class="mode-tabs" role="tablist">
+              <button type="button" class="mode-tab active" data-mode="wizard" role="tab">背景条件 (6项)</button>
+              <button type="button" class="mode-tab" data-mode="resume" role="tab">本地解析简历</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="resetProfileBtn">重置画像</button>
           </div>
-          <div class="dropzone" id="resumeDropzone">
-            <strong>点击选择或拖拽简历文件到此处</strong>
-            <p>支持 .pdf / .docx / .txt / .md（首次解析 PDF/DOCX 将按需加载前端解析库）</p>
-            <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt,.md" class="hidden" />
-          </div>
-          <div class="resume-paste-wrap field">
-            <label for="resumePaste">或者直接粘贴简历文本（适合扫描版 PDF 或快速体验）：</label>
-            <textarea id="resumePaste" rows="4" placeholder="粘贴你的教育背景、实习经历与技能清单（如 Python, SQL, DCF, Bloomberg, 咨询/投行项目）..."></textarea>
-            <div>
-              <button type="button" class="btn btn-primary btn-sm" id="parsePasteBtn">本地解析文本并打分</button>
+
+          <!-- Tab 1: 6 Personal Background Dimensions (No duplicate track/loc/level chips) -->
+          <div id="wizardPane" class="profile-grid">
+            <div class="field">
+              <label for="schoolTier">1. 院校背景档次</label>
+              <select id="schoolTier">
+                <option value="hk_top3">香港前三 / 港五高校</option>
+                <option value="overseas_top50">海外名校 (QS/USNews Top 50)</option>
+                <option value="c9_985">内地 C9 / 985 高校</option>
+                <option value="211_fin">内地 211 / 财经政法强校</option>
+                <option value="other">其他本科 / 硕士院校</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="degreeLevel">2. 当前学历</label>
+              <select id="degreeLevel">
+                <option value="undergrad">本科在读 (Undergrad)</option>
+                <option value="master">硕士 / MBA 在读</option>
+                <option value="phd">博士在读 (PhD)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gradYear">3. 预计毕业年份</label>
+              <select id="gradYear">
+                <option value="2026">2026 届</option>
+                <option value="2027">2027 届</option>
+                <option value="2028">2028 届</option>
+                <option value="2029">2029 届及以后</option>
+                <option value="working">已毕业 / 在职</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cantoneseLevel">粤语水平</label>
+              <select id="cantoneseLevel">
+                <option value="basic">基础 / 不会粤语</option>
+                <option value="fluent">粤语流利 / 母语</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gpaBand">GPA 区间</label>
+              <select id="gpaBand">
+                <option value="high">GPA ≥ 3.5 / 4.0（或 2:1+）</option>
+                <option value="mid">GPA 3.2 – 3.5</option>
+                <option value="low">GPA &lt; 3.2 或暂不填写</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="visaStatus">香港工作资格 / 签证</label>
+              <select id="visaStatus">
+                <option value="hk_nol">非本地生学生签（持 HK NOL）</option>
+                <option value="hk_pr">香港本地生 / 永居 / IANG</option>
+                <option value="cn_only">仅内地 / 需签证赞助</option>
+                <option value="hk_local_only">仅香港本地工作（不考虑内地）</option>
+              </select>
             </div>
           </div>
-          <div id="resumeSummaryBox" class="resume-summary hidden"></div>
+
+          <!-- Tab 2: Client-Side Resume Parser -->
+          <div id="resumePane" class="hidden">
+            <div class="privacy-banner">
+              简历仅在你的浏览器内存中解析提取关键词，绝不上传至任何服务器。
+            </div>
+            <div class="dropzone" id="resumeDropzone">
+              <strong>点击选择或拖拽简历文件到此处</strong>
+              <p>支持 .pdf / .docx / .txt / .md（首次解析 PDF/DOCX 将按需加载前端解析库）</p>
+              <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt,.md" class="hidden" />
+            </div>
+            <div class="resume-paste-wrap field">
+              <label for="resumePaste">或者直接粘贴简历文本（适合扫描版 PDF 或快速体验）：</label>
+              <textarea id="resumePaste" rows="4" placeholder="粘贴你的教育背景、实习经历与技能清单（如 Python, SQL, DCF, Bloomberg, 咨询/投行项目）..."></textarea>
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" id="parsePasteBtn">本地解析文本并打分</button>
+              </div>
+            </div>
+            <div id="resumeSummaryBox" class="resume-summary hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Returning-User "New Since Last Visit" Slim Banner -->
+      <div class="new-since-banner hidden" id="newSinceBanner" role="status">
+        <span id="newSinceText"></span>
+        <div class="new-since-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="filterNewSinceBtn">只看新增</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="dismissNewSinceBtn">关闭</button>
         </div>
       </div>
-    </section>
 
-    <!-- KPI Strip (Real-Time Scoped to User Profile) -->
-    <section class="kpi-grid" id="kpiGrid" data-tour="kpis" aria-label="申请进度统计"></section>
+      <!-- Unified Filter & Sort Panel (Zero Duplicate Dropdowns) -->
+      <section class="panel unified-filters" data-tour="filters" aria-label="Filters and Sorting">
+        <div class="filter-top-row">
+          <input id="searchInput" type="search" placeholder="搜索公司、岗位、技能或备注..." />
+          <select id="sortSelect" aria-label="Sort Jobs">
+            <option value="recommended">排序：默认推荐</option>
+            <option value="deadline">排序：截止最快</option>
+            <option value="newest">排序：最新收录</option>
+            <option value="match">排序：匹配最高</option>
+          </select>
+          <label class="strong-fit-toggle">
+            <input type="checkbox" id="onlyMatchToggle" />
+            <span id="onlyMatchLabel">仅看高度符合</span>
+          </label>
+          <button type="button" class="btn btn-sm btn-ghost" id="resetFiltersBtn">重置筛选</button>
+        </div>
 
-    <!-- Filter & Search Bar -->
-    <section class="panel" aria-label="状态与关键词检索">
-      <div class="tabs" id="statusTabs"></div>
-      <div class="controls">
-        <select id="trackFilter">
-          <option value="">当前范围内全部行业</option>
-          <option value="管理与战略咨询">管理与战略咨询</option>
-          <option value="投行与资本市场">投行与资本市场</option>
-          <option value="买方投研与一级市场">买方投研与一级市场</option>
-          <option value="科技/AI战略与商分">科技/AI战略与商分</option>
-          <option value="跨国企业管培/商分/财务">跨国企业管培/商分/财务</option>
-        </select>
-        <select id="locationFilter">
-          <option value="">当前范围内全部地点</option>
-          <option value="香港">香港</option>
-          <option value="深圳">深圳</option>
-          <option value="上海">上海</option>
-          <option value="北京">北京</option>
-          <option value="新加坡/APAC">新加坡/APAC</option>
-          <option value="远程">远程</option>
-        </select>
-        <select id="levelFilter">
-          <option value="">当前范围内全部类型</option>
-          <option value="intern_summer">2027 暑期实习</option>
-          <option value="intern_daily">日常 / Off-cycle 实习</option>
-          <option value="grad">应届全职 (Grad)</option>
-          <option value="junior">社招 Junior</option>
-          <option value="senior">社招 Senior</option>
-        </select>
-        <input id="searchInput" type="search" placeholder="搜索公司、岗位、技能或备注..." />
+        <div class="chip-rows">
+          <div class="chip-row">
+            <span class="chip-row-label" id="filterLblTrack">行业</span>
+            <div class="chip-group" id="trackChips"></div>
+          </div>
+          <div class="chip-row">
+            <span class="chip-row-label" id="filterLblLoc">地点</span>
+            <div class="chip-group" id="locationChips"></div>
+          </div>
+          <div class="chip-row">
+            <span class="chip-row-label" id="filterLblLevel">类型</span>
+            <div class="chip-group" id="levelChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONE Unified Status Strip (Replaces Duplicate KPI Cards + Status Tabs) -->
+      <div class="status-strip-wrap" data-tour="kpis">
+        <div class="status-strip" id="statusStrip" role="tablist" aria-label="Application Status"></div>
+        <span class="result-count-inline" id="resultCount">正在加载...</span>
       </div>
-    </section>
 
-    <div class="toolbar-row" data-tour="toolbar">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <span id="resultCount">正在加载...</span>
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--ink);">
-          <input type="checkbox" id="onlyMatchToggle" />
-          仅看高匹配（≥70分）
-        </label>
-      </div>
-      <div class="toolbar-actions">
-        <button type="button" class="btn btn-sm" id="exportCsvBtn">导出 Excel (CSV)</button>
-        <button type="button" class="btn btn-sm" id="exportJsonBtn">导出进度备份</button>
-        <button type="button" class="btn btn-sm" id="importJsonBtn">导入备份</button>
-        <input type="file" id="importJsonInput" accept=".json" class="hidden" />
-      </div>
-    </div>
-
-    <main class="job-list" id="jobList"></main>
+      <main class="job-list" id="jobList"></main>
     </div>
 
     <!-- Applied Job Snapshot Archive Vault -->
@@ -271,15 +268,46 @@
     </footer>
   </div>
 
-  <!-- Optional BYOK Modal -->
+  <!-- Quick Archive & Paste-JD Modal (Triggered from Return-from-Portal Inline Bar) -->
+  <div class="modal-backdrop" id="quickArchiveModal" role="dialog" aria-modal="true" aria-labelledby="quickArchiveTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="quickArchiveTitle">完成投递 · 顺手保全完整 JD</h3>
+        <button type="button" class="btn btn-sm" id="closeQuickArchiveBtn">关闭</button>
+      </div>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink);">
+        <strong id="quickArchiveJobTitle"></strong>
+      </p>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="quickArchiveStatus" id="quickArchiveStatusLabel">当前投递状态</label>
+        <select id="quickArchiveStatus">
+          <option value="applied">✅ 已申请</option>
+          <option value="in_progress">🎯 笔面试中</option>
+        </select>
+      </div>
+      <p class="archive-jd-notice" id="quickArchiveNotice"></p>
+      <div class="field">
+        <textarea class="jd-paste-area" id="quickArchiveJdInput" rows="7"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="btn btn-sm" id="cancelQuickArchiveBtn">关闭</button>
+        <button type="button" class="btn btn-sm btn-primary" id="saveQuickArchiveBtn">保存至已投存档</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional BYOK Modal (Tucked into Header "More" & Card Overflow) -->
   <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokModalTitle">
     <div class="modal">
       <div class="modal-header">
         <h3 id="byokModalTitle">AI 深度诊断 (BYOK · 可选)</h3>
         <button type="button" class="btn btn-sm" id="closeByokBtn">关闭</button>
       </div>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
-        目标岗位：<strong id="byokJobTitle" style="color:var(--ink);"></strong><br />
+      <div class="field" style="margin-bottom:10px;">
+        <label for="byokJobSelect" id="byokSelectJobLabel">选择要诊断的岗位</label>
+        <select id="byokJobSelect"></select>
+      </div>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">
         填入你自己的大模型 API Key，浏览器将直接向服务商请求 1v1 简历微调建议与英文校友内推私信草稿（Key 默认仅存当前标签页 <code>sessionStorage</code>，绝不经由本站）。
       </p>
       <div class="profile-grid">

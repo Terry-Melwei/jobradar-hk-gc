@@ -16,7 +16,6 @@ export const ALL_LEVELS = [
   { key: 'intern_daily', label: '日常/Off-cycle 实习' },
   { key: 'grad', label: '应届全职 (Grad)' },
   { key: 'junior', label: '社招 Junior (1-3年)', note: '扩展中' },
-  { key: 'senior', label: '社招 Senior (3年+)', note: '扩展中' },
 ];
 
 export const ALL_LOCATIONS = [
@@ -34,7 +33,7 @@ export const DEFAULT_PROFILE = {
   gradYear: 2028,
   levels: ['intern_summer', 'intern_daily', 'grad'],
   tracks: [...ALL_TRACKS],
-  locations: ['香港', '深圳', '上海', '北京', '新加坡/APAC'],
+  locations: ['香港', '深圳', '上海', '北京'],
   cantonese: 'basic',
   gpaBand: 'mid',
   visaStatus: 'hk_nol',
@@ -86,6 +85,23 @@ export function getProfileScopedJobs(jobs, profile = DEFAULT_PROFILE) {
     }
     return true;
   });
+}
+
+export function countLocationCandidates(jobs, profile = DEFAULT_PROFILE, targetLocation = '新加坡/APAC') {
+  if (!Array.isArray(jobs)) return 0;
+  const p = profile || DEFAULT_PROFILE;
+  const selectedTracks = Array.isArray(p.tracks) ? p.tracks : [];
+  const selectedLevels = Array.isArray(p.levels) ? p.levels : [];
+
+  return jobs.filter((job) => {
+    if (selectedTracks.length > 0 && !selectedTracks.includes(job.track)) return false;
+    if (selectedLevels.length > 0 && !selectedLevels.includes(job.level)) return false;
+    const jobLocs = Array.isArray(job.locations) && job.locations.length ? job.locations : [job.location];
+    if (targetLocation === '远程') {
+      return jobLocs.includes('远程') || job.work_mode === '远程';
+    }
+    return jobLocs.includes(targetLocation);
+  }).length;
 }
 
 function cleanRiskLabel(raw) {
@@ -192,12 +208,12 @@ export function scoreJob(
   const isEn = lang === 'en';
   let score = 0;
   const matchedItems = [];
+  const hasResume = Boolean(resumeData && Array.isArray(resumeData.skills) && resumeData.skills.length > 0);
 
-  // 1. Track alignment (30 pts)
+  // 1. Track alignment (30 pts — no redundant pill since active filter already scopes track)
   const selectedTracks = Array.isArray(profile.tracks) ? profile.tracks : [];
   if (selectedTracks.length === 0 || selectedTracks.includes(job.track)) {
     score += 30;
-    matchedItems.push(isEn ? 'Track Match' : '赛道匹配');
   } else {
     score += 6;
   }
@@ -213,8 +229,8 @@ export function scoreJob(
 
   if (levelHit && gradHit) {
     score += 25;
-    if (profile.gradYear && profile.gradYear !== 'working') {
-      matchedItems.push(isEn ? `Class of ${profile.gradYear}` : `${profile.gradYear}届匹配`);
+    if (eligYears.length > 0 && profile.gradYear && profile.gradYear !== 'working') {
+      matchedItems.push(isEn ? `Class of ${profile.gradYear}` : `${profile.gradYear}届对口`);
     }
   } else if (levelHit) {
     score += 13;
@@ -224,7 +240,7 @@ export function scoreJob(
     score += 4;
   }
 
-  // 3. Location fit (15 pts)
+  // 3. Location fit (15 pts — no redundant pill since active filter already scopes location)
   const selectedLocs = Array.isArray(profile.locations) ? profile.locations : [];
   const jobLocs = Array.isArray(job.locations) && job.locations.length ? job.locations : [job.location];
   const locHit =
@@ -233,7 +249,6 @@ export function scoreJob(
     (selectedLocs.includes('远程') && job.work_mode === '远程');
   if (locHit) {
     score += 15;
-    matchedItems.push(isEn ? 'Location Fit' : '地点契合');
   } else {
     score += 3;
   }
@@ -241,7 +256,7 @@ export function scoreJob(
   // 4. Resume skill overlap OR profile baseline (20 pts)
   const jobSkills = Array.isArray(job.skills_required) ? job.skills_required : [];
   let matchedSkills = [];
-  if (resumeData && Array.isArray(resumeData.skills) && resumeData.skills.length > 0) {
+  if (hasResume) {
     const userSkillSet = new Set(resumeData.skills.map((s) => s.toLowerCase()));
     matchedSkills = jobSkills.filter((sk) => userSkillSet.has(sk.toLowerCase()));
     const ratio = jobSkills.length > 0 ? matchedSkills.length / jobSkills.length : 0.5;
@@ -266,15 +281,31 @@ export function scoreJob(
   if (job.visa_policy === 'open_or_nol_ok' && profile.visaStatus === 'hk_nol') {
     matchedItems.push(isEn ? 'HK NOL Friendly' : '支持 HK NOL');
   }
+  if (profile.cantonese === 'fluent' && ['required', 'preferred'].includes(job.cantonese_requirement)) {
+    matchedItems.push(isEn ? 'Cantonese Plus' : '粤语加分');
+  }
   score += Math.max(0, friction);
 
   score = Math.max(15, Math.min(99, Math.round(score)));
   const stars = score >= 88 ? 5 : score >= 76 ? 4 : score >= 62 ? 3 : score >= 48 ? 2 : 1;
   const mismatchItems = computeDynamicRisks(job, profile, todayStr, lang);
 
+  let eligibilityTier = 'strong';
+  let eligibilityLabel = isEn ? 'Strong Fit' : '高度符合';
+  if (mismatchItems.length === 1) {
+    eligibilityTier = 'caution';
+    eligibilityLabel = isEn ? '1 Eligibility Flag' : '1项门槛提示';
+  } else if (mismatchItems.length >= 2) {
+    eligibilityTier = 'stretch';
+    eligibilityLabel = isEn ? `${mismatchItems.length} Flags · Stretch` : `冲刺项 (${mismatchItems.length}项提示)`;
+  }
+
   return {
     score,
     stars,
+    hasResume,
+    eligibilityTier,
+    eligibilityLabel,
     reasons: matchedItems,
     matchedItems,
     mismatchItems,
@@ -298,6 +329,9 @@ export function filterAndSortJobs(
     location = '',
     level = '',
     onlyProfileMatch = false,
+    onlyStrongFit = false,
+    sinceDate = '',
+    sortBy = 'recommended',
     ignoreProfileScope = false,
     query = '',
   } = filters || {};
@@ -322,6 +356,8 @@ export function filterAndSortJobs(
     if (activeTab === 'urgent' && !isUrgent) return false;
     if (['starred', 'applied', 'in_progress', 'dropped'].includes(activeTab) && st !== activeTab) return false;
 
+    if (sinceDate && String(job.first_seen || '') <= sinceDate) return false;
+
     if (track && job.track !== track) return false;
     if (level && job.level !== level) return false;
     if (location) {
@@ -329,7 +365,13 @@ export function filterAndSortJobs(
       if (!locs.includes(location) && !(job.location || '').includes(location)) return false;
     }
 
-    if (onlyProfileMatch && job._match.score < 70) return false;
+    if (onlyStrongFit || onlyProfileMatch) {
+      if (job._match.hasResume) {
+        if (job._match.score < 70) return false;
+      } else if (job._match.eligibilityTier !== 'strong') {
+        return false;
+      }
+    }
 
     if (q) {
       const hay = [
@@ -352,6 +394,28 @@ export function filterAndSortJobs(
   filtered.sort((a, b) => {
     const da = daysUntil(a.deadline_date, todayStr);
     const db = daysUntil(b.deadline_date, todayStr);
+
+    if (sortBy === 'deadline') {
+      const aHas = da !== null && da >= 0;
+      const bHas = db !== null && db >= 0;
+      if (aHas !== bHas) return aHas ? -1 : 1;
+      if (aHas && bHas && da !== db) return da - db;
+      return b._match.score - a._match.score;
+    }
+    if (sortBy === 'newest') {
+      const cmp = String(b.first_seen || '').localeCompare(String(a.first_seen || ''));
+      if (cmp !== 0) return cmp;
+      return b._match.score - a._match.score;
+    }
+    if (sortBy === 'match') {
+      if (b._match.score !== a._match.score) return b._match.score - a._match.score;
+      if (a._match.mismatchItems.length !== b._match.mismatchItems.length) {
+        return a._match.mismatchItems.length - b._match.mismatchItems.length;
+      }
+      return String(b.first_seen || '').localeCompare(String(a.first_seen || ''));
+    }
+
+    // Default: 'recommended'
     const aUrgent = da !== null && da >= 0 && da <= 14;
     const bUrgent = db !== null && db >= 0 && db <= 14;
     if (aUrgent !== bUrgent) return aUrgent ? -1 : 1;

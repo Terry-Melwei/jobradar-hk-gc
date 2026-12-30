@@ -578,13 +578,25 @@ def main() -> int:
     workday_cfgs = [c for c in ats_companies if c.get("ats") == "workday"]
     other_cfgs = [c for c in ats_companies if c.get("ats") != "workday"]
 
+    def _norm_url(u: str) -> str:
+        return re.sub(r"[?#].*$", "", (u or "").strip().rstrip("/")).lower()
+
     out_path = Path(args.out)
     prev_by_company: dict[str, list[dict[str, Any]]] = {}
+    prev_first_seen_by_id: dict[str, str] = {}
+    prev_first_seen_by_url: dict[str, str] = {}
     if out_path.exists():
         try:
             prev_data = json.loads(out_path.read_text(encoding="utf-8"))
             for pj in prev_data.get("jobs", []):
                 prev_by_company.setdefault(pj.get("company", ""), []).append(pj)
+                fs = pj.get("first_seen")
+                if fs:
+                    if pj.get("id"):
+                        prev_first_seen_by_id[pj["id"]] = fs
+                    nu = _norm_url(pj.get("apply_url", ""))
+                    if nu:
+                        prev_first_seen_by_url[nu] = fs
         except Exception:
             pass
 
@@ -607,6 +619,12 @@ def main() -> int:
                 print(f"[SKIP] {company}: {err}", file=sys.stderr)
         else:
             kept = sort_company_jobs(jobs)[: args.max_per_company]
+            for j in kept:
+                prior_fs = prev_first_seen_by_id.get(j.get("id", "")) or prev_first_seen_by_url.get(
+                    _norm_url(j.get("apply_url", ""))
+                )
+                if prior_fs:
+                    j["first_seen"] = prior_fs
             all_jobs.extend(kept)
             print(f"[OK] {company}: {len(kept)} matched (of {len(jobs)} filtered)")
 

@@ -3,9 +3,11 @@ import {
   ALL_LOCATIONS,
   ALL_TRACKS,
   DEFAULT_PROFILE,
+  countLocationCandidates,
   daysUntil,
   filterAndSortJobs,
   getProfileScopedJobs,
+  isRecentWeek,
 } from './matcher.js';
 import { extractResumeProfile, formatAutoFilledLabels, parseResumeFile } from './resume-parser.js';
 import { getPresets, loadByokConfig, runByokDiagnosis, saveByokConfig } from './byok.js';
@@ -43,6 +45,7 @@ import {
   setArchiveUserJd,
   upsertArchiveEntry,
 } from './archive.js';
+import { buildDeadlineIcs, buildShareUrl, parseDeepLinkParams } from './ics.js';
 
 const REPO_SLUG = 'Terry-Melwei/jobradar-hk-gc';
 
@@ -50,9 +53,10 @@ const STORAGE_KEYS = {
   profile: 'jobradar_profile_v3',
   userState: 'jobradar_user_state_v2',
   resume: 'jobradar_resume_v2',
+  lastVisit: 'jobradar_last_visit_v1',
 };
 
-const TAB_KEYS = ['pending', 'urgent', 'starred', 'applied', 'in_progress', 'dropped', 'all'];
+const STATUS_KEYS = ['pending', 'week_new', 'urgent', 'starred', 'applied', 'in_progress', 'dropped', 'all'];
 
 const state = {
   lang: loadSavedLang(),
@@ -64,14 +68,31 @@ const state = {
   archiveSettings: loadJson(ARCHIVE_SETTINGS_KEY, DEFAULT_ARCHIVE_SETTINGS),
   resumeData: loadJson(STORAGE_KEYS.resume, null),
   activeMode: 'wizard',
+  profileDrawerOpen: false,
   activeTab: 'pending',
+  sortBy: 'recommended',
+  onlyStrongFit: false,
+  prevVisitDate: null,
+  filterOnlySinceLastVisit: false,
+  newSinceDismissed: false,
   expandedIds: new Set(),
   archiveExpandedIds: new Set(),
-  onlyProfileMatch: false,
+  openOverflowJobId: null,
+  recentlyClickedJobId: null,
+  quickArchiveJobId: null,
+  deeplinkFocusJobId: null,
   byokJobId: null,
   toastTimer: null,
   undoAction: null,
 };
+
+function trackUmami(eventName, props = {}) {
+  try {
+    if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(eventName, props);
+    }
+  } catch (_) {}
+}
 
 function loadJson(key, fallback) {
   try {
@@ -124,9 +145,7 @@ function todayHktStr() {
 function computeNextUpdateHktStr() {
   const hkt = nowHktDate();
   const next = new Date(hkt.getTime());
-  if (hkt.getHours() >= 8) {
-    next.setDate(next.getDate() + 1);
-  }
+  if (hkt.getHours() >= 8) next.setDate(next.getDate() + 1);
   const y = next.getFullYear();
   const m = String(next.getMonth() + 1).padStart(2, '0');
   const d = String(next.getDate()).padStart(2, '0');
@@ -173,6 +192,55 @@ function setSelectOptions(selectId, mapObj) {
   }
 }
 
+function downloadTextFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function closeAllMenus() {
+  const moreMenu = document.getElementById('moreMenuDropdown');
+  const moreBtn = document.getElementById('moreMenuBtn');
+  if (moreMenu) moreMenu.classList.add('hidden');
+  if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+  if (state.openOverflowJobId) {
+    state.openOverflowJobId = null;
+    document.querySelectorAll('.card-overflow-menu').forEach((el) => el.classList.add('hidden'));
+  }
+}
+
+function setProfileDrawerOpen(open, mode = null) {
+  state.profileDrawerOpen = Boolean(open);
+  if (mode) switchProfileMode(mode);
+  const body = document.getElementById('profileBody');
+  const btn = document.getElementById('toggleProfileBtn');
+  const t = getText(state.lang);
+  if (body) body.classList.toggle('hidden', !state.profileDrawerOpen);
+  if (btn) btn.textContent = state.profileDrawerOpen ? t.profileBarClose : t.profileBarEdit;
+}
+
+function renderProfileSummaryBar() {
+  const el = document.getElementById('profileSummaryText');
+  if (!el) return;
+  const t = getText(state.lang);
+  const hasResume = Boolean(state.resumeData && state.resumeData.skills && state.resumeData.skills.length > 0);
+  if (hasResume) {
+    el.textContent = `${t.profileBarPrefix}${t.profileBarResumeActive(state.resumeData.skills.length)}`;
+    return;
+  }
+  const p = state.profile;
+  const parts = [
+    t.schoolOpts[p.schoolTier] || p.schoolTier,
+    t.degreeOpts[p.degree] || p.degree,
+    t.gradOpts[String(p.gradYear)] || String(p.gradYear),
+    t.visaOpts[p.visaStatus] || p.visaStatus,
+  ];
+  el.textContent = `${t.profileBarPrefix}${parts.join(' · ')}`;
+}
+
 function applyStaticTranslations() {
   const lang = state.lang;
   const t = getText(lang);
@@ -187,26 +255,27 @@ function applyStaticTranslations() {
   document.getElementById('mastheadSub').textContent = t.mastheadSub;
   document.getElementById('startTourBtn').textContent = t.quickTour;
   document.getElementById('openContributeBtn').textContent = t.contributeBtn;
+  document.getElementById('moreMenuBtn').textContent = t.moreMenuBtn;
+  document.getElementById('exportCsvBtn').textContent = t.exportCsv;
+  document.getElementById('exportJsonBtn').textContent = t.exportJson;
+  document.getElementById('importJsonBtn').textContent = t.importJson;
+  document.getElementById('openByokSettingsBtn').textContent = t.byokMenuEntry;
 
-  document.querySelector('.panel-title').textContent = t.profileTitle;
+  document.getElementById('toggleProfileBtn').textContent = state.profileDrawerOpen
+    ? t.profileBarClose
+    : t.profileBarEdit;
+  document.getElementById('quickResumeBtn').textContent = t.profileBarResume;
   document.querySelector('[data-mode="wizard"]').textContent = t.modeWizard;
   document.querySelector('[data-mode="resume"]').textContent = t.modeResume;
   document.getElementById('resetProfileBtn').textContent = t.resetBtn;
-  const bodyHidden = document.getElementById('profileBody').classList.contains('hidden');
-  document.getElementById('toggleProfileBtn').textContent = bodyHidden ? t.expand : t.collapse;
 
-  // Profile field labels & select options
+  // Profile field labels & options
   document.querySelector('label[for="schoolTier"]').textContent = t.lblSchool;
   document.querySelector('label[for="degreeLevel"]').textContent = t.lblDegree;
   document.querySelector('label[for="gradYear"]').textContent = t.lblGradYear;
   document.querySelector('label[for="cantoneseLevel"]').textContent = t.lblCantonese;
   document.querySelector('label[for="gpaBand"]').textContent = t.lblGpa;
   document.querySelector('label[for="visaStatus"]').textContent = t.lblVisa;
-
-  const chipLabels = document.querySelectorAll('#wizardPane .field.full > label');
-  if (chipLabels[0]) chipLabels[0].textContent = t.lblLevels;
-  if (chipLabels[1]) chipLabels[1].textContent = t.lblTracks;
-  if (chipLabels[2]) chipLabels[2].textContent = t.lblLocations;
 
   setSelectOptions('schoolTier', t.schoolOpts);
   setSelectOptions('degreeLevel', t.degreeOpts);
@@ -223,35 +292,16 @@ function applyStaticTranslations() {
   document.getElementById('resumePaste').placeholder = t.pastePlaceholder;
   document.getElementById('parsePasteBtn').textContent = t.parsePasteBtn;
 
-  // Secondary filters
-  const trackSel = document.getElementById('trackFilter');
-  const curTrack = trackSel.value;
-  trackSel.innerHTML =
-    `<option value="">${escapeHtml(t.allTracksOpt)}</option>` +
-    ALL_TRACKS.map((tr) => `<option value="${escapeHtml(tr)}">${escapeHtml(formatTrack(tr, lang))}</option>`).join('');
-  trackSel.value = curTrack;
-
-  const locSel = document.getElementById('locationFilter');
-  const curLoc = locSel.value;
-  locSel.innerHTML =
-    `<option value="">${escapeHtml(t.allLocsOpt)}</option>` +
-    ALL_LOCATIONS.map((loc) => `<option value="${escapeHtml(loc)}">${escapeHtml(formatLocation(loc, lang))}</option>`).join('');
-  locSel.value = curLoc;
-
-  const lvSel = document.getElementById('levelFilter');
-  const curLv = lvSel.value;
-  lvSel.innerHTML =
-    `<option value="">${escapeHtml(t.allLevelsOpt)}</option>` +
-    ALL_LEVELS.map((lv) => `<option value="${lv.key}">${escapeHtml(formatLevelChip(lv.key, lang))}</option>`).join('');
-  lvSel.value = curLv;
-
+  // Unified filter bar
   document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-  const highMatchLabel = document.getElementById('onlyMatchToggle').parentElement;
-  highMatchLabel.childNodes[highMatchLabel.childNodes.length - 1].textContent = ' ' + t.onlyHighMatch;
-
-  document.getElementById('exportCsvBtn').textContent = t.exportCsv;
-  document.getElementById('exportJsonBtn').textContent = t.exportJson;
-  document.getElementById('importJsonBtn').textContent = t.importJson;
+  setSelectOptions('sortSelect', t.sortOpts);
+  document.getElementById('sortSelect').value = state.sortBy;
+  const hasResume = Boolean(state.resumeData && state.resumeData.skills && state.resumeData.skills.length > 0);
+  document.getElementById('onlyMatchLabel').textContent = hasResume ? t.onlyHighMatchResume : t.onlyStrongFit;
+  document.getElementById('resetFiltersBtn').textContent = t.resetFiltersBtn;
+  document.getElementById('filterLblTrack').textContent = t.filterLblTrack;
+  document.getElementById('filterLblLoc').textContent = t.filterLblLoc;
+  document.getElementById('filterLblLevel').textContent = t.filterLblLevel;
 
   // View Switcher & Applied Archive
   document.getElementById('viewRadarBtn').textContent = t.navRadar;
@@ -278,14 +328,31 @@ function applyStaticTranslations() {
   document.getElementById('archiveExportCsvBtn').textContent = t.archiveExportCsv;
   document.getElementById('archiveExportJsonBtn').textContent = t.archiveExportJson;
 
+  // Quick Archive modal
+  document.getElementById('quickArchiveTitle').textContent = t.quickArchiveTitle;
+  document.getElementById('closeQuickArchiveBtn').textContent = t.byokClose;
+  document.getElementById('cancelQuickArchiveBtn').textContent = t.byokClose;
+  document.getElementById('quickArchiveStatusLabel').textContent = t.quickArchiveStatusLabel;
+  document.getElementById('quickArchiveNotice').textContent = t.archiveUserJdNotice;
+  document.getElementById('quickArchiveJdInput').placeholder = t.archiveUserJdPlaceholder;
+  document.getElementById('saveQuickArchiveBtn').textContent = t.quickArchiveSaveBtn;
+  const qaSel = document.getElementById('quickArchiveStatus');
+  const curQa = qaSel.value || 'applied';
+  qaSel.innerHTML = [
+    `<option value="applied">${escapeHtml(t.activeStatusLabels.applied)}</option>`,
+    `<option value="in_progress">${escapeHtml(t.activeStatusLabels.in_progress)}</option>`,
+  ].join('');
+  qaSel.value = curQa;
+
   // Footer
   const footerDivs = document.querySelectorAll('footer > div');
   if (footerDivs[0]) footerDivs[0].innerHTML = t.footer1;
   if (footerDivs[1]) footerDivs[1].textContent = t.footer2;
 
-  // Modals
+  // BYOK & Contribute Modals
   document.getElementById('byokModalTitle').textContent = t.byokTitle;
   document.getElementById('closeByokBtn').textContent = t.byokClose;
+  document.getElementById('byokSelectJobLabel').textContent = t.byokSelectJobLabel;
   document.getElementById('runByokBtn').textContent = t.byokRun;
   const remLbl = document.getElementById('byokRemember').parentElement;
   remLbl.childNodes[remLbl.childNodes.length - 1].textContent = ' ' + t.byokRemember;
@@ -305,6 +372,8 @@ function applyStaticTranslations() {
     cCards[1].querySelector('p').textContent = t.contribOpt2Desc;
     document.getElementById('submitJobBtn').textContent = t.contribOpt2Btn;
   }
+
+  renderProfileSummaryBar();
 }
 
 function setAppLanguage(newLang, showNotice = false) {
@@ -313,16 +382,12 @@ function setAppLanguage(newLang, showNotice = false) {
   renderProfilePanel();
   renderDashboard();
   if (state.activeView === 'archive') renderArchiveView();
-  if (showNotice) {
-    showToast(getText(state.lang).toastLangSwitched);
-  }
+  if (showNotice) showToast(getText(state.lang).toastLangSwitched);
 }
 
 function updateArchiveNavBadge() {
   const btn = document.getElementById('viewArchiveBtn');
-  if (btn) {
-    btn.textContent = getText(state.lang).navArchive(Object.keys(state.archive || {}).length);
-  }
+  if (btn) btn.textContent = getText(state.lang).navArchive(Object.keys(state.archive || {}).length);
 }
 
 function switchMainView(view) {
@@ -356,13 +421,9 @@ function backfillAndPruneArchive() {
     state.archive = kept;
     changed = true;
   }
-  if (changed) {
-    saveJson(ARCHIVE_STORAGE_KEY, state.archive);
-  }
+  if (changed) saveJson(ARCHIVE_STORAGE_KEY, state.archive);
   updateArchiveNavBadge();
-  if (removedCount > 0) {
-    showToast(getText(state.lang).archiveToastPruned(removedCount));
-  }
+  if (removedCount > 0) showToast(getText(state.lang).archiveToastPruned(removedCount));
 }
 
 function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
@@ -377,13 +438,15 @@ function updateJobUserState(jobId, patch, toastLabel, prevStatus = null) {
   const t = getText(state.lang);
   let finalToast = toastLabel;
 
-  // Auto-capture structured snapshot whenever user marks Applied or Interviewing
   if (patch.status === 'applied' || patch.status === 'in_progress') {
     const job = (state.feed?.jobs || []).find((j) => j.id === jobId) || state.archive[jobId];
     if (job) {
       state.archive = upsertArchiveEntry(state.archive, job, patch.status, state.userState[jobId].notes || '');
       saveJson(ARCHIVE_STORAGE_KEY, state.archive);
       finalToast = t.archiveToastAdded(t.activeStatusLabels[patch.status]);
+    }
+    if (state.recentlyClickedJobId === jobId) {
+      state.recentlyClickedJobId = null;
     }
   } else if (patch.notes !== undefined && state.archive[jobId]) {
     state.archive = upsertArchiveEntry(
@@ -434,9 +497,6 @@ function renderScheduleStrip() {
 
 function renderProfilePanel() {
   const p = state.profile;
-  const lang = state.lang;
-  const t = getText(lang);
-
   document.getElementById('schoolTier').value = p.schoolTier;
   document.getElementById('degreeLevel').value = p.degree;
   document.getElementById('gradYear').value = String(p.gradYear);
@@ -444,12 +504,16 @@ function renderProfilePanel() {
   document.getElementById('gpaBand').value = p.gpaBand;
   document.getElementById('visaStatus').value = p.visaStatus;
 
-  const levelWrap = document.getElementById('levelChips');
-  levelWrap.innerHTML = ALL_LEVELS.map((lv) => {
-    const sel = p.levels.includes(lv.key) ? 'selected' : '';
-    const note = lv.note ? `<span class="chip-note">(${escapeHtml(t.expandingNote)})</span>` : '';
-    return `<button type="button" class="chip ${sel}" data-chip-group="levels" data-val="${lv.key}">${escapeHtml(formatLevelChip(lv.key, lang))} ${note}</button>`;
-  }).join('');
+  renderProfileSummaryBar();
+  renderResumeSummary();
+  renderUnifiedFilterChips();
+}
+
+function renderUnifiedFilterChips() {
+  const p = state.profile;
+  const lang = state.lang;
+  const t = getText(lang);
+  const allJobs = state.feed?.jobs || [];
 
   const trackWrap = document.getElementById('trackChips');
   trackWrap.innerHTML = ALL_TRACKS.map((tr) => {
@@ -459,8 +523,22 @@ function renderProfilePanel() {
 
   const locWrap = document.getElementById('locationChips');
   locWrap.innerHTML = ALL_LOCATIONS.map((loc) => {
-    const sel = p.locations.includes(loc) ? 'selected' : '';
-    return `<button type="button" class="chip ${sel}" data-chip-group="locations" data-val="${escapeHtml(loc)}">${escapeHtml(formatLocation(loc, lang))}</button>`;
+    const sel = p.locations.includes(loc);
+    let optInBadge = '';
+    if (!sel && loc === '新加坡/APAC' && allJobs.length > 0) {
+      const hiddenCount = countLocationCandidates(allJobs, p, '新加坡/APAC');
+      if (hiddenCount > 0) {
+        optInBadge = `<span class="chip-optin-count">(+${hiddenCount})</span>`;
+      }
+    }
+    return `<button type="button" class="chip ${sel ? 'selected' : ''}" data-chip-group="locations" data-val="${escapeHtml(loc)}">${escapeHtml(formatLocation(loc, lang))} ${optInBadge}</button>`;
+  }).join('');
+
+  const levelWrap = document.getElementById('levelChips');
+  levelWrap.innerHTML = ALL_LEVELS.map((lv) => {
+    const sel = p.levels.includes(lv.key) ? 'selected' : '';
+    const note = lv.note ? `<span class="chip-note">(${escapeHtml(t.expandingNote)})</span>` : '';
+    return `<button type="button" class="chip ${sel}" data-chip-group="levels" data-val="${lv.key}">${escapeHtml(formatLevelChip(lv.key, lang))} ${note}</button>`;
   }).join('');
 
   document.querySelectorAll('[data-chip-group]').forEach((btn) => {
@@ -472,13 +550,14 @@ function renderProfilePanel() {
       if (idx >= 0) arr.splice(idx, 1);
       else arr.push(val);
       state.profile[grp] = arr;
+      if (grp === 'locations' && val === '新加坡/APAC' && idx < 0) {
+        trackUmami('toggle_singapore_optin');
+      }
       saveJson(STORAGE_KEYS.profile, state.profile);
-      renderProfilePanel();
+      renderUnifiedFilterChips();
       renderDashboard(true);
     });
   });
-
-  renderResumeSummary();
 }
 
 function applyResumeToProfile(parsed) {
@@ -503,6 +582,9 @@ function renderResumeSummary() {
   const box = document.getElementById('resumeSummaryBox');
   const r = state.resumeData;
   const t = getText(state.lang);
+  const hasResume = Boolean(r && r.skills && r.skills.length > 0);
+  document.getElementById('onlyMatchLabel').textContent = hasResume ? t.onlyHighMatchResume : t.onlyStrongFit;
+
   if (!r || !r.charCount) {
     box.classList.add('hidden');
     return;
@@ -536,73 +618,80 @@ function renderResumeSummary() {
     state.resumeData = null;
     localStorage.removeItem(STORAGE_KEYS.resume);
     document.getElementById('resumePaste').value = '';
-    renderResumeSummary();
+    renderProfilePanel();
     renderDashboard(true);
     showToast(t.toastClearedResume);
   });
 }
 
-function renderKpis(scopedJobs, today) {
+function renderNewSinceBanner(scopedJobs) {
+  const banner = document.getElementById('newSinceBanner');
+  if (!banner) return;
+  if (!state.prevVisitDate || state.newSinceDismissed) {
+    banner.classList.add('hidden');
+    return;
+  }
+  const newCount = scopedJobs.filter((j) => String(j.first_seen || '') > state.prevVisitDate).length;
+  if (newCount <= 0) {
+    banner.classList.add('hidden');
+    return;
+  }
   const t = getText(state.lang);
-  let pending = 0,
-    urgent = 0,
-    starred = 0,
-    applied = 0,
-    inProgress = 0,
-    dropped = 0;
+  document.getElementById('newSinceText').textContent = t.newSinceBanner(newCount);
+  document.getElementById('filterNewSinceBtn').textContent = state.filterOnlySinceLastVisit
+    ? t.newSinceClearBtn
+    : t.newSinceViewBtn;
+  document.getElementById('dismissNewSinceBtn').textContent = t.dismissBtn;
+  banner.classList.remove('hidden');
+}
+
+function renderStatusStrip(scopedJobs, today) {
+  const t = getText(state.lang);
+  const counts = {
+    pending: 0,
+    week_new: 0,
+    urgent: 0,
+    starred: 0,
+    applied: 0,
+    in_progress: 0,
+    dropped: 0,
+    all: scopedJobs.length,
+  };
 
   for (const j of scopedJobs) {
     const st = (state.userState[j.id] && state.userState[j.id].status) || 'new';
     const d = daysUntil(j.deadline_date, today);
     if (['new', 'starred'].includes(st)) {
-      pending++;
-      if (d !== null && d >= 0 && d <= 14) urgent++;
+      counts.pending++;
+      if (isRecentWeek(j.first_seen, today)) counts.week_new++;
+      if (d !== null && d >= 0 && d <= 14) counts.urgent++;
     }
-    if (st === 'starred') starred++;
-    if (st === 'applied') applied++;
-    if (st === 'in_progress') inProgress++;
-    if (st === 'dropped') dropped++;
+    if (st === 'starred') counts.starred++;
+    if (st === 'applied') counts.applied++;
+    if (st === 'in_progress') counts.in_progress++;
+    if (st === 'dropped') counts.dropped++;
   }
 
-  const items = [
-    { key: 'pending', label: t.kpiLabels.pending, value: pending, cls: '' },
-    { key: 'urgent', label: t.kpiLabels.urgent, value: urgent, cls: 'kpi-urgent' },
-    { key: 'starred', label: t.kpiLabels.starred, value: starred, cls: '' },
-    { key: 'applied', label: t.kpiLabels.applied, value: applied, cls: 'kpi-applied' },
-    { key: 'in_progress', label: t.kpiLabels.in_progress, value: inProgress, cls: 'kpi-progress' },
-    { key: 'dropped', label: t.kpiLabels.dropped, value: dropped, cls: '' },
-  ];
+  const clsMap = {
+    week_new: 'pill-new',
+    urgent: 'pill-urgent',
+    applied: 'pill-applied',
+  };
 
-  const grid = document.getElementById('kpiGrid');
-  grid.innerHTML = items
-    .map(
-      (it) => `
-    <div class="kpi-card ${it.cls} ${state.activeTab === it.key ? 'active' : ''}" data-tab="${it.key}">
-      <div class="kpi-label">${escapeHtml(it.label)}</div>
-      <div class="kpi-value">${it.value}</div>
-    </div>
-  `
-    )
-    .join('');
-
-  grid.querySelectorAll('.kpi-card').forEach((el) => {
-    el.addEventListener('click', () => {
-      state.activeTab = el.dataset.tab;
-      renderDashboard();
-    });
-  });
-}
-
-function renderTabs() {
-  const t = getText(state.lang);
-  const wrap = document.getElementById('statusTabs');
-  wrap.innerHTML = TAB_KEYS.map(
-    (k) =>
-      `<button type="button" class="tab ${state.activeTab === k ? 'active' : ''}" data-tab="${k}">${escapeHtml(t.tabLabels[k])}</button>`
+  const wrap = document.getElementById('statusStrip');
+  wrap.innerHTML = STATUS_KEYS.map(
+    (k) => `
+      <button type="button" class="status-pill ${clsMap[k] || ''} ${state.activeTab === k ? 'active' : ''}" data-tab="${k}" role="tab">
+        <span>${escapeHtml(t.tabLabels[k])}</span>
+        <span class="status-pill-count">${counts[k]}</span>
+      </button>
+    `
   ).join('');
-  wrap.querySelectorAll('.tab').forEach((btn) => {
+
+  wrap.querySelectorAll('.status-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.activeTab = btn.dataset.tab;
+      state.filterOnlySinceLastVisit = false;
       renderDashboard();
     });
   });
@@ -617,10 +706,9 @@ function renderJobs(scopedJobs, today) {
 
   const filters = {
     activeTab: state.activeTab,
-    track: document.getElementById('trackFilter').value,
-    location: document.getElementById('locationFilter').value,
-    level: document.getElementById('levelFilter').value,
-    onlyProfileMatch: state.onlyProfileMatch,
+    onlyStrongFit: state.onlyStrongFit,
+    sinceDate: state.filterOnlySinceLastVisit && state.prevVisitDate ? state.prevVisitDate : '',
+    sortBy: state.sortBy,
     query: document.getElementById('searchInput').value,
   };
 
@@ -641,14 +729,16 @@ function renderJobs(scopedJobs, today) {
     .map((job, idx) => {
       const st = job._status;
       const isOpen = state.expandedIds.has(job.id);
+      const isOverflowOpen = state.openOverflowJobId === job.id;
       const url = safeUrl(job.apply_url);
-      const score = job._match.score;
-      const scoreCls = score >= 82 ? 'score-high' : score >= 65 ? 'score-mid' : 'score-low';
-      const matchedItems = job._match.matchedItems || [];
-      const mismatchItems = job._match.mismatchItems || [];
+      const match = job._match;
+      const matchedItems = match.matchedItems || [];
+      const mismatchItems = match.mismatchItems || [];
       const days = daysUntil(job.deadline_date, today);
       const mech = formatMechanism(job, days, lang);
       const copy = formatJobDetails(job, lang);
+      const isNew = isRecentWeek(job.first_seen, today);
+      const hasFixedDdl = /^\d{4}-\d{2}-\d{2}$/.test(String(job.deadline_date || ''));
 
       const companyDisp = formatCompany(job.company, lang);
       const roleDisp = formatRoleTitle(job.role_title, lang);
@@ -661,6 +751,13 @@ function renderJobs(scopedJobs, today) {
         st && st !== 'new' && t.activeStatusLabels[st]
           ? `<span class="active-status-tag st-${escapeHtml(st)}">${escapeHtml(t.activeStatusLabels[st])}</span>`
           : '';
+
+      const leadingFitHtml = match.hasResume
+        ? `<span class="score-badge ${match.score >= 82 ? 'score-high' : match.score >= 65 ? 'score-mid' : 'score-low'}">${escapeHtml(t.resumeScoreLabel(match.score))}</span>`
+        : `<span class="eligibility-badge elig-${escapeHtml(match.eligibilityTier)}">${escapeHtml(match.eligibilityLabel)}</span>`;
+
+      const showReturnBar =
+        state.recentlyClickedJobId === job.id && st !== 'applied' && st !== 'in_progress';
 
       const expiredIssueUrl = githubIssueUrl('report-expired.yml', {
         title: `[Closed Link] ${companyDisp} - ${roleDisp}`,
@@ -679,11 +776,12 @@ function renderJobs(scopedJobs, today) {
         : '';
 
       return `
-        <article class="job-card status-${escapeHtml(st)}" data-id="${escapeHtml(job.id)}" ${idx === 0 ? 'data-tour="first-card"' : ''}>
+        <article class="job-card status-${escapeHtml(st)} ${state.deeplinkFocusJobId === job.id ? 'deeplink-focus' : ''}" data-id="${escapeHtml(job.id)}" ${idx === 0 ? 'data-tour="first-card"' : ''}>
           <div class="job-header">
             <div class="job-title-row">
               <span class="company-name">${escapeHtml(companyDisp)}</span>
               <span class="role-title">${escapeHtml(roleDisp)}</span>
+              ${isNew ? `<span class="badge-new">${escapeHtml(t.newBadge)}</span>` : ''}
             </div>
             ${statusBadgeHtml}
           </div>
@@ -696,28 +794,53 @@ function renderJobs(scopedJobs, today) {
           </div>
 
           <div class="match-row">
-            <span class="score-badge ${scoreCls}">${escapeHtml(t.scoreLabel(score))}</span>
+            ${leadingFitHtml}
             ${matchedItems.map((m) => `<span class="pill-match">✓ ${escapeHtml(m)}</span>`).join('')}
             ${mismatchItems.map((g) => `<span class="pill-mismatch">! ${escapeHtml(g)}</span>`).join('')}
           </div>
 
           <p class="summary-preview">${escapeHtml(copy.summary)}</p>
 
+          ${
+            showReturnBar
+              ? `
+                <div class="return-prompt-bar">
+                  <span>${escapeHtml(t.returnPromptText)}</span>
+                  <div class="return-prompt-actions">
+                    <button type="button" class="btn btn-sm btn-primary" data-action="quick-archive">${escapeHtml(t.returnPromptConfirm)}</button>
+                    <button type="button" class="btn btn-sm btn-ghost" data-action="dismiss-return">${escapeHtml(t.returnPromptDismiss)}</button>
+                  </div>
+                </div>
+              `
+              : ''
+          }
+
           <div class="action-bar">
             <div class="status-buttons">
               <button type="button" class="status-btn ${st === 'applied' ? 'active-applied' : ''}" data-action="status" data-status="applied">${escapeHtml(t.btnApplied)}</button>
-              <button type="button" class="status-btn ${st === 'dropped' ? 'active-dropped' : ''}" data-action="status" data-status="dropped">${escapeHtml(t.btnDropped)}</button>
               <button type="button" class="status-btn ${st === 'starred' ? 'active-starred' : ''}" data-action="status" data-status="starred">${escapeHtml(t.btnStarred)}</button>
-              <button type="button" class="status-btn ${st === 'in_progress' ? 'active-in_progress' : ''}" data-action="status" data-status="in_progress">${escapeHtml(t.btnProgress)}</button>
+              <div class="card-overflow-wrap">
+                <button type="button" class="btn btn-sm" data-action="overflow-toggle" aria-haspopup="true" aria-expanded="${isOverflowOpen ? 'true' : 'false'}">${escapeHtml(t.cardMoreBtn)}</button>
+                <div class="card-overflow-menu ${isOverflowOpen ? '' : 'hidden'}" role="menu">
+                  <button type="button" class="more-menu-item" data-action="status" data-status="in_progress" role="menuitem">${escapeHtml(t.btnProgress)}</button>
+                  <button type="button" class="more-menu-item" data-action="status" data-status="dropped" role="menuitem">${escapeHtml(t.btnDropped)}</button>
+                  <div class="more-menu-divider"></div>
+                  <button type="button" class="more-menu-item" data-action="share" role="menuitem">${escapeHtml(t.menuShareLink)}</button>
+                  ${
+                    hasFixedDdl
+                      ? `<button type="button" class="more-menu-item" data-action="ics" role="menuitem">${escapeHtml(t.menuCalendarIcs)}</button>`
+                      : ''
+                  }
+                  <button type="button" class="more-menu-item" data-action="byok" role="menuitem">${escapeHtml(t.menuByok)}</button>
+                </div>
+              </div>
             </div>
             <div class="utility-buttons">
               ${
                 url
-                  ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.btnApply)}</a>`
+                  ? `<a class="btn btn-primary btn-sm" data-action="apply-official" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.btnApply)}</a>`
                   : ''
               }
-              <button type="button" class="btn btn-sm" data-action="share">${escapeHtml(t.btnShare)}</button>
-              <button type="button" class="btn btn-sm" data-action="byok">${escapeHtml(t.btnByok)}</button>
               <button type="button" class="btn btn-sm" data-action="toggle">${escapeHtml(isOpen ? t.btnCollapse : t.btnExpand)}</button>
             </div>
           </div>
@@ -749,7 +872,13 @@ function renderJobs(scopedJobs, today) {
               <textarea class="notes-area" data-role="notes" placeholder="${escapeHtml(t.notesPlaceholder)}">${escapeHtml(job._notes || '')}</textarea>
               <div class="notes-footer">
                 <span>${escapeHtml(t.metaDates(job.first_seen, job.last_verified))}</span>
-                <div style="display:flex;gap:8px;align-items:center;">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  ${
+                    hasFixedDdl
+                      ? `<button type="button" class="btn btn-sm btn-ghost" data-action="ics">${escapeHtml(t.menuCalendarIcs)}</button>`
+                      : ''
+                  }
+                  <button type="button" class="btn btn-sm btn-ghost" data-action="byok">${escapeHtml(t.detailByokLink)}</button>
                   <a class="btn btn-sm btn-ghost" href="${escapeHtml(expiredIssueUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.reportExpired)}</a>
                   <button type="button" class="btn btn-sm" data-action="save-notes">${escapeHtml(t.saveNotes)}</button>
                 </div>
@@ -775,6 +904,7 @@ function attachCardListeners(list, renderedJobs) {
 
     card.querySelectorAll('[data-action="status"]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        state.openOverflowJobId = null;
         const target = btn.dataset.status;
         const prev = job._status || 'new';
         const next = prev === target ? 'new' : target;
@@ -787,39 +917,96 @@ function attachCardListeners(list, renderedJobs) {
       });
     });
 
+    const overflowBtn = card.querySelector('[data-action="overflow-toggle"]');
+    if (overflowBtn) {
+      overflowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = state.openOverflowJobId === jobId ? null : jobId;
+        closeAllMenus();
+        state.openOverflowJobId = nextOpen;
+        const menu = card.querySelector('.card-overflow-menu');
+        if (menu) menu.classList.toggle('hidden', nextOpen !== jobId);
+        overflowBtn.setAttribute('aria-expanded', nextOpen === jobId ? 'true' : 'false');
+      });
+    }
+
+    const applyLink = card.querySelector('[data-action="apply-official"]');
+    if (applyLink) {
+      applyLink.addEventListener('click', () => {
+        trackUmami('apply_official_click', { company: job.company, track: job.track });
+        state.recentlyClickedJobId = jobId;
+        setTimeout(() => renderDashboard(), 150);
+      });
+    }
+
+    const qaBtn = card.querySelector('[data-action="quick-archive"]');
+    if (qaBtn) {
+      qaBtn.addEventListener('click', () => openQuickArchiveModal(job));
+    }
+
+    const dismissRetBtn = card.querySelector('[data-action="dismiss-return"]');
+    if (dismissRetBtn) {
+      dismissRetBtn.addEventListener('click', () => {
+        state.recentlyClickedJobId = null;
+        renderDashboard();
+      });
+    }
+
     card.querySelector('[data-action="toggle"]').addEventListener('click', () => {
       if (state.expandedIds.has(jobId)) state.expandedIds.delete(jobId);
       else state.expandedIds.add(jobId);
       renderDashboard();
     });
 
-    card.querySelector('[data-action="share"]').addEventListener('click', async () => {
-      const c = formatCompany(job.company, lang);
-      const r = formatRoleTitle(job.role_title, lang);
-      const shareText =
-        lang === 'en'
-          ? [
-              `[Open Role] ${c} — ${r}`,
-              `${formatTrack(job.track, 'en')} | ${formatJobType(job, 'en')} | ${formatLocation(job.location, 'en')}`,
-              `Apply Official: ${job.apply_url}`,
-              `— via JobRadar HK/GC (Free & Open-Source)`,
-            ].join('\n')
-          : [
-              `【真在招】${job.company} — ${job.role_title}`,
-              `行业：${job.track}｜类型：${job.internship_type}｜地点：${job.location} (${job.work_mode})`,
-              `截止：${job.deadline_date || job.deadline}`,
-              `官方直达：${job.apply_url}`,
-              `— 来自开源公益「JobRadar HK/GC 求职雷达」`,
-            ].join('\n');
-      try {
-        await navigator.clipboard.writeText(shareText);
-        showToast(t.toastShareCopied);
-      } catch (_) {
-        window.prompt('Copy:', shareText);
-      }
+    card.querySelectorAll('[data-action="share"]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        closeAllMenus();
+        const c = formatCompany(job.company, lang);
+        const r = formatRoleTitle(job.role_title, lang);
+        const shareUrl = buildShareUrl(window.location.href, job.id);
+        const shareText =
+          lang === 'en'
+            ? [
+                `[Open Role] ${c} — ${r}`,
+                `${formatTrack(job.track, 'en')} | ${formatJobType(job, 'en')} | ${formatLocation(job.location, 'en')}`,
+                `View in JobRadar: ${shareUrl}`,
+                `Official Portal: ${job.apply_url}`,
+              ].join('\n')
+            : [
+                `【真在招】${job.company} — ${job.role_title}`,
+                `行业：${job.track}｜类型：${job.internship_type}｜地点：${job.location} (${job.work_mode})`,
+                `截止：${job.deadline_date || job.deadline}`,
+                `JobRadar 直达定位：${shareUrl}`,
+                `官网直达：${job.apply_url}`,
+              ].join('\n');
+        trackUmami('share_deeplink', { company: job.company });
+        try {
+          await navigator.clipboard.writeText(shareText);
+          showToast(t.toastDeepLinkShared);
+        } catch (_) {
+          window.prompt('Copy:', shareText);
+        }
+      });
     });
 
-    card.querySelector('[data-action="byok"]').addEventListener('click', () => openByokModal(job));
+    card.querySelectorAll('[data-action="ics"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeAllMenus();
+        const ics = buildDeadlineIcs(job, lang);
+        if (!ics) return;
+        const safeName = String(job.id || 'deadline').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+        downloadTextFile(ics, `jobradar-deadline-${safeName}.ics`, 'text/calendar;charset=utf-8');
+        trackUmami('download_ics', { company: job.company });
+        showToast(t.toastIcsDownloaded);
+      });
+    });
+
+    card.querySelectorAll('[data-action="byok"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeAllMenus();
+        openByokModal(job);
+      });
+    });
 
     const notesArea = card.querySelector('[data-role="notes"]');
     const saveNotes = () => {
@@ -832,11 +1019,30 @@ function attachCardListeners(list, renderedJobs) {
   });
 }
 
-function openByokModal(job) {
-  state.byokJobId = job.id;
+function openQuickArchiveModal(job) {
+  state.quickArchiveJobId = job.id;
+  document.getElementById('quickArchiveJobTitle').textContent = `${formatCompany(job.company, state.lang)} — ${formatRoleTitle(job.role_title, state.lang)}`;
+  const existing = state.archive[job.id];
+  document.getElementById('quickArchiveStatus').value = existing?.status === 'in_progress' ? 'in_progress' : 'applied';
+  document.getElementById('quickArchiveJdInput').value = String(existing?.user_jd_text || existing?.full_jd_text || '');
+  document.getElementById('quickArchiveModal').classList.add('open');
+}
+
+function openByokModal(job = null) {
+  const allJobs = state.feed?.jobs || [];
   const t = getText(state.lang);
-  const modal = document.getElementById('byokModal');
-  document.getElementById('byokJobTitle').textContent = `${formatCompany(job.company, state.lang)} — ${formatRoleTitle(job.role_title, state.lang)}`;
+  const sel = document.getElementById('byokJobSelect');
+  sel.innerHTML = allJobs
+    .map(
+      (j) =>
+        `<option value="${escapeHtml(j.id)}">${escapeHtml(formatCompany(j.company, state.lang))} — ${escapeHtml(formatRoleTitle(j.role_title, state.lang))}</option>`
+    )
+    .join('');
+
+  const targetId = job?.id || state.byokJobId || allJobs[0]?.id || '';
+  state.byokJobId = targetId;
+  if (targetId) sel.value = targetId;
+
   const cfg = loadByokConfig();
   document.getElementById('byokPreset').value = cfg.preset || 'deepseek';
   document.getElementById('byokBaseUrl').value = cfg.baseUrl;
@@ -844,7 +1050,7 @@ function openByokModal(job) {
   document.getElementById('byokApiKey').value = cfg.apiKey;
   document.getElementById('byokRemember').checked = Boolean(cfg.rememberLocal);
   document.getElementById('byokOutput').textContent = t.byokDefaultOut;
-  modal.classList.add('open');
+  document.getElementById('byokModal').classList.add('open');
 }
 
 function exportBackupJson() {
@@ -856,12 +1062,7 @@ function exportBackupJson() {
     archive: state.archive,
     archiveSettings: state.archiveSettings,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `jobradar-backup-${todayHktStr()}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  downloadTextFile(JSON.stringify(payload, null, 2), `jobradar-backup-${todayHktStr()}.json`, 'application/json');
   showToast(state.lang === 'en' ? 'Exported local progress & archive JSON backup' : '已导出本地进度与已投存档 JSON 备份');
 }
 
@@ -907,7 +1108,7 @@ function renderArchiveView() {
   countEl.textContent =
     lang === 'en'
       ? `Showing ${entries.length} archived roles (${allEntries.length} total saved locally)`
-      : `当前显示 ${entries.length} 个已投存档（本机共保全 ${allEntries.length} 份完整 JD）`;
+      : `当前显示 ${entries.length} 个已投存档（本机共收录 ${allEntries.length} 条记录）`;
 
   if (entries.length === 0) {
     list.innerHTML = `
@@ -1045,6 +1246,7 @@ function attachArchiveCardListeners(list) {
 
     card.querySelector('[data-arch-action="copy-ai"]').addEventListener('click', async () => {
       const promptText = formatSingleJobForAiPrep(entry, state.lang);
+      trackUmami('copy_ai_prep', { company: entry.company });
       try {
         await navigator.clipboard.writeText(promptText);
         showToast(t.archiveToastCopiedAi);
@@ -1082,6 +1284,7 @@ function attachArchiveCardListeners(list) {
       state.archive = setArchiveUserJd(state.archive, id, nextJd);
       saveJson(ARCHIVE_STORAGE_KEY, state.archive);
       state.archiveExpandedIds.add(id);
+      if (nextJd) trackUmami('save_local_jd', { company: entry.company });
       renderArchiveView();
       showToast(nextJd ? t.archiveToastJdSaved : t.archiveToastJdCleared);
     };
@@ -1104,15 +1307,6 @@ function attachArchiveCardListeners(list) {
     notesArea.addEventListener('blur', saveNotes);
     card.querySelector('[data-arch-action="save-notes"]').addEventListener('click', saveNotes);
   });
-}
-
-function downloadTextFile(content, filename, mime) {
-  const blob = new Blob([content], { type: mime });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
 }
 
 function exportCsv() {
@@ -1140,14 +1334,7 @@ function exportCsv() {
       .map(csvEsc)
       .join(',');
   });
-  const blob = new Blob(['\ufeff' + [header.map(csvEsc).join(','), ...rows].join('\n')], {
-    type: 'text/csv;charset=utf-8',
-  });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `jobradar-tracker-${todayHktStr()}.csv`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  downloadTextFile('\ufeff' + [header.map(csvEsc).join(','), ...rows].join('\n'), `jobradar-tracker-${todayHktStr()}.csv`, 'text/csv;charset=utf-8');
   showToast(lang === 'en' ? 'Exported CSV tracker' : '已导出 Excel 兼容 CSV 跟踪表');
 }
 
@@ -1162,21 +1349,136 @@ function renderDashboard(animatePulse = false) {
   pill.textContent = t.liveScope(scopedJobs.length, allJobs.length);
   if (animatePulse) pulseLiveScope();
 
+  renderProfileSummaryBar();
   renderScheduleStrip();
-  renderKpis(scopedJobs, today);
-  renderTabs();
+  renderNewSinceBanner(scopedJobs);
+  renderStatusStrip(scopedJobs, today);
   renderJobs(scopedJobs, today);
 }
 
+function applyDeepLinkIfPresent() {
+  const { jobId, track, loc, level } = parseDeepLinkParams(window.location.search);
+  const allJobs = state.feed?.jobs || [];
+  if (track && ALL_TRACKS.includes(track)) {
+    state.profile.tracks = [track];
+  }
+  if (loc && ALL_LOCATIONS.includes(loc)) {
+    state.profile.locations = [loc];
+  }
+  if (level && ALL_LEVELS.some((l) => l.key === level)) {
+    state.profile.levels = [level];
+  }
+  if (jobId) {
+    const target = allJobs.find((j) => j.id === jobId);
+    if (target) {
+      if (!state.profile.tracks.includes(target.track)) state.profile.tracks.push(target.track);
+      if (!state.profile.levels.includes(target.level)) state.profile.levels.push(target.level);
+      const tLocs = Array.isArray(target.locations) && target.locations.length ? target.locations : [target.location];
+      if (!tLocs.some((l) => state.profile.locations.includes(l))) {
+        state.profile.locations.push(tLocs[0]);
+      }
+      state.activeTab = 'all';
+      state.expandedIds.add(target.id);
+      state.deeplinkFocusJobId = target.id;
+      setTimeout(() => {
+        const el = document.querySelector(`.job-card[data-id="${CSS.escape(target.id)}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 280);
+    }
+  }
+}
+
 function bindGlobalEvents() {
+  // Close menus on outside click or Escape
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#moreMenuWrap') && !e.target.closest('.card-overflow-wrap')) {
+      closeAllMenus();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllMenus();
+  });
+
+  // Refresh return-from-portal inline prompt when returning from external portal tab
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && state.recentlyClickedJobId && state.activeView === 'radar') {
+      renderDashboard();
+    }
+  });
+
   // Masthead language switcher
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.addEventListener('click', () => setAppLanguage(btn.dataset.langBtn, true));
   });
 
-  // Primary 2-view switcher (Job Radar | Applied Archive)
+  // Header "More" dropdown menu
+  const moreBtn = document.getElementById('moreMenuBtn');
+  const moreDrop = document.getElementById('moreMenuDropdown');
+  moreBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = moreDrop.classList.contains('hidden');
+    closeAllMenus();
+    moreDrop.classList.toggle('hidden', !willOpen);
+    moreBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+
+  document.getElementById('openByokSettingsBtn').addEventListener('click', () => {
+    closeAllMenus();
+    openByokModal();
+  });
+
+  // Primary 2-view switcher
   document.getElementById('viewRadarBtn').addEventListener('click', () => switchMainView('radar'));
   document.getElementById('viewArchiveBtn').addEventListener('click', () => switchMainView('archive'));
+
+  // 1-Line Profile Bar & Drawer controls
+  document.getElementById('toggleProfileBtn').addEventListener('click', () => {
+    setProfileDrawerOpen(!state.profileDrawerOpen, state.profileDrawerOpen ? null : 'wizard');
+  });
+  document.getElementById('quickResumeBtn').addEventListener('click', () => {
+    const openAlreadyOnResume = state.profileDrawerOpen && state.activeMode === 'resume';
+    setProfileDrawerOpen(!openAlreadyOnResume, 'resume');
+  });
+
+  // Returning-user "New Since Last Visit" banner
+  document.getElementById('filterNewSinceBtn').addEventListener('click', () => {
+    state.filterOnlySinceLastVisit = !state.filterOnlySinceLastVisit;
+    if (state.filterOnlySinceLastVisit) state.activeTab = 'pending';
+    renderDashboard();
+  });
+  document.getElementById('dismissNewSinceBtn').addEventListener('click', () => {
+    state.newSinceDismissed = true;
+    state.filterOnlySinceLastVisit = false;
+    renderDashboard();
+  });
+
+  // Quick Archive & Paste-JD Modal
+  const qaModal = document.getElementById('quickArchiveModal');
+  const closeQa = () => qaModal.classList.remove('open');
+  document.getElementById('closeQuickArchiveBtn').addEventListener('click', closeQa);
+  document.getElementById('cancelQuickArchiveBtn').addEventListener('click', closeQa);
+  qaModal.addEventListener('click', (e) => {
+    if (e.target === qaModal) closeQa();
+  });
+  document.getElementById('saveQuickArchiveBtn').addEventListener('click', () => {
+    const jobId = state.quickArchiveJobId;
+    if (!jobId) return;
+    const status = document.getElementById('quickArchiveStatus').value || 'applied';
+    const pastedJd = document.getElementById('quickArchiveJdInput').value.trim();
+    const prev = state.userState[jobId]?.status || 'new';
+    updateJobUserState(jobId, { status }, getText(state.lang).archiveToastAdded(getText(state.lang).activeStatusLabels[status]), prev);
+    if (pastedJd) {
+      state.archive = setArchiveUserJd(state.archive, jobId, pastedJd);
+      saveJson(ARCHIVE_STORAGE_KEY, state.archive);
+      trackUmami('save_local_jd', { source: 'quick_archive' });
+    }
+    trackUmami('quick_archive_confirm', { has_jd: Boolean(pastedJd) });
+    state.recentlyClickedJobId = null;
+    closeQa();
+    renderDashboard();
+    if (state.activeView === 'archive') renderArchiveView();
+    if (pastedJd) showToast(getText(state.lang).archiveToastJdSaved);
+  });
 
   // Applied Archive controls & Export Triad
   document.getElementById('archiveSearchInput').addEventListener('input', () => renderArchiveView());
@@ -1216,15 +1518,11 @@ function bindGlobalEvents() {
       archiveSettings: state.archiveSettings,
       archive: state.archive,
     };
-    downloadTextFile(
-      JSON.stringify(payload, null, 2),
-      `jobradar-applied-archive-${todayHktStr()}.json`,
-      'application/json'
-    );
+    downloadTextFile(JSON.stringify(payload, null, 2), `jobradar-applied-archive-${todayHktStr()}.json`, 'application/json');
     showToast(state.lang === 'en' ? 'Exported Applied Archive JSON backup' : '已导出已投存档 JSON 备份');
   });
 
-  // Onboarding Tour
+  // Onboarding Tours
   configureTour({
     getLang: () => state.lang,
     onLanguageChange: (lang) => setAppLanguage(lang, false),
@@ -1238,7 +1536,7 @@ function bindGlobalEvents() {
     startArchiveTour();
   });
 
-  // In-page Contribute Modal
+  // Contribute Modal
   const contribModal = document.getElementById('contributeModal');
   document.getElementById('openContributeBtn').addEventListener('click', () => contribModal.classList.add('open'));
   document.getElementById('closeContributeBtn').addEventListener('click', () => contribModal.classList.remove('open'));
@@ -1277,18 +1575,22 @@ function bindGlobalEvents() {
     }
   });
 
-  // Reset profile
-  document.getElementById('resetProfileBtn').addEventListener('click', () => {
+  // Reset Profile / Reset Filters
+  const resetAll = () => {
     state.profile = structuredClone(DEFAULT_PROFILE);
     saveJson(STORAGE_KEYS.profile, state.profile);
-    document.getElementById('trackFilter').value = '';
-    document.getElementById('locationFilter').value = '';
-    document.getElementById('levelFilter').value = '';
+    state.sortBy = 'recommended';
+    state.onlyStrongFit = false;
+    state.filterOnlySinceLastVisit = false;
     document.getElementById('searchInput').value = '';
+    document.getElementById('sortSelect').value = 'recommended';
+    document.getElementById('onlyMatchToggle').checked = false;
     renderProfilePanel();
     renderDashboard(true);
     showToast(getText(state.lang).toastReset);
-  });
+  };
+  document.getElementById('resetProfileBtn').addEventListener('click', resetAll);
+  document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
 
   // Toast undo
   document.getElementById('toastUndo').addEventListener('click', () => {
@@ -1305,20 +1607,12 @@ function bindGlobalEvents() {
     tab.addEventListener('click', () => switchProfileMode(tab.dataset.mode));
   });
 
-  // Collapse personalization panel
-  const collapseBtn = document.getElementById('toggleProfileBtn');
-  const bodyEl = document.getElementById('profileBody');
-  collapseBtn.addEventListener('click', () => {
-    const hidden = bodyEl.classList.toggle('hidden');
-    const t = getText(state.lang);
-    collapseBtn.textContent = hidden ? t.expand : t.collapse;
-  });
-
   // Profile dropdowns
   const bindSelect = (id, key, isNum = false) => {
     document.getElementById(id).addEventListener('change', (e) => {
       state.profile[key] = isNum && e.target.value !== 'working' ? Number(e.target.value) : e.target.value;
       saveJson(STORAGE_KEYS.profile, state.profile);
+      renderProfileSummaryBar();
       renderDashboard(true);
     });
   };
@@ -1340,6 +1634,7 @@ function bindGlobalEvents() {
       state.resumeData = parsed;
       saveJson(STORAGE_KEYS.resume, parsed);
       applyResumeToProfile(parsed);
+      trackUmami('resume_parse', { mode: 'file', skills: parsed.skills.length });
       renderProfilePanel();
       renderDashboard(true);
       showToast(getText(state.lang).toastResumeSynced(parsed.skills.length));
@@ -1370,26 +1665,37 @@ function bindGlobalEvents() {
     state.resumeData = parsed;
     saveJson(STORAGE_KEYS.resume, parsed);
     applyResumeToProfile(parsed);
+    trackUmami('resume_parse', { mode: 'paste', skills: parsed.skills.length });
     renderProfilePanel();
     renderDashboard(true);
     showToast(getText(state.lang).toastResumeSynced(parsed.skills.length));
   });
 
-  // Secondary filters
-  ['trackFilter', 'locationFilter', 'levelFilter'].forEach((id) => {
-    document.getElementById(id).addEventListener('change', () => renderDashboard());
-  });
+  // Unified filters & sort
   document.getElementById('searchInput').addEventListener('input', () => renderDashboard());
+  document.getElementById('sortSelect').addEventListener('change', (e) => {
+    state.sortBy = e.target.value;
+    renderDashboard();
+  });
   document.getElementById('onlyMatchToggle').addEventListener('change', (e) => {
-    state.onlyProfileMatch = e.target.checked;
+    state.onlyStrongFit = e.target.checked;
     renderDashboard();
   });
 
-  // Backup / Export
-  document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
-  document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+  // Backup / Export inside "More" menu
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    closeAllMenus();
+    exportBackupJson();
+  });
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    closeAllMenus();
+    exportCsv();
+  });
   const importInput = document.getElementById('importJsonInput');
-  document.getElementById('importJsonBtn').addEventListener('click', () => importInput.click());
+  document.getElementById('importJsonBtn').addEventListener('click', () => {
+    closeAllMenus();
+    importInput.click();
+  });
   importInput.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -1427,6 +1733,9 @@ function bindGlobalEvents() {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.remove('open');
   });
+  document.getElementById('byokJobSelect').addEventListener('change', (e) => {
+    state.byokJobId = e.target.value;
+  });
 
   const presets = getPresets();
   document.getElementById('byokPreset').addEventListener('change', (e) => {
@@ -1446,7 +1755,8 @@ function bindGlobalEvents() {
       rememberLocal: document.getElementById('byokRemember').checked,
     };
     saveByokConfig(cfg);
-    const job = (state.feed?.jobs || []).find((j) => j.id === state.byokJobId);
+    const selectedId = document.getElementById('byokJobSelect').value || state.byokJobId;
+    const job = (state.feed?.jobs || []).find((j) => j.id === selectedId);
     if (!job) return;
     const outEl = document.getElementById('byokOutput');
     outEl.textContent = getText(state.lang).byokLoading;
@@ -1466,6 +1776,15 @@ function bindGlobalEvents() {
 }
 
 async function init() {
+  // Record returning-user previous visit date before updating to today
+  try {
+    const prev = localStorage.getItem(STORAGE_KEYS.lastVisit);
+    if (prev && /^\d{4}-\d{2}-\d{2}$/.test(prev) && prev < todayHktStr()) {
+      state.prevVisitDate = prev;
+    }
+    localStorage.setItem(STORAGE_KEYS.lastVisit, todayHktStr());
+  } catch (_) {}
+
   bindGlobalEvents();
   applyStaticTranslations();
   renderProfilePanel();
@@ -1473,7 +1792,9 @@ async function init() {
     const resp = await fetch('./data/jobs.json', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     state.feed = await resp.json();
+    applyDeepLinkIfPresent();
     backfillAndPruneArchive();
+    renderUnifiedFilterChips();
     renderDashboard();
     maybeStartTourOnFirstVisit();
   } catch (err) {
