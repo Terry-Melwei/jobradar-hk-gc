@@ -189,33 +189,34 @@ body {
 .live-scope-pill {
   font-size: 12px;
   font-weight: 600;
-  color: var(--blue);
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-border);
+  color: var(--ink-secondary);
+  background: var(--slate-soft);
+  border: 1px solid var(--border);
   padding: 2px 9px;
   border-radius: 999px;
   transition: transform 0.18s ease, background 0.18s ease;
 }
 
 .live-scope-pill.pulse {
-  transform: scale(1.05);
-  background: #dbeafe;
+  transform: scale(1.04);
+  background: #e2e8f0;
 }
 
 .mode-tabs {
   display: inline-flex;
   background: var(--slate-soft);
-  padding: 3px;
+  border: 1px solid var(--border);
+  padding: 2px;
   border-radius: var(--radius-sm);
-  gap: 3px;
+  gap: 2px;
 }
 
 .mode-tab {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--ink-secondary);
-  padding: 5px 11px;
-  border-radius: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -223,8 +224,9 @@ body {
 
 .mode-tab.active {
   background: var(--surface);
+  border-color: var(--border-strong);
   color: var(--navy);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 .profile-grid {
@@ -342,8 +344,8 @@ body {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-border);
+  background: var(--sage-soft);
+  border: 1px solid var(--sage-border);
   font-size: 13px;
 }
 
@@ -1154,9 +1156,9 @@ footer {
   border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
-  background: var(--blue-soft);
-  color: var(--navy);
-  border: 1px solid var(--blue-border);
+  background: var(--sage-soft);
+  color: var(--sage);
+  border: 1px solid var(--sage-border);
 }
 
 .badge-structured-jd {
@@ -1572,6 +1574,43 @@ footer {
 .return-prompt-actions {
   display: flex;
   align-items: center;
+  gap: 6px;
+}
+
+.welcome-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.welcome-update-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 13px;
+  margin-bottom: 18px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.welcome-update-item {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.welcome-update-item strong {
+  color: var(--navy);
+}
+
+.tour-finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
 }
 

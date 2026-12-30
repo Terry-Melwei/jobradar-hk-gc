@@ -68,7 +68,7 @@ const state = {
   archiveSettings: loadJson(ARCHIVE_SETTINGS_KEY, DEFAULT_ARCHIVE_SETTINGS),
   resumeData: loadJson(STORAGE_KEYS.resume, null),
   activeMode: 'wizard',
-  profileDrawerOpen: false,
+  profileDrawerOpen: true,
   activeTab: 'pending',
   sortBy: 'recommended',
   onlyStrongFit: false,
@@ -264,7 +264,6 @@ function applyStaticTranslations() {
   document.getElementById('toggleProfileBtn').textContent = state.profileDrawerOpen
     ? t.profileBarClose
     : t.profileBarEdit;
-  document.getElementById('quickResumeBtn').textContent = t.profileBarResume;
   document.querySelector('[data-mode="wizard"]').textContent = t.modeWizard;
   document.querySelector('[data-mode="resume"]').textContent = t.modeResume;
   document.getElementById('resetProfileBtn').textContent = t.resetBtn;
@@ -819,11 +818,11 @@ function renderJobs(scopedJobs, today) {
             <div class="status-buttons">
               <button type="button" class="status-btn ${st === 'applied' ? 'active-applied' : ''}" data-action="status" data-status="applied">${escapeHtml(t.btnApplied)}</button>
               <button type="button" class="status-btn ${st === 'starred' ? 'active-starred' : ''}" data-action="status" data-status="starred">${escapeHtml(t.btnStarred)}</button>
+              <button type="button" class="status-btn ${st === 'dropped' ? 'active-dropped' : ''}" data-action="status" data-status="dropped">${escapeHtml(t.btnDropped)}</button>
               <div class="card-overflow-wrap">
                 <button type="button" class="btn btn-sm" data-action="overflow-toggle" aria-haspopup="true" aria-expanded="${isOverflowOpen ? 'true' : 'false'}">${escapeHtml(t.cardMoreBtn)}</button>
                 <div class="card-overflow-menu ${isOverflowOpen ? '' : 'hidden'}" role="menu">
                   <button type="button" class="more-menu-item" data-action="status" data-status="in_progress" role="menuitem">${escapeHtml(t.btnProgress)}</button>
-                  <button type="button" class="more-menu-item" data-action="status" data-status="dropped" role="menuitem">${escapeHtml(t.btnDropped)}</button>
                   <div class="more-menu-divider"></div>
                   <button type="button" class="more-menu-item" data-action="share" role="menuitem">${escapeHtml(t.menuShareLink)}</button>
                   ${
@@ -1182,7 +1181,7 @@ function renderArchiveView() {
             <div class="status-buttons">
               <button type="button" class="status-btn ${entry.status === 'applied' ? 'active-applied' : ''}" data-arch-action="status" data-status="applied">${escapeHtml(t.btnApplied)}</button>
               <button type="button" class="status-btn ${entry.status === 'in_progress' ? 'active-in_progress' : ''}" data-arch-action="status" data-status="in_progress">${escapeHtml(t.btnProgress)}</button>
-              <button type="button" class="btn btn-sm btn-outline-blue" data-arch-action="copy-ai">${escapeHtml(t.archiveCopyAi)}</button>
+              <button type="button" class="btn btn-sm btn-primary" data-arch-action="copy-ai">${escapeHtml(t.archiveCopyAi)}</button>
             </div>
             <div class="utility-buttons">
               ${
@@ -1431,13 +1430,9 @@ function bindGlobalEvents() {
   document.getElementById('viewRadarBtn').addEventListener('click', () => switchMainView('radar'));
   document.getElementById('viewArchiveBtn').addEventListener('click', () => switchMainView('archive'));
 
-  // 1-Line Profile Bar & Drawer controls
+  // Profile panel collapse/expand toggle (unfolded by default)
   document.getElementById('toggleProfileBtn').addEventListener('click', () => {
-    setProfileDrawerOpen(!state.profileDrawerOpen, state.profileDrawerOpen ? null : 'wizard');
-  });
-  document.getElementById('quickResumeBtn').addEventListener('click', () => {
-    const openAlreadyOnResume = state.profileDrawerOpen && state.activeMode === 'resume';
-    setProfileDrawerOpen(!openAlreadyOnResume, 'resume');
+    setProfileDrawerOpen(!state.profileDrawerOpen);
   });
 
   // Returning-user "New Since Last Visit" banner
@@ -1526,6 +1521,16 @@ function bindGlobalEvents() {
   configureTour({
     getLang: () => state.lang,
     onLanguageChange: (lang) => setAppLanguage(lang, false),
+    onTourFinishToProfile: (mode) => {
+      if (state.activeView !== 'radar') switchMainView('radar');
+      setProfileDrawerOpen(true, mode === 'resume' ? 'resume' : 'wizard');
+      const panel = document.querySelector('[data-tour="profile"]');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const focusTarget = document.getElementById(mode === 'resume' ? 'resumePaste' : 'schoolTier');
+        if (focusTarget) focusTarget.focus();
+      }, 280);
+    },
   });
   document.getElementById('startTourBtn').addEventListener('click', () => {
     if (state.activeView !== 'radar') switchMainView('radar');

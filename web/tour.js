@@ -18,6 +18,8 @@ const TOUR_COPY = {
       close: '关闭',
       dismiss: '直接开始使用',
       startTour: '花 20 秒看使用引导 →',
+      sec1Label: '一 · 为什么用 JobRadar',
+      sec2Label: '二 · 岗位更新与扩容机制',
       points: [
         {
           heading: '没有推广置顶与无效推荐',
@@ -29,7 +31,17 @@ const TOUR_COPY = {
         },
         {
           heading: '一站归整，按背景极速决策',
-          desc: '我们每天香港时间 08:00 自动巡检官网并清理失效链接。勾选你的背景或本地拖入简历（纯浏览器解析，不上传），即可按匹配度与截止日一眼锁定最该投的岗位，直达官网申请。',
+          desc: '勾选你的背景或本地拖入简历（纯浏览器解析，不上传），即可按契合度与截止日一眼锁定最该投的岗位，直达官网申请。',
+        },
+      ],
+      updateRules: [
+        {
+          heading: '已接入企业官网 · 每日 08:00 (HKT) 自动更新：',
+          desc: '每天早上自动巡检已直连的企业官方招聘系统，新岗自动上线、已关闭或过期链接自动下架。',
+        },
+        {
+          heading: '新增头部机构与非标官网 · 每周巡检 & 双周扩容：',
+          desc: '每周检查接口健康度并持续排查新开放的头部公司官网接口；双周人工核验补充 MBB、外资投行、太古、科技大厂等非标准系统新岗。',
         },
       ],
     },
@@ -38,17 +50,19 @@ const TOUR_COPY = {
     prev: '上一步',
     next: '下一步 →',
     finish: '开始使用',
+    finishWizardBtn: '配置 6 维画像开始 →',
+    finishResumeBtn: '📄 本地解析简历开始 →',
     steps: [
       {
         selector: '[data-tour="schedule"]',
-        title: '每日自动更新机制',
-        body: '本雷达每天香港时间 08:00 自动巡检企业官网并下架已关闭岗位。这里实时展示上次更新时间与下次预计更新时间，确保你看到的都是有效网申入口。',
+        title: '每日自动更新 + 定期扩容',
+        body: '已接入企业官网每天香港时间 08:00 自动巡检并清理失效链接；每周巡检新接口、双周补充非标名企新岗。这里实时展示上次与下次更新时间。',
         actionTip: '操作建议：可每周固定来刷一次，优先投递临近截止的岗位。',
       },
       {
         selector: '[data-tour="profile"]',
-        title: '第 1 步：一行速览个人画像 & 本地简历',
-        body: '默认收起为单行，首屏直接看到真实在招岗位。点「编辑画像」可调整院校、学历、毕业年份、粤语、GPA 与签证；点「本地解析简历」拖入 PDF/Word 即可纯浏览器打分（绝不上传服务器）。',
+        title: '第 1 步：个人画像 & 本地简历解析',
+        body: '默认展开方便直接配置院校、学历、毕业年份、粤语、GPA 与签证，或点击右侧「本地解析简历」拖入 PDF/Word 纯浏览器打分（绝不上传服务器）；配好后随时可点「收起画像」腾出更大浏览空间。',
         actionTip: '提示：解析简历后，岗位卡片会自动从「高度符合」升级为「简历匹配 XX%」并标出命中技能。',
       },
       {
@@ -65,8 +79,8 @@ const TOUR_COPY = {
       },
       {
         selector: '[data-tour="first-card"]',
-        title: '第 4 步：极简卡片操作 & 投后顺手存档',
-        body: '每张卡片保留清晰主操作：直达官网申请、标记已投/重点，更多功能（笔面试中、放弃、复制直达分享链接、加入日历 .ics、可选 BYOK 诊断）收在「···」菜单中。',
+        title: '第 4 步：三键速筛 & 投后顺手存档',
+        body: '卡片左侧直接提供「✅ 已申请」「⭐ 重点」「❌ 放弃」三大高频操作，其余功能（笔面试中、复制直达分享链接、加入日历 .ics、可选 BYOK 诊断）收在「···」菜单中。',
         actionTip: '贴心联动：点「直达官网申请」投完切回本页后，卡片会轻提示「标记已投 & 顺手贴 JD」，一键收录不遗漏。',
       },
       {
@@ -74,6 +88,13 @@ const TOUR_COPY = {
         title: '第 5 步：已投存档（合规边界 · 自贴完整 JD 防下架）',
         body: '受部分企业官网数据保护与平台条款限制，本站只收录客观结构化要素不抓取全文。投递时顺手把官网 JD 粘贴到「已投存档」仅存本机浏览器，面试前一键复制或导出 Markdown / CSV 喂给本地 AI。',
         actionTip: '导出备份、导入备份与 AI 诊断设置均已收进右上角「更多 ▾」菜单。',
+      },
+      {
+        selector: '[data-tour="profile"]',
+        title: '准备出发：配置画像或本地解析简历',
+        body: '指引已完成！现在回到顶部个人画像区——你可以先勾选 6 维背景条件，或者直接切换到「本地解析简历」拖入/粘贴简历，开启你的高效求职之旅。',
+        actionTip: '提示：简历仅在浏览器内存中解析，绝不上传至任何服务器。',
+        isProfileHandoff: true,
       },
     ],
   },
@@ -85,6 +106,8 @@ const TOUR_COPY = {
       close: 'Close',
       dismiss: 'Start Browsing',
       startTour: '20-Second Quick Tour →',
+      sec1Label: 'Part 1 · Why JobRadar',
+      sec2Label: 'Part 2 · Update & Expansion Cadence',
       points: [
         {
           heading: 'Zero Promoted Ads or Stale Clutter',
@@ -96,7 +119,17 @@ const TOUR_COPY = {
         },
         {
           heading: 'All Verified Openings in One Fast Workspace',
-          desc: 'We automatically check official portals daily at 08:00 HKT. Select your background or drop a resume locally (parsed strictly in-browser—never uploaded) to rank roles by fit, deadlines, and visa/NOL eligibility.',
+          desc: 'Set your background or drop a resume locally (parsed strictly in-browser—never uploaded) to rank roles by eligibility, deadlines, and HK NOL fit.',
+        },
+      ],
+      updateRules: [
+        {
+          heading: 'Connected Employer Portals · Daily 08:00 HKT:',
+          desc: 'Already-connected official ATS boards are checked automatically every morning to publish new openings and remove closed links.',
+        },
+        {
+          heading: 'New Employers & Curated Portals · Weekly & Biweekly:',
+          desc: 'Weekly health & new-interface patrols expand our connected company list, alongside biweekly manual verification of non-ATS flagship firms (MBB, BB banks, Swire, major tech).',
         },
       ],
     },
@@ -105,17 +138,19 @@ const TOUR_COPY = {
     prev: 'Back',
     next: 'Next →',
     finish: 'Get Started',
+    finishWizardBtn: 'Set 6-Field Profile →',
+    finishResumeBtn: '📄 Parse Local Resume →',
     steps: [
       {
         selector: '[data-tour="schedule"]',
-        title: 'Automated Daily Portal Checks',
-        body: 'Official ATS portals are checked daily at 08:00 HKT to surface new openings and remove closed links. Check the last and next scheduled update times right here.',
+        title: 'Daily Portal Checks + Regular Expansion',
+        body: 'Connected employer portals update automatically every day at 08:00 HKT; new companies and curated flagship openings are added on weekly/biweekly cycles.',
         actionTip: 'Tip: Check in once or twice a week and prioritize fixed deadlines first.',
       },
       {
         selector: '[data-tour="profile"]',
-        title: 'Step 1: 1-Line Profile Bar & Local Resume Parser',
-        body: 'Collapsed by default so real openings appear immediately above the fold. Click "Edit Profile" to adjust your background, or "Local Resume" to parse a PDF/DOCX strictly in-browser (zero upload).',
+        title: 'Step 1: Personal Profile & Local Resume Parser',
+        body: 'Open by default so you can set your university, degree, grad year, Cantonese, GPA, and visa—or switch to "Local Resume Parser" (100% in-browser, zero upload). Click "Hide Profile" anytime for extra screen room.',
         actionTip: 'Tip: Once a resume is parsed, cards automatically upgrade from "Strong Fit" to "Resume Match XX%" with matched skills.',
       },
       {
@@ -132,8 +167,8 @@ const TOUR_COPY = {
       },
       {
         selector: '[data-tour="first-card"]',
-        title: 'Step 4: Clean Card Actions & Return-from-Portal Prompt',
-        body: 'Each card focuses on core actions (Apply Official, Applied, Star) with secondary tools (Interviewing, Skip, Direct Share Link, .ics Calendar, optional BYOK) tucked neatly inside "···".',
+        title: 'Step 4: Core Triage Actions & Return-from-Portal Prompt',
+        body: 'Core triage buttons ("✅ Applied", "⭐ Star", "❌ Skip") sit directly on each card, while secondary tools (Interviewing, Direct Share Link, .ics Calendar, optional BYOK) live neatly inside "···".',
         actionTip: 'Smooth workflow: After clicking "Apply Official ↗", a gentle bar appears on the card so you can mark Applied and paste the JD in one step.',
       },
       {
@@ -141,6 +176,13 @@ const TOUR_COPY = {
         title: 'Step 5: Applied Archive (Paste Full JD Locally · AI Prep)',
         body: 'To respect employer data protection and website terms, JobRadar indexes objective facts only. Paste the official JD locally into your archived card when applying so closed links never disrupt interview prep or local AI exports.',
         actionTip: 'Export CSV, Backup JSON, and BYOK settings live neatly inside the top-right "More ▾" menu.',
+      },
+      {
+        selector: '[data-tour="profile"]',
+        title: 'Ready to Start: Set Profile or Parse Local Resume',
+        body: 'You are all set! Right here in the Profile Panel, pick your 6-field background or load your local resume to personalize matches and start your JobRadar journey.',
+        actionTip: 'Privacy: Your resume is parsed strictly inside browser memory and never leaves your device.',
+        isProfileHandoff: true,
       },
     ],
   },
@@ -211,6 +253,7 @@ let popoverEl = null;
 let isOpen = false;
 let getLangFn = () => 'zh';
 let onLangChangeFn = () => {};
+let onTourFinishToProfileFn = null;
 
 function ensureElements() {
   if (!overlayEl) {
@@ -297,6 +340,16 @@ function renderWelcome() {
     )
     .join('');
 
+  const updateRulesHtml = (w.updateRules || [])
+    .map(
+      (r) => `
+      <div class="welcome-update-item">
+        <strong>${r.heading}</strong>${r.desc}
+      </div>
+    `
+    )
+    .join('');
+
   popoverEl.innerHTML = `
     <div class="welcome-header">
       <div>
@@ -312,7 +365,11 @@ function renderWelcome() {
       <div class="welcome-lang-options">${langButtonsHtml}</div>
     </div>
 
+    <div class="welcome-section-label">${w.sec1Label}</div>
     <div class="welcome-points">${pointsHtml}</div>
+
+    <div class="welcome-section-label">${w.sec2Label}</div>
+    <div class="welcome-update-box">${updateRulesHtml}</div>
 
     <div class="welcome-actions">
       <button type="button" class="btn" id="welcomeDismissBtn">${w.dismiss}</button>
@@ -371,6 +428,16 @@ function renderStep(idx) {
 
   const isLast = idx === steps.length;
   const disablePrev = activeTourMode === 'archive' && idx === 1;
+  const isProfileHandoff = Boolean(step.isProfileHandoff);
+
+  const rightActionHtml = isProfileHandoff
+    ? `
+      <div class="tour-finish-actions">
+        <button type="button" class="btn btn-sm" id="tourFinishWizardBtn">${copy.finishWizardBtn}</button>
+        <button type="button" class="btn btn-sm btn-primary" id="tourFinishResumeBtn">${copy.finishResumeBtn}</button>
+      </div>
+    `
+    : `<button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${isLast ? copy.finish : copy.next}</button>`;
 
   popoverEl.innerHTML = `
     <div class="tour-step-meta">
@@ -382,7 +449,7 @@ function renderStep(idx) {
     <p class="tour-tip">${step.actionTip}</p>
     <div class="tour-actions">
       <button type="button" class="btn btn-sm" id="tourPrevBtn" ${disablePrev ? 'disabled' : ''}>${copy.prev}</button>
-      <button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${isLast ? copy.finish : copy.next}</button>
+      ${rightActionHtml}
     </div>
   `;
 
@@ -397,14 +464,25 @@ function renderStep(idx) {
       renderStep(currentIdx);
     }
   });
-  document.getElementById('tourNextBtn').addEventListener('click', () => {
-    if (isLast) {
+  if (isProfileHandoff) {
+    document.getElementById('tourFinishWizardBtn').addEventListener('click', () => {
       endTour();
-    } else {
-      currentIdx += 1;
-      renderStep(currentIdx);
-    }
-  });
+      if (onTourFinishToProfileFn) onTourFinishToProfileFn('wizard');
+    });
+    document.getElementById('tourFinishResumeBtn').addEventListener('click', () => {
+      endTour();
+      if (onTourFinishToProfileFn) onTourFinishToProfileFn('resume');
+    });
+  } else {
+    document.getElementById('tourNextBtn').addEventListener('click', () => {
+      if (isLast) {
+        endTour();
+      } else {
+        currentIdx += 1;
+        renderStep(currentIdx);
+      }
+    });
+  }
 
   positionPopover(target);
   setTimeout(() => {
@@ -422,9 +500,10 @@ function handleResizeOrScroll() {
   positionPopover(activeEl);
 }
 
-export function configureTour({ getLang, onLanguageChange }) {
+export function configureTour({ getLang, onLanguageChange, onTourFinishToProfile }) {
   if (getLang) getLangFn = getLang;
   if (onLanguageChange) onLangChangeFn = onLanguageChange;
+  if (onTourFinishToProfile) onTourFinishToProfileFn = onTourFinishToProfile;
 }
 
 export function startTour() {

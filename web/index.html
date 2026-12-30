@@ -23,7 +23,7 @@
             <button type="button" class="lang-switch-btn active" data-lang-btn="zh">简中为主，辅以英文</button>
             <button type="button" class="lang-switch-btn" data-lang-btn="en">English</button>
           </div>
-          <button type="button" class="btn btn-sm btn-outline-blue" id="startTourBtn">📖 新手引导</button>
+          <button type="button" class="btn btn-sm" id="startTourBtn">📖 新手引导</button>
           <button type="button" class="btn btn-sm" id="openContributeBtn">共建 / 反馈</button>
           <div class="more-menu-wrap" id="moreMenuWrap">
             <button type="button" class="btn btn-sm" id="moreMenuBtn" aria-haspopup="true" aria-expanded="false">更多 ▾</button>
@@ -51,7 +51,7 @@
     </nav>
 
     <div id="radarView">
-      <!-- Collapsed-by-Default 1-Line Profile Bar + Drawer -->
+      <!-- Unfolded-by-Default Profile Panel (Single Mode Switcher, Collapsible on Demand) -->
       <section class="panel profile-panel" data-tour="profile" aria-label="Personal Match Profile">
         <div class="profile-bar">
           <div class="profile-bar-info">
@@ -59,21 +59,17 @@
             <span class="live-scope-pill" id="liveScopePill">筛选中...</span>
           </div>
           <div class="profile-bar-actions">
-            <button type="button" class="btn btn-sm" id="toggleProfileBtn">编辑画像 ▾</button>
-            <button type="button" class="btn btn-sm btn-outline-blue" id="quickResumeBtn">📄 本地解析简历</button>
-          </div>
-        </div>
-
-        <div id="profileBody" class="profile-drawer hidden">
-          <div class="profile-drawer-header">
             <div class="mode-tabs" role="tablist">
               <button type="button" class="mode-tab active" data-mode="wizard" role="tab">背景条件 (6项)</button>
               <button type="button" class="mode-tab" data-mode="resume" role="tab">本地解析简历</button>
             </div>
             <button type="button" class="btn btn-sm btn-ghost" id="resetProfileBtn">重置画像</button>
+            <button type="button" class="btn btn-sm" id="toggleProfileBtn">收起画像 ▴</button>
           </div>
+        </div>
 
-          <!-- Tab 1: 6 Personal Background Dimensions (No duplicate track/loc/level chips) -->
+        <div id="profileBody" class="profile-drawer">
+          <!-- Tab 1: 6 Personal Background Dimensions -->
           <div id="wizardPane" class="profile-grid">
             <div class="field">
               <label for="schoolTier">1. 院校背景档次</label>
@@ -212,7 +208,7 @@
       <div class="archive-banner" data-archive-tour="banner">
         <div class="archive-banner-top">
           <h2 id="archiveBannerTitle">已投递岗位本地存档（防下架备忘箱）</h2>
-          <button type="button" class="btn btn-sm btn-outline-blue" id="startArchiveTourBtn">📖 存档操作指引</button>
+          <button type="button" class="btn btn-sm" id="startArchiveTourBtn">📖 存档操作指引</button>
         </div>
         <p id="archiveBannerDesc">
           合规说明：并非每一个岗位都自带完整官网 JD——受企业官网数据保护与平台条款限制，本站仅收录客观结构化要素与直达链接，不抓取和托管雇主原文。点击「✅ 已申请」或「🎯 笔面试中」后，建议顺手将官网 JD 复制粘贴到对应卡片中（仅保存在你的本机浏览器），日后即便官网下架也能随时回查，并在「复制给 AI 备面」及导出 Markdown / CSV 时自动带出。
