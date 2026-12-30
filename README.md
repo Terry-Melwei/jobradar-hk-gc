@@ -24,7 +24,7 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-29T14:17:07+08:00` ｜ 当前已核验在招岗位：**58** 个
+> 最后自动更新（HKT）：`2026-12-30T13:23:02+08:00` ｜ 当前已核验在招岗位：**59** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
@@ -80,6 +80,7 @@
 | **Virtu Financial** | Electronic Trading Support Specialist | 买方投研与一级市场 | 社招Junior | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/virtu/jobs/4929955002) |
 | **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Debt Capital Markets - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513) |
 | **Mizuho Securities Asia（瑞穗证券亚洲）** | 2027 Summer Internship Program, Equities - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 | [Apply](https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508) |
+| **AECOM** | Audiovisual (AV) Intern | 跨国企业管培/商分/财务 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/AECOM2/744000169199129) |
 | **AECOM** | AECOM 2027 Hong Kong Graduate Program | 跨国企业管培/商分/财务 | 应届全职 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://jobs.smartrecruiters.com/AECOM2/744000167355679) |
 | **FTI Consulting** | Intern, Risk & Investigations | 管理与战略咨询 | 日常实习 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/job/Singapore-Singapore/Intern--Risk---Investigations_JR261777-1) |
 | **Kearney（科尔尼）** | 2027 Kearney Summer Analyst | 管理与战略咨询 | 2027暑期 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635) |
