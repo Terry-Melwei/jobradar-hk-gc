@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-26",
+  "updated_at": "2027-01-01",
   "notes": "Verified live openings across HK + Greater China (SZ/SH/BJ) curated and neutralized for universal student matching.",
   "jobs": [
     {
@@ -43,11 +43,12 @@
       "deadline": "2026-12-27（即将截止）",
       "deadline_date": "2026-12-27",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 96,
       "risk_flags": [
+        "🗄️ 已归档（2026-12-27 截止日期已过）",
         "⚠️ 紧急：2026-12-27 截止，请尽快核对大中华区官网对应入口",
         "⚠️ 建议准备中英文 PDF 简历与成绩单"
       ],
@@ -102,11 +103,12 @@
       "deadline": "2026-12-31（滚动审核）",
       "deadline_date": "2026-12-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 95,
       "risk_flags": [
+        "🗄️ 已归档（2026-12-31 预计截止已过，官方直达页已不再独立开放）",
         "⚠️ 紧急：2026-12-31 截止且滚动审核（招满可能提前关闭）",
         "⚠️ 办公地点位于上海/北京/深圳，要求具备中国大陆合法工作资格"
       ],
@@ -160,11 +162,12 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 94,
       "risk_flags": [
+        "🗄️ 已归档（2027-01-01 核验官网链接返回 404，岗位已下线）",
         "⚠️ 字节全球同期最多仅可投递 2 个岗位，简历建议注明可实习起止日期"
       ],
       "summary_what_you_do": "常驻香港 Global Operations 团队，负责三大模块：AI 行业趋势与大模型生态追踪、竞品产品/GTM/定位情报分析，以及垂直行业 GTM 战略研究与潜客清单搭建。",
@@ -217,7 +220,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 92,
@@ -273,7 +276,7 @@
       "deadline": "2027-01-31",
       "deadline_date": "2027-01-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 90,
@@ -328,7 +331,7 @@
       "deadline": "2027-01-31",
       "deadline_date": "2027-01-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 90,
@@ -385,7 +388,7 @@
       "deadline": "2027-01-31（2026-12-28 开启至 2027-01-31 23:59 HKT）",
       "deadline_date": "2027-01-31",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 95,
@@ -441,7 +444,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 94,
@@ -496,7 +499,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -552,7 +555,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 91,
@@ -616,7 +619,7 @@
       "id": "pwc-singapore__consulting-finance-transformatio__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -669,7 +672,7 @@
       "id": "pwc-singapore__consulting-commercial-and-servic__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -723,7 +726,7 @@
       "id": "accenture__2027-campus-recruitment-consulti__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -780,7 +783,7 @@
       "id": "deloitte-china__2027-graduate-program-consulting__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -834,7 +837,7 @@
       "id": "bank-of-america__global-investment-banking-summer__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -888,7 +891,7 @@
       "id": "mizuho-securities__2027-summer-internship-program-d__intern_summer__2027",
       "school_tier_preference": "all",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 86,
@@ -941,7 +944,7 @@
       "id": "mizuho-securities__2027-summer-internship-program-e__intern_summer__2027",
       "school_tier_preference": "all",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 86,
@@ -995,7 +998,7 @@
       "id": "bnp-paribas__2027-apac-long-internship-progra__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1052,7 +1055,7 @@
       "id": "pimco__2027-summer-internship-account-a__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1105,7 +1108,7 @@
       "id": "jane-street__strategy-and-product-internship__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1157,7 +1160,7 @@
       "id": "jane-street__sales-and-trading-internship-hon__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1203,6 +1206,7 @@
       "deadline": "滚动招满即止",
       "deadline_date": null,
       "risk_flags": [
+        "🗄️ 已归档（2027-01-01 核验 Greenhouse 岗位已跳转失效）",
         "⚠️ 申请通道同时涵盖 2027 实习生与应届全职岗位，需具备扎实数理统计与编程功底"
       ],
       "summary_what_you_do": "加入全球增长最快的量化投资机构 QRT，在香港、新加坡、上海或北京办公室参与量化研究与交易（QR/QT）实习或应届项目，围绕海量市场与另类数据挖掘 Alpha 信号并构建预测模型。",
@@ -1214,8 +1218,8 @@
       "id": "qube-research-tech__2027-internship-or-graduate-quan__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
@@ -1268,7 +1272,7 @@
       "id": "man-group__quant-research-analyst-intern__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1322,7 +1326,7 @@
       "id": "schonfeld-strategi__2027-equity-middle-office-intern__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1376,7 +1380,7 @@
       "id": "millennium__2027-marketing-and-communication__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1429,7 +1433,7 @@
       "id": "marshall-wace__quant-developer-intern-hong-kong__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1473,6 +1477,7 @@
       "deadline": "滚动招满即止",
       "deadline_date": null,
       "risk_flags": [
+        "🗄️ 已归档（2027-01-01 核验官网桌面及移动端链接均返回 404）",
         "⚠️ 严格限定 2027 届毕业生（2026 年 9 月至 2027 年 8 月毕业）；字节校招全局限投 2 个岗位"
       ],
       "summary_what_you_do": "加入字节跳动 Global Business Solutions（GBS）商业化战略团队，服务 TikTok 全球广告商业化业务，通过重点专项发掘收入增长机会、完成产品洞察与数据分析并推动策略落地，提供 2027 届转正机会。",
@@ -1484,8 +1489,8 @@
       "id": "bytedance__global-business-solutions-bytein__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
@@ -1537,7 +1542,7 @@
       "id": "bytedance__consumer-financing-product-manag__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1578,6 +1583,7 @@
       "deadline": "2026-12-31 截止",
       "deadline_date": "2026-12-31",
       "risk_flags": [
+        "🗄️ 已归档（2026-12-31 预计截止日期已过）",
         "⚠️ 仅限在读 MBA 学生且需于 2027 暑期实习后返校继续学业；截止日期极近（2026-12-31）"
       ],
       "summary_what_you_do": "参加 Google 上海 2027 暑期 10–12 周 MBA 实习项目，匹配至商业战略、财务、市场营销、运营支持或产品管理团队，围绕科技与广告生态中的前沿商业挑战主导专项策略落地。",
@@ -1589,8 +1595,8 @@
       "id": "google__mba-intern-2027-shanghai__intern_summer__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
@@ -1644,7 +1650,7 @@
       "id": "shopee__business-analyst-intern-regional__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1699,7 +1705,7 @@
       "id": "anthropic__finance-strategy-deal-strategy-a__junior__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1752,7 +1758,7 @@
       "id": "louis-vuitton-lvmh__horizons-program-retail-manageme__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1806,7 +1812,7 @@
       "id": "hsbc__hsbc-student-work-placement-2027__intern_daily__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-01",
       "is_active": true,
       "source_type": "curated_verified",
       "base_quality_score": 92,
@@ -1851,6 +1857,7 @@
       "deadline": "2026-12-31 截止",
       "deadline_date": "2026-12-31",
       "risk_flags": [
+        "🗄️ 已归档（2026-12-31 截止且官网 Workday 链接返回 404）",
         "⚠️ 网申将于 2026-12-31 截止（仅剩最后 5 天窗口），需立即提交申请并完成在线测评"
       ],
       "summary_what_you_do": "加入壳牌中国 2027 应届毕业生项目，开启为期 3 年的系统化轮岗、专业培训与一对一导师辅导，参与能源转型与商业运营高影响力项目。",
@@ -1863,8 +1870,8 @@
       "id": "shell__shell-graduate-programme-2027-ch__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
@@ -1906,6 +1913,7 @@
       "deadline": "滚动审核（预计 2027 年 1 月中旬 AC）",
       "deadline_date": null,
       "risk_flags": [
+        "🗄️ 已归档（2027-01-01 核验官网链接返回 404，岗位已下线）",
         "⚠️ 评估中心（AC）预计于 2027 年 1 月中旬举行，申请窗口极短；需确认新加坡工作准证（EP）支持政策"
       ],
       "summary_what_you_do": "加入欧莱雅新加坡 12–18 个月 SeedZ 管理培训生项目（2027 年 7 月入职），跨职能轮岗覆盖数字营销、电商、商业销售、消费者洞察与供应链，承担明确绩效目标的实战项目。",
@@ -1917,12 +1925,642 @@
       "id": "l-or-al__singapore-management-trainee-202__grad__2027",
       "school_tier_preference": "target_preferred",
       "first_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "is_active": true,
+      "last_verified": "2027-01-01",
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 92,
       "source_urls": [
         "https://careers.loreal.com/en/job/singapore/singapore-management-trainee-2027/3456/47253891392"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "morgan-stanley__2027-ib-full-time-analyst__hk__grad__2027",
+      "company": "Morgan Stanley（摩根士丹利）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Investment Banking Full Time Analyst Program (Hong Kong)",
+      "track": "投行与资本市场",
+      "level": "grad",
+      "internship_type": "应届全职",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2026,
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Financial Modeling",
+        "Valuation",
+        "M&A",
+        "Accounting",
+        "Excel",
+        "Pitchbook"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "2027-01-10（23:55 HKT 截止，滚动审核）",
+      "deadline_date": "2027-01-10",
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 96,
+      "risk_flags": [
+        "⚠️ 紧急：2027-01-10 23:55 HKT 截止且滚动审核",
+        "⚠️ 官网未写明工签赞助政策，非本地生投递前请核实 IANG/工作权口径"
+      ],
+      "summary_what_you_do": "加入摩根士丹利香港投行部全职分析师项目，参与尽职调查、财务建模维护、估值分析及客户 Pitch 材料制作，协同团队推进并购、股权及债权融资交易执行。",
+      "company_overview": "全球一线投资银行，香港办公室是大中华区及亚太并购、IPO 与资本市场融资的核心枢纽，提供系统化入职培训与跨团队执行平台。",
+      "requirements_detail": "毕业时间须介于 2026 年 9 月至 2027 年 6 月（本硕应届或近届毕业生）；具备扎实的金融兴趣与分析抗压能力；英语流利为硬性要求，商务普通话为加分项。",
+      "referral_process": "流程标准化（简历筛选、Zoom 面试、Case Study 及 Superday）；建议同步在 LinkedIn 了解目标行业组业务动态，切勿因等待内推错过截止时间。",
+      "how_to_apply": "1) 于 2027-01-10 23:55 HKT 前登录摩根士丹利官网入口提交英文简历；2) 按邮件指引参与视频面试、案例分析及 Superday 终面。",
+      "apply_url": "https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/1/opp/21286-2027-Investment-Banking-Full-Time-Analyst-Program-Hong-Kong/en-GB",
+      "source_urls": [
+        "https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/1/opp/21286-2027-Investment-Banking-Full-Time-Analyst-Program-Hong-Kong/en-GB"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "goldman-sachs__2027-ib-off-cycle__bj__intern_daily__2027",
+      "company": "Goldman Sachs（高盛）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 | APEJ | Beijing | Investment Banking | Off-Cycle Internship",
+      "track": "投行与资本市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "北京",
+      "locations": [
+        "北京"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Investment Banking",
+        "M&A",
+        "Financial Modeling",
+        "Valuation",
+        "Excel",
+        "Market Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 95,
+      "risk_flags": [
+        "⚠️ 高盛每招聘季限申最多 4 个部门/地点组合，超额申请将自动撤回",
+        "⚠️ 需核实个人在校学期请假/全职出勤审批与中国大陆合法实习身份"
+      ],
+      "summary_what_you_do": "在高盛北京投资银行部参与日常项目交付与培训，协助团队围绕并购重组、融资及风险管理交易开展行业研究、财务支持与客户方案材料准备。",
+      "company_overview": "全球顶级投资银行，亚太 Off-Cycle 实习周期灵活（依据学校与项目安排），可深度体验一线交易节奏并接触大中华区机构客户。",
+      "requirements_detail": "面向本科在读学生（官网单页未限定具体毕业年份与截止日，滚动审核）；建议具备扎实财务、会计与建模基础及中英文沟通能力。",
+      "referral_process": "官网系统统一收件并严格限制申请配额，建议提前与北京投行部校友了解当前招聘窗口和岗位出勤要求，再合理分配 4 个志愿配额。",
+      "how_to_apply": "通过高盛官网招聘系统（Role ID: 188852）提交英文简历并填报可实习时间，禁止使用多个邮箱重复投递。",
+      "apply_url": "https://higher.gs.com/roles/188852",
+      "source_urls": [
+        "https://higher.gs.com/roles/188852",
+        "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/off-cycle-internship-program"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "goldman-sachs__2027-gir-consumer-oc__hk__intern_daily__2027",
+      "company": "Goldman Sachs（高盛）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 | APEJ | Hong Kong | Global Investment Research, Consumer | Seasonal / Off-cycle Internship",
+      "track": "投行与资本市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Equity Research",
+        "Financial Modeling",
+        "Excel",
+        "Market Research",
+        "Valuation",
+        "Accounting"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 95,
+      "risk_flags": [
+        "⚠️ 高盛每招聘季限申最多 4 个部门/地点组合，超额申请将自动撤回",
+        "⚠️ 官网单页未列明截止日与签证口径，非本地生需确认香港实习许可/NOL"
+      ],
+      "summary_what_you_do": "加入高盛香港全球投资研究部（GIR）消费行业组，参与日常基本面公司与行业追踪、数据整理、研究材料更新与盈利模型协助，支持机构客户研究输出。",
+      "company_overview": "高盛 GIR 是全球领先的卖方研究平台，覆盖股票、固收、外汇与大宗商品市场；香港消费组深度跟踪大中华及亚太龙头消费品牌。",
+      "requirements_detail": "面向本科在读学生（官网未注明特定毕业年份，滚动审核）；建议具备财务报表分析、行业研究与数据处理能力，流利英语及良好中文阅读写作能力。",
+      "referral_process": "官网直投为主，可在 LinkedIn 关注消费行业研究报告与校友交流准备股票研究框架，注意每季 4 个志愿上限。",
+      "how_to_apply": "通过高盛官网职位页（Role ID: 179947）上传英文简历并注明可连续全职实习时段，禁止多邮箱重复投递。",
+      "apply_url": "https://higher.gs.com/roles/179947",
+      "source_urls": [
+        "https://higher.gs.com/roles/179947",
+        "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/off-cycle-internship-program"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "rothschild__2027-ga-summer-intern__hk__intern_summer__2027",
+      "company": "Rothschild & Co（罗斯柴尔德）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Global Advisory Summer Internship Programme - Hong Kong",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "M&A",
+        "Financial Modeling",
+        "Valuation",
+        "Accounting",
+        "Excel",
+        "Pitchbook"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 94,
+      "risk_flags": [
+        "⚠️ 官网未列明固定截止日与签证细则，非本地生投递前请确认香港实习资格"
+      ],
+      "summary_what_you_do": "为期 10 周的香港全球财务顾问（Global Advisory）暑期实习，深度参与行业与公司研究、中英文文件翻译、客户 Pitchbook 制作、财务建模与可比估值分析及交易执行支持。",
+      "company_overview": "欧洲历史最悠久的顶级精品投行之一，以独立并购重组与资本结构顾问业务闻名全球，香港办公室在大中华跨境并购领域极具口碑。",
+      "requirements_detail": "面向大学倒数第二学年在读生（通常为 2028 届）；具备扎实的会计、估值与建模基础以及中英文双语处理能力；表现优异者有机会获发全职机会。",
+      "referral_process": "精品投行重视团队匹配与估值/会计硬实力，建议通过校友了解香港团队并购覆盖领域，官网通道直投同步推进。",
+      "how_to_apply": "前往 Rothschild & Co 官网 2027 香港 GA 暑期实习页面提交英文简历与申请资料，随后关注在线测评或面试邀请。",
+      "apply_url": "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/2027-global-advisory-summer-internship-programme-hong-kong/",
+      "source_urls": [
+        "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/2027-global-advisory-summer-internship-programme-hong-kong/"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "hsbc__rm-commercial-banking-intern-2027__hk__intern_summer__2027",
+      "company": "HSBC（汇丰银行）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Relationship Management - Commercial Banking - Internship (Hong Kong)",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": 3.2,
+      "cantonese_requirement": "preferred",
+      "english_requirement": "fluent",
+      "visa_policy": "local_pr_required",
+      "skills_required": [
+        "Corporate Banking",
+        "Credit Analysis",
+        "Financial Analysis",
+        "Risk Management",
+        "Presentation",
+        "Excel"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "2027-01-18（滚动招满提前关闭）",
+      "deadline_date": "2027-01-18",
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 91,
+      "risk_flags": [
+        "⚠️ 明确不提供香港工作签证赞助（须持香港合法无条件工作资格）",
+        "⚠️ 汇丰集团同期通常仅受理 1 份申请，且要求 GPA ≥ 3.2/4.0（或 4.0/5.0）"
+      ],
+      "summary_what_you_do": "在汇丰香港中环工商金融部（Commercial Banking）协同专业团队维护企业客户关系，参与客户简报、信贷报告、战略复盘材料撰写及财务与风险评估（2027 年 6 月 14 日起）。",
+      "company_overview": "汇丰香港核心盈利支柱之一，工商金融业务深度服务香港及大湾区企业跨境融资、贸易金融与现金管理。",
+      "requirements_detail": "毕业时间须在 2027 年 11 月至 2028 年 7 月间；官方成绩单 GPA ≥ 3.2/4.0 或 4.0/5.0；英语流利（粤语/普通话加分）；须无需汇丰赞助即可合法在港工作。",
+      "referral_process": "汇丰校招实行统一在线测评与 Assessment Centre 流程，不设跳关内推；建议核对申请名额限制并提前准备商用银行业务案例。",
+      "how_to_apply": "于 2027-01-18 前登录汇丰 Emerging Talent 官网（Job ID: 1371079357）提交网申，随后按指引完成线上测评与评估环节。",
+      "apply_url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Relationship-Management-Commercial-Banking-Internship-Hong/1371079357/",
+      "source_urls": [
+        "https://apply.careers.hsbc.com/emergingtalent/job/Central-Relationship-Management-Commercial-Banking-Internship-Hong/1371079357/",
+        "https://www.hsbc.com/careers/students-and-graduates/student-opportunities"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "macquarie__equities-data-analytics-intern__hk__intern_daily__2027",
+      "company": "Macquarie Group（麦格理集团）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Equities Data Analytics Intern – Client Strategy",
+      "track": "科技/AI战略与商分",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "SQL",
+        "Data Analysis",
+        "Dashboarding",
+        "Automation",
+        "Strategy"
+      ],
+      "resume_direction": "数据/AI商业",
+      "deadline": "滚动招满即止（2027年2月起6个月）",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 90,
+      "risk_flags": [
+        "⚠️ 需连续全职实习 6 个月（理想时段 2027 年 2 月至 7/8 月），非本地生需核实请假与 NOL",
+        "⚠️ 官网未写明截止日与签证赞助细节"
+      ],
+      "summary_what_you_do": "加入麦格理香港 Equities Client Strategy 团队，清洗与分析客户、收入与交易活动数据，搭建业务监控看板并推动数据处理自动化，将业务需求转化为量化洞察。",
+      "company_overview": "澳大利亚领先的全球多元化金融集团，香港办公室为亚太股票及衍生品业务枢纽，强调技术分析与商业策略深度融合。",
+      "requirements_detail": "在读数据科学、计算机、统计、数学、工程或相关专业；具备 Python/SQL 等分析工具基础及非结构化数据清洗、分析或可视化经验；可全职实习 6 个月。",
+      "referral_process": "可在 LinkedIn 联系麦格理香港 Equities 或 Data Analytics 校友交流业务场景，同时尽早通过官方系统直投（Job ID: 25741）。",
+      "how_to_apply": "打开麦格理官方招聘详情页（Job ID: 25741）提交英文简历（突出 Python/SQL 与商业看板项目），等待团队滚动筛面。",
+      "apply_url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25741",
+      "source_urls": [
+        "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25741",
+        "https://recruitment.macquarie.com/en_US/careers/SearchJobs?7959=%5B421070,421069%5D&7959_format=14495&jobRecordsPerPage=9&listFilterMode=1"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "fgs-global__2027-graduate-programme-asia__gc-hk__grad__2027",
+      "company": "FGS Global（战略传播与资本市场咨询）",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "2027 Graduate Programme - Asia",
+      "track": "管理与战略咨询",
+      "level": "grad",
+      "internship_type": "应届全职",
+      "location": "香港/北京/上海",
+      "locations": [
+        "香港",
+        "北京",
+        "上海",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2026,
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Strategy",
+        "Capital Markets",
+        "Market Research",
+        "Presentation",
+        "Communications",
+        "Case Analysis"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "2027-03-19（23:59 HKT 截止）",
+      "deadline_date": "2027-03-19",
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 89,
+      "risk_flags": [
+        "⚠️ 网申须同步提交英文 1–2 页 Case Study 任务报告与 PDF 简历",
+        "⚠️ 北京/上海/新加坡办公室要求具备当地合法工作权；香港办公室要求高水平中文"
+      ],
+      "summary_what_you_do": "为期 2 年的结构化亚太管培项目（2027 年 8 月入职），聚焦全球大型企业与资本市场高风险重大议题（并购沟通、危机管理与资本市场顾问）研究与客户交付。",
+      "company_overview": "全球领先的战略传播与资本市场咨询机构（KKR 支持），长期位居全球并购顾问排行榜前列，亚太布局香港、北京、上海与新加坡。",
+      "requirements_detail": "具备极佳英文读写与表达能力；申请香港、上海或北京办公室须具备高水平中文能力；须于 2027 年 8 月初就位并于 8 月 9 日入职。",
+      "referral_process": "项目选拔以 Case Study 分析报告与统一笔面试为核心，建议重点打磨英文商业写作与逻辑精炼度，必要时联系亚太办公室校友交流行业课题。",
+      "how_to_apply": "1) 于 2027-03-19 23:59 HKT 前通过 Greenhouse 提交 PDF 简历及官方 Case Study 任务报告（1–2 页英文）；2) 4 月进入笔试与小组评估面。",
+      "apply_url": "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007",
+      "source_urls": [
+        "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "deloitte-china__2027-internship-program__hk-cn__intern_daily__2027",
+      "company": "Deloitte China（德勤中国）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Winter / Summer / Project Internship Program (Consulting / Audit / Tax)",
+      "track": "管理与战略咨询",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港/内地",
+      "locations": [
+        "香港",
+        "上海",
+        "北京",
+        "深圳"
+      ],
+      "work_mode": "混合",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "preferred",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Consulting",
+        "Market Research",
+        "Excel",
+        "Presentation",
+        "Project Management"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "滚动招满即止（寒假实习开放，暑期预计2-3月启动）",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 91,
+      "risk_flags": [
+        "⚠️ 寒假/日常项目实习滚动释放，暑期项目窗口预计 2–3 月开启；不同城市签证要求各异"
+      ],
+      "summary_what_you_do": "涵盖管理咨询、税务及审计等多业务线的寒暑期实习（2–4 个月）与弹性项目实习，直接参与客户现场交付、行业调研、数据分析与团队协作，表现优异可获校招加速通道。",
+      "company_overview": "德勤中国在大中华区核心城市（香港、上海、北京、深圳等）拥有全面咨询与专业服务网络，是商科及跨专业学生获取头部背书的重要入口。",
+      "requirements_detail": "面向倒数第二学年及以上本硕在读生（预计 1–2 年内毕业），不限专业；具备良好分析能力、学习敏捷度与团队合作精神。",
+      "referral_process": "项目制实习与寒暑期实习可留意德勤校招官方渠道与在职顾问动态，投递时按目标办公室明确业务线偏好。",
+      "how_to_apply": "前往德勤中国官网实习项目主页查看当前开放的寒假/日常项目或订阅暑期招聘开放时间，按城市入口完成网申与线上测评。",
+      "apply_url": "https://www.deloitte.com/cn/en/careers/explore-your-fit/students/internship-program.html",
+      "source_urls": [
+        "https://www.deloitte.com/cn/en/careers/explore-your-fit/students/internship-program.html"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "kpmg-china__advisory-intern-hk-placement__hk-cn__intern_daily__2027",
+      "company": "KPMG China（毕马威中国）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Advisory Regular Internship & Hong Kong Placement Programme",
+      "track": "管理与战略咨询",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港/内地",
+      "locations": [
+        "香港",
+        "上海",
+        "北京",
+        "深圳"
+      ],
+      "work_mode": "混合",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "preferred",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Consulting",
+        "Strategy",
+        "Risk Management",
+        "Excel",
+        "Data Analysis",
+        "Presentation"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "滚动招满即止",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 89,
+      "risk_flags": [
+        "⚠️ 香港 Placement 项目通常要求连续全职实习 5 个月及以上，具体子岗位与签证政策以申请系统为准"
+      ],
+      "summary_what_you_do": "加入毕马威中国咨询服务线常规实习或香港长期 Placement 项目（覆盖内地、香港与澳门），参与企业咨询、风险管理、数字化转型或财务顾问项目交付。",
+      "company_overview": "全球四大专业服务机构之一，毕马威中国在金融服务、科技风险、交易咨询及大湾区企业转型领域深耕多年，实习表现优异者有机会衔接校招。",
+      "requirements_detail": "面向高校在读本科及硕士生（官网汇总页未限定单一毕业年份）；具备商业分析与结构化表达能力；香港长期实习须确保 5 个月以上连续出勤。",
+      "referral_process": "官网提供统一入口跳转至当前开放的咨询实习岗位清单；可同步留意毕马威校招官方公众号或香港招聘频道动态。",
+      "how_to_apply": "通过毕马威中国官网 Advisory Basecamp 页面进入最新在招清单，筛选目标城市与细分方向后提交完整网申材料。",
+      "apply_url": "https://kpmg.com/cn/en/careers/campus/basecamp/advisory.html",
+      "source_urls": [
+        "https://kpmg.com/cn/en/careers/campus/basecamp/advisory.html"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "google__mba-intern-2027__hk__intern_summer__2027",
+      "company": "Google（谷歌香港）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "MBA Intern, 2027 (Hong Kong)",
+      "track": "科技/AI战略与商分",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2028
+      ],
+      "degree_levels": [
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "preferred",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Strategy",
+        "Business Analysis",
+        "Go-To-Market",
+        "Project Management",
+        "Finance",
+        "Marketing"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "2027-01-31（预计截止，滚动招满提前关闭）",
+      "deadline_date": "2027-01-31",
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 94,
+      "risk_flags": [
+        "⚠️ 仅限在读 MBA 候选人（暑期后须返校继续攻读 MBA）；流利粤语为明确加分项",
+        "⚠️ 官网标注预计 2027-01-31 截止但可能招满提前关闭"
+      ],
+      "summary_what_you_do": "在 Google 香港参与为期 10–12 周的 2027 暑期 MBA 专项实习，按背景匹配商业战略、财务、市场营销、运营或销售等团队并推进高影响力的科技商业化课题。",
+      "company_overview": "全球领先科技与 AI 企业，香港办公室是亚太区跨境广告、云服务与区域客户战略核心节点，MBA 暑期项目注重独立问题拆解与跨职能推动力。",
+      "requirements_detail": "当前在读 MBA 学生且暑期实习结束后须返校继续学位；英语流利（粤语流利优先）；有销售、咨询、分析、财务或运营等相关背景更佳。",
+      "referral_process": "支持 Google 员工内推，建议通过商学院校友联系香港区团队了解往年 MBA 项目课题方向，并尽早完成官网提交以免项目满额。",
+      "how_to_apply": "于 2027-01-31 前通过 Google Careers 详情页点击 Apply 提交英文简历与背景资料，随后参与滚动筛选与结构化面试。",
+      "apply_url": "https://www.google.com/about/careers/applications/jobs/results/139072640168927942-mba-intern",
+      "source_urls": [
+        "https://www.google.com/about/careers/applications/jobs/results/139072640168927942-mba-intern"
+      ],
+      "verify_status": "date_only_ok"
+    },
+    {
+      "id": "bytedance__internal-control-bp-2027__cn__grad__2027",
+      "company": "ByteDance（字节跳动）",
+      "company_tier": "Tier 1 头部",
+      "role_title": "集团内控业务伙伴 - 内控（2027届校招）",
+      "track": "科技/AI战略与商分",
+      "level": "grad",
+      "internship_type": "应届全职",
+      "location": "北京/上海/深圳",
+      "locations": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "cn_citizen_or_permit",
+      "skills_required": [
+        "Risk Management",
+        "Strategy",
+        "Data Analysis",
+        "AI Workflow",
+        "Internal Control",
+        "Project Management"
+      ],
+      "resume_direction": "咨询/商业策略",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "is_active": true,
+      "source_type": "curated_verified",
+      "base_quality_score": 89,
+      "risk_flags": [
+        "⚠️ 字节全球校招通常限制同步投递数量；办公地为北京/上海/深圳，须具备内地合法工作资格"
+      ],
+      "summary_what_you_do": "加入字节跳动内控部，围绕全球化业务流程、产品生命周期与资源调度识别潜在风险，平衡风险与效率设计治理机制，并运用数据模型与 AI 工具迭代风控方案。",
+      "company_overview": "全球领先的内容、电商与 AI 科技集团，集团内控业务伙伴横跨多元业务线，兼具商业流程理解、风险战略设计与数据/AI 自动化落地视角。",
+      "requirements_detail": "2027 届本科及以上学历毕业生（计算机、统计、数据科学、AI、数学、管理战略等专业优先）；英语可作为工作语言者优先；有风控、战略、内控或数据分析实习更佳。",
+      "referral_process": "支持在职员工校招内推（请自行联系校友获取）；建议突出流程诊断、数据分析及 AI 自动化应用项目经验。",
+      "how_to_apply": "通过字节跳动官方校招移动/网页入口（职位 ID: A188527A）提交简历，随后按通知完成笔面试流程。",
+      "apply_url": "https://jobs.bytedance.com/campus/m/position/detail/7667393096102971701",
+      "source_urls": [
+        "https://jobs.bytedance.com/campus/m/position/detail/7667393096102971701"
       ],
       "verify_status": "date_only_ok"
     }
