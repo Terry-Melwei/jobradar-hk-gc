@@ -24,7 +24,7 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2027-01-01T20:11:05+08:00` ｜ 当前已核验在招岗位：**63** 个
+> 最后自动更新（HKT）：`2027-01-01T20:27:06+08:00` ｜ 当前已核验在招岗位：**62** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,6 @@
 | **Goldman Sachs（高盛）** | 2027 \| APEJ \| Beijing \| Investment Banking \| Off-Cycle Internship | 投行与资本市场 | 日常实习 | 北京 | 滚动招满即止 (Rolling) | [Apply](https://higher.gs.com/roles/188852) |
 | **Goldman Sachs（高盛）** | 2027 \| APEJ \| Hong Kong \| Global Investment Research, Consumer \| Seasonal / Off-cycle Internship | 投行与资本市场 | 日常实习 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://higher.gs.com/roles/179947) |
 | **Point72（顶级多策略对冲基金）** | 2027 MI Data Research & AI Intern - APAC | 买方投研与一级市场 | 2027暑期 | 新加坡/APAC | 滚动招满即止 (Rolling) | [Apply](https://job-boards.greenhouse.io/point72/jobs/8899753002) |
-| **Rothschild & Co（罗斯柴尔德）** | 2027 Global Advisory Summer Internship Programme - Hong Kong | 投行与资本市场 | 2027暑期 | 香港 | 滚动招满即止 (Rolling) | [Apply](https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/2027-global-advisory-summer-internship-programme-hong-kong/) |
 | **Accenture（埃森哲香港）** | 2027 Campus Recruitment & Consulting Internship Programs (IIP / Banking Management Consulting Placement) | 管理与战略咨询 | 日常实习 | 香港 | 滚动招满即止 | [Apply](https://www.accenture.com/hk-en/careers/life-at-accenture/internships-careers) |
 | **Anthropic** | Finance & Strategy, Deal Strategy - APAC | 科技/AI战略与商分 | 社招Junior | 新加坡/APAC | 滚动招满即止 | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5448886008) |
 | **BNP Paribas（法国巴黎银行）** | 2027 APAC Long Internship Programme – Global Markets, Hong Kong | 投行与资本市场 | 日常实习 | 香港 | 滚动招满即止 | [Apply](https://group.bnpparibas/en/careers/job-offer/2027-apac-long-internship-programme-global-markets-hong-kong) |

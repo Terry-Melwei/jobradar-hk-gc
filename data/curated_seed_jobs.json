@@ -2143,10 +2143,11 @@
       "deadline_date": null,
       "first_seen": "2027-01-01",
       "last_verified": "2027-01-01",
-      "is_active": true,
+      "is_active": false,
       "source_type": "curated_verified",
       "base_quality_score": 94,
       "risk_flags": [
+        "🗄️ 已归档（2027-01-01 实测官网宣传页仍在，但实际网申已关闭）",
         "⚠️ 官网未列明固定截止日与签证细则，非本地生投递前请确认香港实习资格"
       ],
       "summary_what_you_do": "为期 10 周的香港全球财务顾问（Global Advisory）暑期实习，深度参与行业与公司研究、中英文文件翻译、客户 Pitchbook 制作、财务建模与可比估值分析及交易执行支持。",

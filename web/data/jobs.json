@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T20:11:05+08:00",
+  "generated_at": "2027-01-01T20:27:06+08:00",
   "timezone": "Asia/Hong_Kong",
   "coverage_scope": "HK + Greater China (SZ/SH/BJ) | Business, Finance, Consulting, Tech/AI Strategy & MNC MT",
   "stats": {
-    "total_active": 63,
-    "total_expired_archived": 8,
-    "companies_count": 36,
+    "total_active": 62,
+    "total_expired_archived": 9,
+    "companies_count": 35,
     "tracks": {
-      "投行与资本市场": 13,
+      "投行与资本市场": 12,
       "跨国企业管培/商分/财务": 9,
       "科技/AI战略与商分": 9,
       "管理与战略咨询": 10,
@@ -739,61 +739,6 @@
       "apply_url": "https://job-boards.greenhouse.io/point72/jobs/8899753002",
       "source_urls": [
         "https://job-boards.greenhouse.io/point72/jobs/8899753002"
-      ],
-      "verify_status": "date_only_ok"
-    },
-    {
-      "id": "rothschild__2027-ga-summer-intern__hk__intern_summer__2027",
-      "company": "Rothschild & Co（罗斯柴尔德）",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 Global Advisory Summer Internship Programme - Hong Kong",
-      "track": "投行与资本市场",
-      "level": "intern_summer",
-      "internship_type": "2027暑期",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2028
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "M&A",
-        "Financial Modeling",
-        "Valuation",
-        "Accounting",
-        "Excel",
-        "Pitchbook"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2027-01-01",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "curated_verified",
-      "base_quality_score": 94,
-      "risk_flags": [
-        "⚠️ 官网未列明固定截止日与签证细则，非本地生投递前请确认香港实习资格"
-      ],
-      "summary_what_you_do": "为期 10 周的香港全球财务顾问（Global Advisory）暑期实习，深度参与行业与公司研究、中英文文件翻译、客户 Pitchbook 制作、财务建模与可比估值分析及交易执行支持。",
-      "company_overview": "欧洲历史最悠久的顶级精品投行之一，以独立并购重组与资本结构顾问业务闻名全球，香港办公室在大中华跨境并购领域极具口碑。",
-      "requirements_detail": "面向大学倒数第二学年在读生（通常为 2028 届）；具备扎实的会计、估值与建模基础以及中英文双语处理能力；表现优异者有机会获发全职机会。",
-      "referral_process": "精品投行重视团队匹配与估值/会计硬实力，建议通过校友了解香港团队并购覆盖领域，官网通道直投同步推进。",
-      "how_to_apply": "前往 Rothschild & Co 官网 2027 香港 GA 暑期实习页面提交英文简历与申请资料，随后关注在线测评或面试邀请。",
-      "apply_url": "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/2027-global-advisory-summer-internship-programme-hong-kong/",
-      "source_urls": [
-        "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/2027-global-advisory-summer-internship-programme-hong-kong/"
       ],
       "verify_status": "date_only_ok"
     },

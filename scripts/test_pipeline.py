@@ -168,12 +168,84 @@ def test_zero_verbatim_jd_hosting() -> list[str]:
     return errors
 
 
+def test_freshness_detectors() -> list[str]:
+    """Offline unit tests for check_freshness anti-false-positive detectors."""
+    errors: list[str] = []
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_freshness as cf
+
+    # 1. Soft-404 redirect detector
+    if not cf.detect_soft_404_redirect(
+        "https://job-boards.greenhouse.io/qrt/jobs/8581570002",
+        "https://job-boards.greenhouse.io/qrt?error=true",
+    ):
+        errors.append("detect_soft_404_redirect failed to catch Greenhouse ?error=true")
+    if not cf.detect_soft_404_redirect(
+        "https://www.google.com/about/careers/applications/jobs/results/132296786214560454-business-intern",
+        "https://www.google.com/about/careers/applications/jobs/results",
+    ):
+        errors.append("detect_soft_404_redirect failed to catch Google stripped-ID redirect")
+    if cf.detect_soft_404_redirect(
+        "https://www.janestreet.com/join-jane-street/position/8630713002",
+        "https://www.janestreet.com/join-jane-street/position/8630713002/",
+    ):
+        errors.append("detect_soft_404_redirect falsely flagged canonical trailing-slash redirect")
+
+    # 2. Greenhouse public JSON API URL mapping
+    gh1 = cf.to_greenhouse_api_url("https://job-boards.greenhouse.io/point72/jobs/8899753002")
+    gh2 = cf.to_greenhouse_api_url("https://job-boards.eu.greenhouse.io/mangroup/jobs/4982410101")
+    if gh1 != "https://boards-api.greenhouse.io/v1/boards/point72/jobs/8899753002":
+        errors.append(f"Unexpected Greenhouse API URL: {gh1}")
+    if gh2 != "https://boards-api.greenhouse.io/v1/boards/mangroup/jobs/4982410101":
+        errors.append(f"Unexpected EU Greenhouse API URL: {gh2}")
+
+    # 3. JSON-LD validThrough parsing (including nested @graph)
+    sample_ld = (
+        '<script type="application/ld+json">'
+        '{"@graph":[{"@type":"Organization","name":"Test"},{"@type":"JobPosting","validThrough":"2026-12-31T23:59:59Z"}]}'
+        "</script>"
+    )
+    vt = cf.extract_jsonld_valid_through(sample_ld)
+    if vt != "2026-12-31":
+        errors.append(f"extract_jsonld_valid_through expected 2026-12-31, got {vt}")
+
+    # 4. Expanded closed phrasing
+    for phrase in (
+        "Sorry, this vacancy has closed.",
+        "Applications for this programme are now closed.",
+        "This opportunity is currently closed",
+        "该岗位已关闭，感谢关注",
+    ):
+        if not cf.CLOSED_PATTERNS.search(phrase):
+            errors.append(f"CLOSED_PATTERNS missed closed phrase: {phrase}")
+
+    # 5. Apply CTA extraction (external ATS vs Rothschild-style static brochure)
+    ats_html = '<a class="btn" href="https://rothschild.oleeo.com/apply/12345">Apply now</a>'
+    ctas = cf.extract_apply_cta_urls(
+        ats_html,
+        "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/sample/",
+    )
+    if not ctas or "rothschild.oleeo.com/apply/12345" not in ctas[0]:
+        errors.append(f"extract_apply_cta_urls failed to find external Oleeo CTA: {ctas}")
+
+    brochure_html = "<h1>2027 Global Advisory Summer Internship</h1><p>10-week programme.</p>"
+    brochure_ctas = cf.extract_apply_cta_urls(
+        brochure_html,
+        "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/sample/",
+    )
+    if brochure_ctas:
+        errors.append(f"extract_apply_cta_urls falsely found CTAs on static brochure: {brochure_ctas}")
+
+    return errors
+
+
 def main() -> int:
     all_errors: list[str] = []
     all_errors.extend(test_feed_schema_and_parity())
     all_errors.extend(test_zero_verbatim_jd_hosting())
     all_errors.extend(test_readme_parity())
     all_errors.extend(test_zero_pii_leakage())
+    all_errors.extend(test_freshness_detectors())
 
     if all_errors:
         print("PIPELINE TESTS FAILED:")
