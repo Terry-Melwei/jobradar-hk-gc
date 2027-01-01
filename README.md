@@ -24,13 +24,10 @@
 > 💡 想要按毕业年份、粤语/GPA/HK NOL 签证或本地简历智能筛选？打开静态网页看板即可免注册使用。
 
 <!-- JOBS_TABLE_START -->
-> 最后自动更新（HKT）：`2026-12-31T13:25:15+08:00` ｜ 当前已核验在招岗位：**58** 个
+> 最后自动更新（HKT）：`2027-01-01T13:45:51+08:00` ｜ 当前已核验在招岗位：**55** 个
 
 | 公司 | 岗位 | 赛道 | 职级/类型 | 地点 | 截止时间 | 直达申请 |
 |---|---|---|---|---|---|---|
-| **Google（谷歌中国）** | Business Intern (May 2027, 10–12 Weeks) | 科技/AI战略与商分 | 2027暑期 | 上海/北京/深圳 | 2026-12-31 | [Apply](https://hk.prosple.com/graduate-employers/google-china/jobs-internships/business-intern-1) |
-| **Google（谷歌）** | MBA Intern, 2027 (Shanghai) | 科技/AI战略与商分 | 2027暑期 | 上海 | 2026-12-31 | [Apply](https://www.google.com/about/careers/applications/jobs/results/122745878459884230-mba-intern-2027) |
-| **Shell（壳牌中国）** | Shell Graduate Programme 2027 - China | 跨国企业管培/商分/财务 | 应届全职 | 北京/上海 | 2026-12-31 | [Apply](https://shell.wd3.myworkdayjobs.com/en-US/ShellCareers/job/Shell-Graduate-Programme-2027---China_R205121) |
 | **Bank of America（美国银行）** | Global Investment Banking Summer Analyst - 2027 - Singapore | 投行与资本市场 | 2027暑期 | 新加坡/APAC | 2027-01-03 | [Apply](https://careers.bankofamerica.com/en-us/students/job-detail/14364/global-investment-banking-summer-analyst-2027-singapore-singapore-singapore) |
 | **Swire（太古集团）** | Swire Summer Internship Programme 2027（通往太古 MT 核心通道） | 跨国企业管培/商分/财务 | 2027暑期 | 香港/内地 | 2027-01-31 | [Apply](https://careers.swire.com/en/careers/swire-summer-internship-programme) |
 | **Standard Chartered（渣打银行）** | Syndicate & Portfolio Management Intern - Hong Kong 2027 | 投行与资本市场 | 2027暑期 | 香港 | 2027-01-31 | [Apply](https://jobs.standardchartered.com/job/Central-Syndicate-&-Portfolio-Management-Intern-Hong-Kong-2027/59124-en_GB) |
