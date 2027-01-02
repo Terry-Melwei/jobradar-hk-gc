@@ -1,9 +1,14 @@
 {
   "schema_version": 2,
-  "crawled_at": "2027-01-01T13:45:45+08:00",
+  "crawled_at": "2027-01-02T13:12:31+08:00",
   "companies_attempted": 27,
-  "companies_failed": 0,
-  "errors": [],
+  "companies_failed": 1,
+  "errors": [
+    {
+      "company": "Oliver Wyman / MMC",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    }
+  ],
   "jobs": [
     {
       "id": "marshall-wace__investment-and-trading-intern__item__intern_daily",
@@ -38,7 +43,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -87,7 +92,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -136,7 +141,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -187,7 +192,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -239,7 +244,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -286,7 +291,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -335,7 +340,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -348,6 +353,215 @@
       "apply_url": "https://job-boards.greenhouse.io/virtu/jobs/4929955002",
       "source_urls": [
         "https://job-boards.greenhouse.io/virtu/jobs/4929955002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "point72__2027-asia-summer-internship-invest__item__intern_summer",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Asia Summer Internship - Investment Services",
+      "track": "买方投研与一级市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Strategy",
+        "Data Analysis",
+        "Equity Research",
+        "Fixed Income"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-30",
+      "last_verified": "2027-01-02",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "Point72（香港 / 新加坡/APAC · 线下）官方在招岗位：2027 Asia Summer Internship - Investment Services，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / Strategy / Data Analysis / Equity Research / Fixed Income。 完整职责与原文请直达官网查看。",
+      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
+      "requirements_detail": "结构化要素：面向 2027届；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Excel / Strategy / Data Analysis / Equity Research / Fixed Income。 具体资格与签证口径请以雇主官网最新页为准。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 / 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "point72__2027-mi-data-research-ai-intern-ap__item__intern_daily",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 MI Data Research & AI Intern - APAC",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港 / 新加坡/APAC",
+      "locations": [
+        "香港",
+        "新加坡/APAC"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "AI Workflow",
+        "Data Analysis"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-30",
+      "last_verified": "2027-01-02",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "Point72（香港 / 新加坡/APAC · 线下）官方在招岗位：2027 MI Data Research & AI Intern - APAC，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / AI Workflow / Data Analysis。 完整职责与原文请直达官网查看。",
+      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
+      "requirements_detail": "结构化要素：面向 2027届；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Excel / AI Workflow / Data Analysis。 具体资格与签证口径请以雇主官网最新页为准。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 / 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "point72__2027-trader-intern-12-week-program__item__intern_daily",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "2027 Trader Intern (12-week program)",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": 3.2,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-30",
+      "last_verified": "2027-01-02",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "Point72（香港 · 线下）官方在招岗位：2027 Trader Intern (12-week program)，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / Business Analysis / English。 完整职责与原文请直达官网查看。",
+      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
+      "requirements_detail": "结构化要素：面向 2027届；GPA ≥ 3.2；英文流利、不强制粤语。 核心技能标签：Excel / Business Analysis / English。 具体资格与签证口径请以雇主官网最新页为准。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "point72__corporate-access-intern__item__intern_daily",
+      "company": "Point72",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Corporate Access Intern",
+      "track": "买方投研与一级市场",
+      "level": "intern_daily",
+      "internship_type": "日常实习",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027,
+        2028
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": 3.2,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Excel",
+        "Business Analysis",
+        "English"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-30",
+      "last_verified": "2027-01-02",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "Point72（香港 · 线下）官方在招岗位：Corporate Access Intern，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / Business Analysis / English。 完整职责与原文请直达官网查看。",
+      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
+      "requirements_detail": "结构化要素：面向 2027届、2028届；GPA ≥ 3.2；英文流利、不强制粤语。 核心技能标签：Excel / Business Analysis / English。 具体资格与签证口径请以雇主官网最新页为准。",
+      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
+      "apply_url": "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002",
+      "source_urls": [
+        "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002"
       ],
       "verify_status": "verified_live",
       "last_http_status": 200
@@ -388,7 +602,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -441,7 +655,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -495,7 +709,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -546,7 +760,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -559,215 +773,6 @@
       "apply_url": "https://job-boards.greenhouse.io/schonfeld/jobs/8356741",
       "source_urls": [
         "https://job-boards.greenhouse.io/schonfeld/jobs/8356741"
-      ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
-    },
-    {
-      "id": "point72__2027-asia-summer-internship-invest__item__intern_summer",
-      "company": "Point72",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 Asia Summer Internship - Investment Services",
-      "track": "买方投研与一级市场",
-      "level": "intern_summer",
-      "internship_type": "2027暑期",
-      "location": "香港 / 新加坡/APAC",
-      "locations": [
-        "香港",
-        "新加坡/APAC"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "Strategy",
-        "Data Analysis",
-        "Equity Research",
-        "Fixed Income"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "Point72（香港 / 新加坡/APAC · 线下）官方在招岗位：2027 Asia Summer Internship - Investment Services，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / Strategy / Data Analysis / Equity Research / Fixed Income。 完整职责与原文请直达官网查看。",
-      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
-      "requirements_detail": "结构化要素：面向 2027届；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Excel / Strategy / Data Analysis / Equity Research / Fixed Income。 具体资格与签证口径请以雇主官网最新页为准。",
-      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 / 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
-      "apply_url": "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002",
-      "source_urls": [
-        "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002"
-      ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
-    },
-    {
-      "id": "point72__2027-mi-data-research-ai-intern-ap__item__intern_daily",
-      "company": "Point72",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 MI Data Research & AI Intern - APAC",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "香港 / 新加坡/APAC",
-      "locations": [
-        "香港",
-        "新加坡/APAC"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "AI Workflow",
-        "Data Analysis"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "Point72（香港 / 新加坡/APAC · 线下）官方在招岗位：2027 MI Data Research & AI Intern - APAC，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / AI Workflow / Data Analysis。 完整职责与原文请直达官网查看。",
-      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
-      "requirements_detail": "结构化要素：面向 2027届；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Excel / AI Workflow / Data Analysis。 具体资格与签证口径请以雇主官网最新页为准。",
-      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 / 新加坡/APAC 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
-      "apply_url": "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002",
-      "source_urls": [
-        "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002"
-      ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
-    },
-    {
-      "id": "point72__2027-trader-intern-12-week-program__item__intern_daily",
-      "company": "Point72",
-      "company_tier": "Tier 1 头部",
-      "role_title": "2027 Trader Intern (12-week program)",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": 3.2,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "Business Analysis",
-        "English"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "Point72（香港 · 线下）官方在招岗位：2027 Trader Intern (12-week program)，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / Business Analysis / English。 完整职责与原文请直达官网查看。",
-      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
-      "requirements_detail": "结构化要素：面向 2027届；GPA ≥ 3.2；英文流利、不强制粤语。 核心技能标签：Excel / Business Analysis / English。 具体资格与签证口径请以雇主官网最新页为准。",
-      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
-      "apply_url": "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002",
-      "source_urls": [
-        "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002"
-      ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
-    },
-    {
-      "id": "point72__corporate-access-intern__item__intern_daily",
-      "company": "Point72",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Corporate Access Intern",
-      "track": "买方投研与一级市场",
-      "level": "intern_daily",
-      "internship_type": "日常实习",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027,
-        2028
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": 3.2,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Excel",
-        "Business Analysis",
-        "English"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "Point72（香港 · 线下）官方在招岗位：Corporate Access Intern，归属「买方投研与一级市场」赛道。 涉及关键词：Excel / Business Analysis / English。 完整职责与原文请直达官网查看。",
-      "company_overview": "Point72 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
-      "requirements_detail": "结构化要素：面向 2027届、2028届；GPA ≥ 3.2；英文流利、不强制粤语。 核心技能标签：Excel / Business Analysis / English。 具体资格与签证口径请以雇主官网最新页为准。",
-      "referral_process": "建议在 LinkedIn 检索 Point72 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Point72 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
-      "apply_url": "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002",
-      "source_urls": [
-        "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002"
       ],
       "verify_status": "verified_live",
       "last_http_status": 200
@@ -804,7 +809,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -855,7 +860,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -904,7 +909,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -917,6 +922,56 @@
       "apply_url": "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002",
       "source_urls": [
         "https://www.janestreet.com/join-jane-street/apply/8630713002?gh_jid=8630713002"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "imc-trading__quantitative-trader-equities-live__item__junior",
+      "company": "IMC Trading",
+      "company_tier": "Tier 1 头部",
+      "role_title": "Quantitative Trader – Equities (Live Trading)",
+      "track": "买方投研与一级市场",
+      "level": "junior",
+      "internship_type": "社招Junior",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "target_preferred",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Python",
+        "Strategy",
+        "Data Analysis",
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-30",
+      "last_verified": "2027-01-02",
+      "is_active": true,
+      "source_type": "ats_greenhouse",
+      "base_quality_score": 88,
+      "risk_flags": [],
+      "summary_what_you_do": "IMC Trading（香港 · 线下）官方在招岗位：Quantitative Trader – Equities (Live Trading)，归属「买方投研与一级市场」赛道。 涉及关键词：Python / Strategy / Data Analysis / Equity Research。 完整职责与原文请直达官网查看。",
+      "company_overview": "IMC Trading 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
+      "requirements_detail": "结构化要素：面向 以官网届次口径为准；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Python / Strategy / Data Analysis / Equity Research。 具体资格与签证口径请以雇主官网最新页为准。",
+      "referral_process": "建议在 LinkedIn 检索 IMC Trading 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 IMC Trading 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
+      "apply_url": "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101",
+      "source_urls": [
+        "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101"
       ],
       "verify_status": "verified_live",
       "last_http_status": 200
@@ -957,7 +1012,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -972,56 +1027,6 @@
       "apply_url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002",
       "source_urls": [
         "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002"
-      ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
-    },
-    {
-      "id": "imc-trading__quantitative-trader-equities-live__item__junior",
-      "company": "IMC Trading",
-      "company_tier": "Tier 1 头部",
-      "role_title": "Quantitative Trader – Equities (Live Trading)",
-      "track": "买方投研与一级市场",
-      "level": "junior",
-      "internship_type": "社招Junior",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "target_preferred",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Python",
-        "Strategy",
-        "Data Analysis",
-        "Equity Research"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "ats_greenhouse",
-      "base_quality_score": 88,
-      "risk_flags": [],
-      "summary_what_you_do": "IMC Trading（香港 · 线下）官方在招岗位：Quantitative Trader – Equities (Live Trading)，归属「买方投研与一级市场」赛道。 涉及关键词：Python / Strategy / Data Analysis / Equity Research。 完整职责与原文请直达官网查看。",
-      "company_overview": "IMC Trading 公开招聘入口直连索引，所属行业：买方投研与一级市场（本站仅提取客观结构化要素，不托管原文）。",
-      "requirements_detail": "结构化要素：面向 以官网届次口径为准；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Python / Strategy / Data Analysis / Equity Research。 具体资格与签证口径请以雇主官网最新页为准。",
-      "referral_process": "建议在 LinkedIn 检索 IMC Trading 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 IMC Trading 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
-      "apply_url": "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101",
-      "source_urls": [
-        "https://job-boards.eu.greenhouse.io/imc/jobs/4787640101"
       ],
       "verify_status": "verified_live",
       "last_http_status": 200
@@ -1062,7 +1067,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -1112,7 +1117,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_greenhouse",
       "base_quality_score": 88,
@@ -1165,7 +1170,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 82,
@@ -1216,7 +1221,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 82,
@@ -1269,7 +1274,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1322,7 +1327,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1375,7 +1380,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1426,7 +1431,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_smartrecruiters",
       "base_quality_score": 88,
@@ -1477,7 +1482,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1490,55 +1495,6 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Debt-Capital-Markets---Hong-Kong_JR100513"
-      ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
-    },
-    {
-      "id": "mizuho-securities-as__2027-summer-internship-program-equ__item__intern_summer",
-      "company": "Mizuho Securities Asia（瑞穗证券亚洲）",
-      "company_tier": "Tier 2 优质精品",
-      "role_title": "2027 Summer Internship Program, Equities - Hong Kong",
-      "track": "投行与资本市场",
-      "level": "intern_summer",
-      "internship_type": "2027暑期",
-      "location": "香港",
-      "locations": [
-        "香港"
-      ],
-      "work_mode": "线下",
-      "eligible_grad_years": [
-        2027
-      ],
-      "degree_levels": [
-        "undergrad",
-        "master"
-      ],
-      "school_tier_preference": "all",
-      "gpa_threshold": null,
-      "cantonese_requirement": "none",
-      "english_requirement": "fluent",
-      "visa_policy": "verify_nol",
-      "skills_required": [
-        "Equity Research"
-      ],
-      "resume_direction": "金融/投行/投研",
-      "deadline": "滚动招满即止 (Rolling)",
-      "deadline_date": null,
-      "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
-      "is_active": true,
-      "source_type": "ats_workday",
-      "base_quality_score": 82,
-      "risk_flags": [],
-      "summary_what_you_do": "Mizuho Securities Asia（瑞穗证券亚洲）（香港 · 线下）官方在招岗位：2027 Summer Internship Program, Equities - Hong Kong，归属「投行与资本市场」赛道。 涉及关键词：Equity Research。 完整职责与原文请直达官网查看。",
-      "company_overview": "Mizuho Securities Asia（瑞穗证券亚洲） 公开招聘入口直连索引，所属行业：投行与资本市场（本站仅提取客观结构化要素，不托管原文）。",
-      "requirements_detail": "结构化要素：面向 2027届；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Equity Research。 具体资格与签证口径请以雇主官网最新页为准。",
-      "referral_process": "建议在 LinkedIn 检索 Mizuho Securities Asia（瑞穗证券亚洲） 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
-      "how_to_apply": "1) 点击「直达官网申请」进入 Mizuho Securities Asia（瑞穗证券亚洲） 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
-      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508",
-      "source_urls": [
-        "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508"
       ],
       "verify_status": "verified_live",
       "last_http_status": 200
@@ -1577,7 +1533,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1590,6 +1546,55 @@
       "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510",
       "source_urls": [
         "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equity-Capital-Markets---Corporate-Finance---Hong-Kong_JR100510"
+      ],
+      "verify_status": "verified_live",
+      "last_http_status": 200
+    },
+    {
+      "id": "mizuho-securities-as__2027-summer-internship-program-equ__item__intern_summer",
+      "company": "Mizuho Securities Asia（瑞穗证券亚洲）",
+      "company_tier": "Tier 2 优质精品",
+      "role_title": "2027 Summer Internship Program, Equities - Hong Kong",
+      "track": "投行与资本市场",
+      "level": "intern_summer",
+      "internship_type": "2027暑期",
+      "location": "香港",
+      "locations": [
+        "香港"
+      ],
+      "work_mode": "线下",
+      "eligible_grad_years": [
+        2027
+      ],
+      "degree_levels": [
+        "undergrad",
+        "master"
+      ],
+      "school_tier_preference": "all",
+      "gpa_threshold": null,
+      "cantonese_requirement": "none",
+      "english_requirement": "fluent",
+      "visa_policy": "verify_nol",
+      "skills_required": [
+        "Equity Research"
+      ],
+      "resume_direction": "金融/投行/投研",
+      "deadline": "滚动招满即止 (Rolling)",
+      "deadline_date": null,
+      "first_seen": "2026-12-30",
+      "last_verified": "2027-01-02",
+      "is_active": true,
+      "source_type": "ats_workday",
+      "base_quality_score": 82,
+      "risk_flags": [],
+      "summary_what_you_do": "Mizuho Securities Asia（瑞穗证券亚洲）（香港 · 线下）官方在招岗位：2027 Summer Internship Program, Equities - Hong Kong，归属「投行与资本市场」赛道。 涉及关键词：Equity Research。 完整职责与原文请直达官网查看。",
+      "company_overview": "Mizuho Securities Asia（瑞穗证券亚洲） 公开招聘入口直连索引，所属行业：投行与资本市场（本站仅提取客观结构化要素，不托管原文）。",
+      "requirements_detail": "结构化要素：面向 2027届；无显式 GPA 门槛；英文流利、不强制粤语。 核心技能标签：Equity Research。 具体资格与签证口径请以雇主官网最新页为准。",
+      "referral_process": "建议在 LinkedIn 检索 Mizuho Securities Asia（瑞穗证券亚洲） 在 香港 对应团队的本校校友约简短 Coffee Chat 了解面试风格与内推机会；滚动审核岗位建议尽早投递。",
+      "how_to_apply": "1) 点击「直达官网申请」进入 Mizuho Securities Asia（瑞穗证券亚洲） 官方招聘页查看完整 JD；2) 完成网申后在看板勾选「✅ 已申请」；3) 如需防下架，可在「已投存档」手动粘贴官网 JD 仅存于本机浏览器。",
+      "apply_url": "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508",
+      "source_urls": [
+        "https://mizuhogroup.wd102.myworkdayjobs.com/en-US/External/job/Hong-Kong/XMLNAME-2027-Summer-Internship-Program--Equities---Hong-Kong_JR100508"
       ],
       "verify_status": "verified_live",
       "last_http_status": 200
@@ -1628,7 +1633,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1679,7 +1684,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1693,8 +1698,8 @@
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Singapore/XMLNAME-2027-Kearney-Summer-Analyst_JR100635"
       ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
+      "verify_status": "maintenance_skip",
+      "last_http_status": 429
     },
     {
       "id": "kearney__2027-kearney-summer-associate__apac__intern_summer",
@@ -1730,7 +1735,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1781,7 +1786,7 @@
       "deadline": "滚动招满即止 (Rolling)",
       "deadline_date": null,
       "first_seen": "2026-12-30",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "is_active": true,
       "source_type": "ats_workday",
       "base_quality_score": 82,
@@ -1795,8 +1800,8 @@
       "source_urls": [
         "https://kearney.wd504.myworkdayjobs.com/en-US/External/job/Shanghai/XMLNAME-2027-Business-Analyst--General-Practice--Campus_JR100745"
       ],
-      "verify_status": "verified_live",
-      "last_http_status": 200
+      "verify_status": "maintenance_skip",
+      "last_http_status": 429
     }
   ]
 }
